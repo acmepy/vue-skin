@@ -198,6 +198,15 @@ La vista no depende de clases ni APIs de un framework concreto. Para usar Termin
 
 Con `type="password"`, `UiInput` y `UiInputGroup` muestran un botón de ojo para ver u ocultar la contraseña en todos los adapters, incluido el campo de `UiLogin`. Funciona con teclado, respeta `disabled` y permite consultar campos `readonly`; no modifica `v-model` ni envía el formulario.
 
+`UiInputOtp` está disponible en los cinco adapters, con la interacción de Input OTP de Basecoat: un input nativo y casillas visuales. Admite escritura/pegado continuo o con delimitador, números o alfanuméricos, contraseña, deshabilitado, ayuda y error. `v-model` es un string sin separadores y conserva ceros iniciales.
+
+```vue
+<UiInputOtp v-model="code" label="Código" :length="6" :group-size="3" separator="-" mode="numeric" required />
+<UiInputOtp v-model="token" label="Token" mode="alphanumeric" password />
+```
+
+`UiOtpVerification`, importado de `@vue-skin/layouts`, ofrece el formulario con título, instrucciones y botones Verificar/Reenviar. Emite `submit(code)` solo después de validar, y `resend` para conectar el servicio de la aplicación. Admite `loading`, `disabled`, `error`, `validator` y slot `footer`. Ejemplo: `<UiOtpVerification v-model="code" @submit="verifyCode" @resend="resendCode" />`. El playground incluye ejemplos completos y `?layout=otp-verification`.
+
 `UiInput`, `UiInputGroup` y `UiAutocomplete` exponen `validate(): Promise<boolean>` y ejecutan su validador al perder el foco. `validator` recibe el valor y puede ser síncrono o asíncrono: `true` o vacío indican éxito, `false` o un string indican error, y un error lanzado utiliza su `message`.
 
 ```vue

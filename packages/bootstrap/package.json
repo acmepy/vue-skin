@@ -1,6 +1,6 @@
 {
   "name": "@vue-skin/bootstrap",
-  "version": "0.5.6",
+  "version": "0.5.7",
   "description": "Adapter Bootstrap para Vue Skin.",
   "type": "module",
   "files": [
@@ -45,7 +45,8 @@
     "./components/Badge": "./src/components/Badge.vue",
     "./components/Toast": "./src/components/Toast.vue",
     "./components/Spinner": "./src/components/Spinner.vue",
-    "./styles/*.css": "./src/styles/*.css"
+    "./styles/*.css": "./src/styles/*.css",
+    "./components/InputOtp": "./src/components/InputOtp.vue"
   },
   "scripts": {
     "build": "node scripts/prepare-css.js",

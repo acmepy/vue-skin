@@ -1,5 +1,8 @@
 import type { DefineComponent } from 'vue'
-import type { StepId, StepOrientation, UiStepItem } from '@vue-skin/core'
+import type { StepId, StepOrientation, UiStepItem, UiInputOtpProps } from '@vue-skin/core'
+
+export interface UiOtpVerificationProps extends Omit<UiInputOtpProps, 'id' | 'name' | 'help' | 'tooltip' | 'readonly' | 'required' | 'autocomplete'> { title?: string; description?: string; submitLabel?: string; resendLabel?: string; disabled?: boolean; loading?: boolean; fullHeight?: boolean }
+export const UiOtpVerification: DefineComponent<UiOtpVerificationProps>
 
 export interface WizardTransition { from: UiStepItem; to: UiStepItem | null; fromIndex: number; toIndex: number | null; direction: 'next' | 'back' | 'step' | 'finish' }
 export interface UiWizardProps { modelValue?: StepId | null; items?: UiStepItem[]; title?: string; orientation?: StepOrientation; linear?: boolean; disabled?: boolean; beforeChange?: (transition: WizardTransition) => boolean | string | void | Promise<boolean | string | void>; cancelable?: boolean; cancelText?: string; backText?: string; nextText?: string; finishText?: string }

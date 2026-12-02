@@ -47,6 +47,9 @@ export type ValidatorResult = boolean | string | null | undefined | void
 export type Validator = (value: unknown) => ValidatorResult | Promise<ValidatorResult>
 export interface UiInputProps { modelValue?: string | number; label?: string; type?: InputType; name?: string; placeholder?: string; help?: string; tooltip?: string; error?: string | boolean | null; validator?: Validator; disabled?: boolean; readonly?: boolean; required?: boolean; autocomplete?: string; floating?: boolean }
 export interface UiInputGroupProps extends Omit<UiInputProps, 'floating'> { prefix?: string; suffix?: string }
+export interface UiInputOtpProps { modelValue?: string; id?: string; name?: string; label?: string; help?: string; tooltip?: string; error?: string | boolean; validator?: Validator; length?: number; groupSize?: number; separator?: string; mode?: 'numeric' | 'alphanumeric'; password?: boolean; disabled?: boolean; readonly?: boolean; required?: boolean; autocomplete?: string }
+export const inputOtpProps: Record<string, unknown>
+export function useInputOtp(props: UiInputOtpProps, emit: (...args: any[]) => void): Record<string, any>
 export interface UiAutocompleteOption { label: string; value?: unknown; [field: string]: unknown }
 export interface UiAutocompleteProps extends Omit<UiInputProps, 'modelValue' | 'type' | 'floating'> { modelValue?: string; data?: Array<string | UiAutocompleteOption>; minLength?: number; requireMatch?: boolean; id?: string }
 export interface UiSelectOption { value: string | number; label: string }
@@ -115,6 +118,7 @@ declare module 'vue' {
     UiIcon: ComponentOf<UiIconProps>
     UiInput: ComponentOf<UiInputProps>
     UiInputGroup: ComponentOf<UiInputGroupProps>
+    UiInputOtp: ComponentOf<UiInputOtpProps>
     UiAutocomplete: ComponentOf<UiAutocompleteProps>
     UiSelect: ComponentOf<UiSelectProps>
     UiCheckbox: ComponentOf<UiCheckboxProps>

@@ -15,14 +15,17 @@ import stepperExampleCode from './StepperExample.vue?raw'
 import ToolbarExample from './ToolbarExample.vue'
 import toolbarExampleCode from './ToolbarExample.vue?raw'
 import WizardExample from './WizardExample.vue'
+import OtpExample from './OtpExample.vue'
+import otpExampleCode from './OtpExample.vue?raw'
 import wizardExampleCode from './WizardExample.vue?raw'
 
 const sections = [
+  ['input-otp', 'UiInputOtp'],
   ['button', 'UiButton'], ['button-group', 'UiButtonGroup'], ['badge', 'UiBadge'], ['icon', 'UiIcon'], ['link', 'UiLink'], ['list', 'UiList / UiListItem'], ['input', 'UiInput'], ['input-group', 'UiInputGroup'], ['select', 'UiSelect'], ['checkbox', 'UiCheckbox'], ['switch', 'UiSwitch'],
   ['autocomplete', 'UiAutocomplete'], ['textarea', 'UiTextarea'], ['radio', 'UiRadio'], ['navbar', 'UiNavbar'], ['theme-switcher', 'UiThemeSwitcher'], ['theme-selector', 'UiThemeSelector'], ['dropdown', 'UiDropdown'], ['sidebar', 'UiSidebar'], ['card', 'UiCard'],
   ['accordion', 'UiAccordion'], ['tabs', 'UiTabs'], ['toolbar', 'UiToolbar'], ['stepper', 'UiStepper'], ['wizard', 'UiWizard'], ['modal', 'UiModal'], ['dialog', 'UiDialog'], ['alert', 'UiAlert'], ['toast', 'UiToast'], ['spinner', 'UiSpinner'],
   ['data-table', 'UiDataTable'], ['data-table-column-button', 'UiDataTableColumnButton'], ['chart', 'UiChart'], ['grid', 'Grid / Container / Row / Col'],
-  { id: 'layouts-group', title: 'Layouts', groupTitle: true }, ['app-layout', 'UiAppLayout'], ['login', 'UiLogin'], ['dashboard', 'UiDashboard']
+  { id: 'layouts-group', title: 'Layouts', groupTitle: true }, ['app-layout', 'UiAppLayout'], ['login', 'UiLogin'], ['otp-verification', 'UiOtpVerification'], ['dashboard', 'UiDashboard']
 ]
 const uiDialog = inject('uiDialog')
 const adapter = inject('playgroundAdapter', __VUE_SKIN_ADAPTER__)
@@ -348,6 +351,8 @@ const roles = [{ value: 'admin', label: 'Administración' }, { value: 'editor', 
   stepper: stepperExampleCode,
   toolbar: toolbarExampleCode,
   wizard: wizardExampleCode,
+  'input-otp': otpExampleCode,
+  'otp-verification': otpExampleCode,
   dropdown: '<UiDropdown label="Acciones" :items="dropdownItems" align="end" @select="dropdownResult = $event.label" />',
   sidebar: '<UiSidebar v-model="open" breakpoint="lg"><template #header>...</template><UiList>...</UiList></UiSidebar>',
   'app-layout': `// Dentro de script setup
@@ -633,6 +638,7 @@ function login({ email, remember }) { loginResult.value = `Enviado: ${email || '
       </UiCard>
 
       <StepperExample v-else-if="active === 'stepper'" />
+      <OtpExample v-else-if="active === 'input-otp' || active === 'otp-verification'" />
       <ToolbarExample v-else-if="active === 'toolbar'" />
       <WizardExample v-else-if="active === 'wizard'" />
 

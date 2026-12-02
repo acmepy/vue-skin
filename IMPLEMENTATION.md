@@ -570,6 +570,16 @@ Slots: default
 
 ## 13. `UiInput`
 
+### `UiInputOtp` y `UiOtpVerification`
+
+`UiInputOtp` es requerido en los cinco adapters. Sigue la interacción de [Input OTP de Basecoat](https://basecoatui.com/components/input-otp/): un único input nativo, un único valor enviado por formulario y casillas decorativas con `aria-hidden`. Vue controla el comportamiento; no requiere actualizar Basecoat ni cargar su runtime global. Cada adapter posee su DOM y estilos locales; core comparte únicamente props y lógica mediante `useInputOtp`.
+
+Props: `modelValue` (string, conserva ceros iniciales), `id`, `name`, `label`, `help`, `tooltip`, `error`, `validator`, `length` (6, entero limitado a 1–64), `groupSize` (0: secuencia continua), `separator` (`-`), `mode` (`numeric` o `alphanumeric`, caracteres ASCII), `password`, `disabled`, `readonly`, `required`, `autocomplete` (`one-time-code`). Los grupos separan visualmente cada `groupSize` caracteres; el modelo no contiene delimitadores. El pegado admite secuencias continuas o separadas por el delimitador configurado; se rechaza la inserción completa si incluye caracteres ajenos al modo y se limita a `length`. Al escribir se reemplaza el carácter en la posición del cursor y se avanza. Se mantienen selección, flechas, eliminación, copiar/pegar y composición nativa. Password utiliza input password y puntos decorativos; no muestra el código en las casillas.
+
+Eventos: `update:modelValue`, `input`, `change`, `focus`, `blur`. Expone `focus()` y `validate(): Promise<boolean>`. Valida en blur: un valor presente o requerido debe estar completo y respetar el modo; luego ejecuta `validator`. `error` externo tiene prioridad visual. Edición limpia errores internos; las validaciones pendientes se invalidan al editar o cambiar el modelo. Los atributos adicionales se aplican al input; ayuda y error quedan asociados por ARIA. Reset del formulario recupera el valor inicial. El autocompletado SMS depende del dispositivo y del navegador.
+
+`UiOtpVerification`, de `@vue-skin/layouts`, compone `UiCard`, `UiInputOtp` y `UiButton`, siguiendo el pequeño formulario de la referencia. Props: `modelValue`, `title`, `description`, `label`, `submitLabel`, `resendLabel`, `length`, `groupSize` (3), `separator`, `mode`, `password`, `error`, `validator`, `disabled`, `loading`, `fullHeight` (true). Eventos: `update:modelValue`, `submit(code)` tras validación completa y `resend` por acción explícita. Slot `footer` para recuperación, soporte o resultados. Bloquea envíos simultáneos durante validación y carga; no autentica, genera códigos ni consulta servicios. El playground ofrece todos los estados y la pantalla independiente `?layout=otp-verification` en cada adapter.
+
 Contrato inicial sugerido:
 
 ```text

@@ -1,3 +1,4 @@
+import InputOtp from './components/InputOtp.vue'
 import Alert from './components/Alert.vue'
 import Accordion from './components/Accordion.vue'
 import Badge from './components/Badge.vue'
@@ -39,5 +40,5 @@ import Toast from './components/Toast.vue'
 export default {
   name: 'bootstrap',
   theme: { colors, create: createBootstrapTheme },
-  components: { Toolbar, Stepper, Accordion, Alert, Autocomplete, Badge, Button, ButtonGroup, Card, Chart, Checkbox, Col, Container, Row, DataTable, DataTableColumnButton, Dialog, Dropdown, Icon, Input, InputGroup, Link, List, ListItem, Modal, Navbar, Radio, Select, Sidebar, Spinner, Switch, Tabs, Textarea, ThemeSelector, ThemeSwitcher, Toast }
+  components: { InputOtp, Toolbar, Stepper, Accordion, Alert, Autocomplete, Badge, Button, ButtonGroup, Card, Chart, Checkbox, Col, Container, Row, DataTable, DataTableColumnButton, Dialog, Dropdown, Icon, Input, InputGroup, Link, List, ListItem, Modal, Navbar, Radio, Select, Sidebar, Spinner, Switch, Tabs, Textarea, ThemeSelector, ThemeSwitcher, Toast }
 }

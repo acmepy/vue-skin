@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { UiAppLayout, UiLogin, UiDashboard } from '@vue-skin/layouts'
+import { UiAppLayout, UiLogin, UiDashboard, UiOtpVerification } from '@vue-skin/layouts'
 import { dashboardExample } from './dashboardExample.js'
 import AdapterSelector from './AdapterSelector.vue'
 import { currentPlaygroundPath, initialSection } from './adapters.js'
@@ -16,10 +16,11 @@ const activeTitle = computed(() => sections.find((section) => Array.isArray(sect
 const documentationHref = currentPlaygroundPath(window.location.pathname, import.meta.env.BASE_URL)
 const email = ref('')
 const password = ref('')
+const code = ref('')
 const remember = ref(false)
 const result = ref('')
 const originalTitle = document.title
-onMounted(() => { document.title = `${props.layout === 'login' ? 'UiLogin' : props.layout === 'dashboard' ? 'UiDashboard' : 'UiAppLayout'} — Vista independiente` })
+onMounted(() => { document.title = `${props.layout === 'otp-verification' ? 'UiOtpVerification' : props.layout === 'login' ? 'UiLogin' : props.layout === 'dashboard' ? 'UiDashboard' : 'UiAppLayout'} — Vista independiente` })
 onBeforeUnmount(() => { document.title = originalTitle })
 function login(credentials) {
   result.value = `Formulario de demostración enviado: ${credentials.email}. No se realiza autenticación.`
@@ -62,7 +63,10 @@ function login(credentials) {
   </UiAppLayout>
   <template v-else>
     <div class="position-fixed top-0 end-0 p-3 d-flex align-items-center gap-2"><AdapterSelector /><UiThemeSwitcher /></div>
-    <UiLogin v-model:email="email" v-model:password="password" v-model:remember="remember" @submit="login">
+    <UiOtpVerification v-if="layout === 'otp-verification'" v-model="code" @submit="result = 'Código enviado para verificar.'" @resend="result = 'Conecta el reenvío con tu aplicación.'">
+      <template #footer><p v-if="result" role="status">{{ result }}</p><UiLink :href="documentationHref">Volver a la documentación</UiLink></template>
+    </UiOtpVerification>
+    <UiLogin v-else v-model:email="email" v-model:password="password" v-model:remember="remember" @submit="login">
       <template #footer>
         <p class="small text-body-secondary text-center mt-3">Formulario de demostración, sin autenticación real.</p>
         <p v-if="result" role="status" class="text-center">{{ result }}</p>

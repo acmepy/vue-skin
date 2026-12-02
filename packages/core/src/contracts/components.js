@@ -6,6 +6,7 @@ export const componentContracts = Object.freeze({
   Col: Object.freeze({ props: ['span', 'sm', 'md', 'lg', 'xl', 'xxl'], slots: ['default'] }),
   Input: Object.freeze({ props: ['modelValue', 'label', 'type', 'name', 'placeholder', 'help', 'tooltip', 'error', 'validator', 'disabled', 'readonly', 'required', 'autocomplete', 'floating'], events: ['update:modelValue', 'input', 'change', 'focus', 'blur'] }),
   InputGroup: Object.freeze({ props: ['modelValue', 'label', 'type', 'name', 'placeholder', 'prefix', 'suffix', 'help', 'tooltip', 'error', 'validator', 'disabled', 'readonly', 'required', 'autocomplete'], events: ['update:modelValue', 'input', 'change', 'focus', 'blur'], slots: ['prefix', 'suffix'] }),
+  InputOtp: Object.freeze({ props: ['modelValue', 'id', 'name', 'label', 'help', 'tooltip', 'error', 'validator', 'length', 'groupSize', 'separator', 'mode', 'password', 'disabled', 'readonly', 'required', 'autocomplete'], events: ['update:modelValue', 'input', 'change', 'focus', 'blur'] }),
   Autocomplete: Object.freeze({ props: ['modelValue', 'data', 'minLength', 'requireMatch', 'id', 'name', 'label', 'placeholder', 'help', 'tooltip', 'error', 'validator', 'disabled', 'readonly', 'required', 'autocomplete'], events: ['update:modelValue', 'select', 'input', 'change', 'focus', 'blur'] }),
   Icon: Object.freeze({ props: ['name', 'label', 'size'] }),
   List: Object.freeze({ props: ['title', 'divided', 'bordered', 'filter', 'minLength'], slots: ['default'] }),
