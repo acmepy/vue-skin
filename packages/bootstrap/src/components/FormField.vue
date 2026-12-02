@@ -33,15 +33,20 @@ onBeforeUnmount(() => tooltipInstance?.dispose())
 
 <template>
   <div class="mb-3">
-    <div v-if="floating && label" class="form-floating">
+    <div v-if="floating && label" class="form-floating" :class="{ 'bs-password-control': $slots['control-end'] }">
       <slot :input-id="inputId" :described-by="describedBy" />
       <label ref="labelElement" :for="inputId" :title="tooltip || undefined" :data-bs-toggle="tooltip ? 'tooltip' : undefined">{{ label }}</label>
+      <slot name="control-end" :input-id="inputId" />
     </div>
     <template v-else>
       <label v-if="label" ref="labelElement" class="form-label" :for="inputId" :title="tooltip || undefined" :data-bs-toggle="tooltip ? 'tooltip' : undefined">
         {{ label }}
       </label>
-      <slot :input-id="inputId" :described-by="describedBy" />
+      <div v-if="$slots['control-end']" class="bs-password-control">
+        <slot :input-id="inputId" :described-by="describedBy" />
+        <slot name="control-end" :input-id="inputId" />
+      </div>
+      <slot v-else :input-id="inputId" :described-by="describedBy" />
     </template>
     <div v-if="help" :id="helpId" class="form-text">{{ help }}</div>
     <div v-if="error" :id="errorId" class="invalid-feedback d-block">{{ error }}</div>

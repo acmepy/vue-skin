@@ -2,7 +2,8 @@
 import '../styles/base.css'
 import '../styles/Input.css'
 import FormField from './FormField.vue'
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
+import PasswordToggle from './PasswordToggle.vue'
 
 defineOptions({ inheritAttrs: false })
 const props = defineProps({
@@ -11,6 +12,9 @@ const props = defineProps({
   readonly: Boolean, required: Boolean, autocomplete: String, floating: Boolean
 })
 const emit = defineEmits(['update:modelValue', 'input', 'change', 'focus', 'blur'])
+const passwordVisible = ref(false)
+const inputType = computed(() => props.type === 'password' && passwordVisible.value ? 'text' : props.type)
+watch([() => props.type, () => props.disabled], () => { passwordVisible.value = false })
 const validationError = ref('')
 const displayedError = computed(() => props.error || validationError.value)
 const isFloating = computed(() => props.floating && Boolean(props.label) && ['text', 'password', 'email', 'search', 'tel', 'url', 'number', 'date', 'time', 'datetime-local'].includes(props.type))
@@ -37,11 +41,16 @@ defineExpose({ validate })
 </script>
 
 <template>
-  <FormField v-bind="props" :floating="isFloating" :error="displayedError" v-slot="field">
-    <input v-bind="$attrs" :id="field.inputId" class="form-control" :class="{ 'is-invalid': displayedError }" :type="type"
-      :name="name" :value="modelValue" :placeholder="isFloating ? (placeholder || label) : placeholder" :disabled="disabled" :readonly="readonly"
-      :required="required" :autocomplete="autocomplete" :aria-invalid="displayedError ? 'true' : undefined"
-      :aria-describedby="field.describedBy" @input="update" @change="emit('change', $event)"
-      @focus="emit('focus', $event)" @blur="validate(); emit('blur', $event)" />
+  <FormField v-bind="props" :floating="isFloating" :error="displayedError">
+    <template #default="field">
+      <input v-bind="$attrs" :id="field.inputId" class="form-control" :class="{ 'is-invalid': displayedError }" :type="inputType"
+        :name="name" :value="modelValue" :placeholder="isFloating ? (placeholder || label) : placeholder" :disabled="disabled" :readonly="readonly"
+        :required="required" :autocomplete="autocomplete" :aria-invalid="displayedError ? 'true' : undefined"
+        :aria-describedby="field.describedBy" @input="update" @change="emit('change', $event)"
+        @focus="emit('focus', $event)" @blur="validate(); emit('blur', $event)" />
+    </template>
+    <template v-if="type === 'password'" #control-end="field">
+      <PasswordToggle :visible="passwordVisible" :disabled="disabled" :controls="field.inputId" @toggle="passwordVisible = !passwordVisible" />
+    </template>
   </FormField>
 </template>

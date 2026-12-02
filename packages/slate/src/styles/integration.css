@@ -451,9 +451,10 @@
 .sl-dropdown-popover { position:absolute; inset:auto; top:100%; left:0; z-index:30; display:block; width:max-content; min-width:max(100%,12rem); max-width:calc(100vw - 1rem); margin-top:.25rem; }
 .sl-dropdown-popover[popover] { margin:0; margin-top:.25rem; border:1px solid var(--border); border-radius:.8rem; background:var(--popover); color:var(--popover-foreground); box-shadow:0 4px 12px #10203a0a,0 16px 32px #10203a14; overflow:visible; }
 @supports (anchor-name: --anchor) {
+  .sl-dropdown { anchor-scope: --sl-dropdown-anchor; }
   .sl-dropdown > button { anchor-name: --sl-dropdown-anchor; }
-  .sl-dropdown-popover[popover] { position-anchor: --sl-dropdown-anchor; top: anchor(bottom); left: anchor(start); }
-  .sl-dropdown[data-align=end] > .sl-dropdown-popover[popover] { left: auto; right: anchor(end); }
+  .sl-dropdown-popover[popover]:popover-open { position-anchor: --sl-dropdown-anchor; top: anchor(bottom); left: anchor(start); right:auto; min-width:12rem; max-width:calc(100vw - 1rem); max-height:calc(100dvh - 5rem); overflow:auto; position-try-fallbacks:flip-inline; }
+  .sl-dropdown[data-align=end] > .sl-dropdown-popover[popover]:popover-open { left: auto; right: anchor(end); }
 }
 .sl-dropdown[data-align=end] > .sl-dropdown-popover { left:auto; right:0; }
 .sl-dropdown-popover [role=menuitem] { overflow-wrap:anywhere; }

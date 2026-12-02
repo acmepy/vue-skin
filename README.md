@@ -196,6 +196,8 @@ La vista no depende de clases ni APIs de un framework concreto. Para usar Termin
 
 `UiInput` admite campos de texto, números, fechas y horas. `type` se pasa al input HTML; el editor sugiere `text`, `password`, `email`, `search`, `tel`, `url`, `number`, `date`, `time` y `datetime-local`. Con `number`, `v-model` recibe un número o `''` si se vacía; fechas y horas conservan las cadenas de los controles HTML. `error` acepta un mensaje externo; `help` y `tooltip` añaden contexto. Para casillas y opciones utiliza `UiCheckbox` y `UiRadio`.
 
+Con `type="password"`, `UiInput` y `UiInputGroup` muestran un botón de ojo para ver u ocultar la contraseña en todos los adapters, incluido el campo de `UiLogin`. Funciona con teclado, respeta `disabled` y permite consultar campos `readonly`; no modifica `v-model` ni envía el formulario.
+
 `UiInput`, `UiInputGroup` y `UiAutocomplete` exponen `validate(): Promise<boolean>` y ejecutan su validador al perder el foco. `validator` recibe el valor y puede ser síncrono o asíncrono: `true` o vacío indican éxito, `false` o un string indican error, y un error lanzado utiliza su `message`.
 
 ```vue

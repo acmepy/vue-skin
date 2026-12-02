@@ -598,6 +598,8 @@ Events:
 
 El componente expone `validate()`: ejecuta `validator`, muestra el error resultante y devuelve `Promise<boolean>`. También se ejecuta al perder foco. Las librerías externas se adaptan desde la aplicación; por ejemplo, una función puede llamar `schema.validateAt('nombre', { nombre: value })`.
 
+Con `type="password"`, `UiInput` y `UiInputGroup` incluyen automáticamente un botón de ojo para mostrar u ocultar la contraseña en los cinco adapters. El campo empieza oculto; el botón alterna el tipo HTML entre `password` y `text` sin cambiar el valor ni emitir eventos de edición o enviar el formulario. Tiene un nombre accesible de acción («Mostrar contraseña» / «Ocultar contraseña») y `aria-controls` asociado al input. Funciona con teclado y conserva el foco del campo al pulsarlo con el ratón. Se deshabilita con `disabled`; con `readonly` permite consultar el valor. Cambiar `type` o `disabled` restablece la visibilidad a oculta. Conserva etiquetas flotantes, ayuda, errores, atributos HTML y complementos de `UiInputGroup`; `UiLogin` hereda este comportamiento al usar `UiInput`.
+
 ### `UiAutocomplete`
 
 Campo de texto con sugerencias locales y el mismo aspecto que `UiInput`. Props: `modelValue` (texto), `data`, `minLength` (2 por defecto), `requireMatch` (true por defecto), `id`, `name`, `label`, `placeholder`, `help`, `tooltip`, `error`, `validator`, `disabled`, `readonly`, `required` y `autocomplete` (atributo HTML; por defecto `off`). Eventos: `update:modelValue`, `select`, `input`, `change`, `focus` y `blur`.

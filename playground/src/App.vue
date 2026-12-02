@@ -256,6 +256,7 @@ const name = ref('')
 const nameInput = ref()
 const result = ref('')
 const email = ref('')
+const inputPassword = ref('')
 const age = ref(null)
 const birthDate = ref('')
 const appointmentTime = ref('')
@@ -283,6 +284,7 @@ async function validateNameField() {
 <div class="row g-3 mt-1">
   <div class="col-md-6"><UiInput v-model="email" type="email" label="Correo electrónico" placeholder="nombre@empresa.com" autocomplete="email" /></div>
   <div class="col-md-6"><UiInput v-model="age" type="number" label="Edad" /></div>
+  <div class="col-md-6"><UiInput v-model="inputPassword" type="password" label="Contraseña" autocomplete="new-password" help="Usa el ojo para mostrar u ocultar la contraseña." /></div>
   <div class="col-md-6"><UiInput v-model="birthDate" type="date" label="Fecha de nacimiento" /></div>
   <div class="col-md-6"><UiInput v-model="appointmentTime" type="time" label="Hora de la cita" /></div>
   <div class="col-12"><UiInput v-model="appointmentDateTime" type="datetime-local" label="Fecha y hora de entrega" /></div>
@@ -477,6 +479,7 @@ const name = ref('')
 const nameInput = ref()
 const age = ref(null)
 const email = ref('')
+const inputPassword = ref('')
 const errorEmail = ref('ana@ejemplo.com')
 const inputErrors = ref({ email: 'Este correo ya está registrado.' })
 function validateRegistrationEmail() {
@@ -722,6 +725,7 @@ function login({ email, remember }) { loginResult.value = `Enviado: ${email || '
         <div class="row g-3 mt-1">
           <div class="col-md-6"><UiInput v-model="email" type="email" label="Correo electrónico" placeholder="nombre@empresa.com" autocomplete="email" /></div>
           <div class="col-md-6"><UiInput v-model="age" type="number" label="Edad" /></div>
+          <div class="col-md-6"><UiInput v-model="inputPassword" type="password" label="Contraseña" autocomplete="new-password" help="Usa el ojo para mostrar u ocultar la contraseña." /></div>
           <div class="col-md-6"><UiInput v-model="birthDate" type="date" label="Fecha de nacimiento" /></div>
           <div class="col-md-6"><UiInput v-model="appointmentTime" type="time" label="Hora de la cita" /></div>
           <div class="col-12"><UiInput v-model="appointmentDateTime" type="datetime-local" label="Fecha y hora de entrega" /></div>
