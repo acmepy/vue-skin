@@ -1,6 +1,6 @@
 {
   "name": "@vue-skin/layouts",
-  "version": "0.5.7",
+  "version": "0.5.8",
   "description": "Layouts agnósticos reutilizables para Vue Skin.",
   "type": "module",
   "files": [
