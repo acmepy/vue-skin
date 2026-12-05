@@ -1,0 +1,34 @@
+{
+  "name": "@vue-skin/webtui",
+  "version": "0.6.0",
+  "description": "Adapter WebTUI para Vue Skin.",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "src",
+    "index.d.ts",
+    "scripts"
+  ],
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./components/InputOtp": "./src/components/InputOtp.vue"
+  },
+  "scripts": {
+    "build": "node scripts/prepare-css.js"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "dependencies": {
+    "@vue-skin/core": "file:../core",
+    "chart.js": "^4.5.1"
+  },
+  "devDependencies": {
+    "@webtui/css": "0.1.10",
+    "postcss": "^8.5.28"
+  }
+}

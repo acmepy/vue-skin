@@ -35,8 +35,10 @@ describe('UiAutocomplete', () => {
     await input.trigger('focus')
     expect(options(wrapper)).toEqual([])
     await input.setValue('ciu')
-    expect(options(wrapper)).toEqual(['Ciudad del Este'])
+    expect(input.element.value).toBe('Ciudad del Este')
+    expect(options(wrapper)).toEqual([])
     await wrapper.setProps({ minLength: 0, modelValue: '' })
+    await input.trigger('focus')
     expect(options(wrapper)).toEqual(data)
     await input.setValue('   ')
     await wrapper.setProps({ minLength: 2 })
@@ -45,7 +47,7 @@ describe('UiAutocomplete', () => {
 
   it('selects the original object by pointer, writes its label and closes without blurring', async () => {
     const item = { label: 'Ana Gómez', value: 7 }
-    const wrapper = render({ data: [item] })
+    const wrapper = render({ data: [item, { label: 'Luis Gómez', value: 8 }] })
     const input = wrapper.get('input')
     await input.trigger('focus')
     await input.setValue('gó')
@@ -56,6 +58,31 @@ describe('UiAutocomplete', () => {
     expect(wrapper.emitted('select')[0]).toEqual([item])
     expect(input.attributes('aria-expanded')).toBe('false')
     expect(wrapper.emitted('blur')).toBeUndefined()
+  })
+
+  it('keeps a deletion editable and lets Enter accept the only visible option', async () => {
+    const wrapper = render({ data: ['Asunción'] })
+    const input = wrapper.get('input')
+    await input.trigger('focus')
+    await input.setValue('Asu')
+    expect(input.element.value).toBe('Asunción')
+    input.element.value = 'Asunció'
+    await input.trigger('input', { inputType: 'deleteContentBackward' })
+    expect(input.element.value).toBe('Asunció')
+    expect(wrapper.emitted('select')).toHaveLength(1)
+    await input.trigger('keydown', { key: 'Enter' })
+    expect(input.element.value).toBe('Asunción')
+    expect(wrapper.emitted('select')).toHaveLength(2)
+  })
+
+  it('leaves a unique partial match editable when free text is allowed', async () => {
+    const wrapper = render({ data: ['Asunción'], requireMatch: false })
+    const input = wrapper.get('input')
+    await input.trigger('focus')
+    await input.setValue('Asu')
+    expect(input.element.value).toBe('Asu')
+    expect(options(wrapper)).toEqual(['Asunción'])
+    expect(wrapper.emitted('select')).toBeUndefined()
   })
 
   it('supports arrows, Escape, Enter and Tab without forcing a selection', async () => {

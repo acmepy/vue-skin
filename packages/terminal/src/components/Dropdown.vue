@@ -52,7 +52,10 @@ onBeforeUnmount(() => { disposed = true; document.removeEventListener('pointerdo
 
 <template>
   <div ref="root" class="tc-dropdown" :data-align="align" @keydown="keydown">
-    <Button ref="trigger" :variant="variant" :size="size" :disabled="disabled" aria-haspopup="menu" :aria-controls="open ? id : undefined" :aria-expanded="open" @click="toggle">{{ label }}</Button>
+    <Button ref="trigger" class="tc-dropdown-trigger" :variant="variant" :size="size" :disabled="disabled" aria-haspopup="menu" :aria-controls="open ? id : undefined" :aria-expanded="open" @click="toggle">
+      <span>{{ label }}</span>
+      <span class="tc-dropdown-indicator" aria-hidden="true">{{ open ? '▴' : '▾' }}</span>
+    </Button>
     <div v-if="open" ref="menu" :id="id" role="menu" class="tc-dropdown-popover">
       <component v-for="(item, index) in items" :key="index" :is="item.href ? 'a' : 'button'" :href="item.disabled ? undefined : item.href" :type="item.href ? undefined : 'button'" role="menuitem" :aria-disabled="item.disabled || undefined" :disabled="item.disabled" :tabindex="item.disabled ? -1 : 0" @click="item.disabled ? $event.preventDefault() : choose(item)">{{ item.label }}</component>
     </div>

@@ -43,6 +43,7 @@ describe('playground adapter selection', () => {
       expect(wrapper.get('nav .playground-adapter-selector').text()).toContain('Adapter: Bootstrap')
       expect(wrapper.get('main h2').text()).toContain('Badge')
       expect(wrapper.get('nav a[href="/basecoat.html?section=badge"]').exists()).toBe(true)
+      expect(wrapper.get('nav a[href="/webtui.html?section=badge"]').exists()).toBe(true)
     } finally { wrapper.unmount() }
   })
 

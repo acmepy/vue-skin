@@ -2,7 +2,7 @@
 
 Vue Skin permite usar una API común de componentes Vue 3 mientras cada adapter controla su propio HTML, CSS y JavaScript.
 
-> Estado: adapters Bootstrap, Basecoat, Terminal.css, Konsta UI y Slate implementados contra el contrato común. El proyecto continúa en etapa experimental.
+> Estado: adapters Bootstrap, Basecoat, Terminal.css, Konsta UI, Slate y WebTUI implementados contra el contrato común. El proyecto continúa en etapa experimental.
 
 ## Elegir adapter en el playground
 
@@ -23,7 +23,7 @@ import App from './App.vue'
 createApp(App).use(createVueSkin({ adapter: Konsta })).mount('#app')
 ```
 
-Los componentes `UiInput`, `UiButton`, etc. se registran globalmente. Para layouts: `import { UiAppLayout, UiWizard } from 'vue-skin/layouts'`. También están disponibles `vue-skin/bootstrap`, `vue-skin/basecoat`, `vue-skin/terminal` y `vue-skin/slate`. Importa un solo adapter; cada entrada carga sus propios estilos. Los paquetes separados `@vue-skin/*` conservan su API para workspaces o distribución individual.
+Los componentes `UiInput`, `UiButton`, etc. se registran globalmente. Para layouts: `import { UiAppLayout, UiWizard } from 'vue-skin/layouts'`. También están disponibles `vue-skin/bootstrap`, `vue-skin/basecoat`, `vue-skin/terminal`, `vue-skin/slate` y `vue-skin/webtui`. Importa un solo adapter; cada entrada carga sus propios estilos. Los paquetes separados `@vue-skin/*` conservan su API para workspaces o distribución individual.
 
 Puedes fijar una revisión con `github:acmepy/vue-skin#TAG_O_COMMIT`. Al instalar una referencia Git, npm prepara el monorepo en un directorio temporal porque el manifiesto incluye `workspaces` y `build`. Esto puede instalar dependencias de desarrollo aunque `dist/library` ya exista. [Reglas de npm para dependencias Git](https://docs.npmjs.com/files/package.json/#git-urls-as-dependencies)
 
@@ -33,7 +33,9 @@ Antes de subir una versión, ejecuta `npm run build` desde la raíz y sube tambi
 
 ### Playground
 
-Todos los adapters implementan los 36 componentes del contrato común y funcionan con los layouts compartidos.
+El adapter [WebTUI](packages/webtui/README.md) se abre en `/webtui.html` y está disponible en el selector del playground. `npm run dev:webtui` lo selecciona como entrada inicial. En el paquete de GitHub se importa desde `vue-skin/webtui`.
+
+Los seis adapters implementan el contrato común y funcionan con los layouts compartidos.
 
 | Adapter | Paquete | Presentación y dependencias visuales |
 | --- | --- | --- |
@@ -42,6 +44,7 @@ Todos los adapters implementan los 36 componentes del contrato común y funciona
 | [Terminal](packages/terminal/README.md) | `@vue-skin/terminal` | CSS oficial de Terminal.css incluido localmente, bordes rectos y tipografía monoespaciada del sistema. |
 | [Konsta UI](packages/konsta/README.md) | `@vue-skin/konsta` | Componentes Vue oficiales con tema Material (Android) y CSS precompilado; layout responsivo para móvil, tablet y escritorio. |
 | [Slate](packages/slate/README.md) | `@vue-skin/slate` | Diseño propio sin framework CSS: fondos suaves, cards elevadas, acentos azules y modo oscuro azul profundo. |
+| [WebTUI](packages/webtui/README.md) | `@vue-skin/webtui` | CSS modular precompilado, tipografía monoespaciada e inputs con etiqueta integrada al borde. |
 
 Cada paquete importa sus estilos al instalarlo en la aplicación. Basecoat y Konsta distribuyen el CSS preparado; la aplicación consumidora no necesita configurar Tailwind. Terminal y Slate no requieren descargas de fuentes. Cada adapter mantiene sus dependencias aisladas y no importa los otros adapters.
 
@@ -60,11 +63,11 @@ npm run dev:konsta
 npm run dev:slate
 ```
 
-Ejecuta uno de los comandos `dev:<adapter>` para elegir la entrada inicial. `npm run dev` inicia Bootstrap por defecto. Una vez abierto, el dropdown **Adapter** permite elegir cualquiera de los cinco: navega a otra página y recarga Vue, conservando el componente o layout abierto. También está disponible en las vistas independientes de layouts. No requiere reiniciar Vite.
+Ejecuta uno de los comandos `dev:<adapter>` para elegir la entrada inicial. `npm run dev` inicia Bootstrap por defecto. Una vez abierto, el dropdown **Adapter** permite elegir cualquiera de los seis: navega a otra página y recarga Vue, conservando el componente o layout abierto. También está disponible en las vistas independientes de layouts. No requiere reiniciar Vite.
 
-Las páginas `/bootstrap.html`, `/basecoat.html`, `/terminal.html`, `/konsta.html` y `/slate.html` comparten los mismos ejemplos, pero cada una carga únicamente su adapter y sus estilos. Todas se generan en cada build. La página `/` usa Bootstrap por defecto; los scripts `dev:<adapter>` y `build:<adapter>` disponibles cambian ese valor inicial. `VITE_UI_SKIN` también se admite en el entorno o en un archivo `.env.local` del playground. El build verifica el aislamiento de los módulos por página. Basecoat publica además su pequeño script de preparación del CSS, sin ejecutarlo al instalar la librería.
+Las páginas `/bootstrap.html`, `/basecoat.html`, `/terminal.html`, `/konsta.html`, `/slate.html` y `/webtui.html` comparten los mismos ejemplos, pero cada una carga únicamente su adapter y sus estilos. Todas se generan en cada build. La página `/` usa Bootstrap por defecto; los scripts `dev:<adapter>` y `build:<adapter>` disponibles cambian ese valor inicial. `VITE_UI_SKIN` también se admite en el entorno o en un archivo `.env.local` del playground. El build verifica el aislamiento de los módulos por página. Basecoat publica además su pequeño script de preparación del CSS, sin ejecutarlo al instalar la librería.
 
-`VITE_UI_SKIN` admite `bootstrap`, `basecoat`, `terminal`, `konsta` y `slate`. Los builds específicos disponibles son `build:basecoat`, `build:terminal`, `build:konsta` y `build:slate`; `npm run build` prepara los paquetes, sincroniza sus versiones y construye el playground con Bootstrap como entrada predeterminada. Todos generan las cinco páginas de adapter y comparten los ejemplos y sus pestañas de código.
+`VITE_UI_SKIN` admite `bootstrap`, `basecoat`, `terminal`, `konsta`, `slate` y `webtui`. Los builds específicos disponibles son `build:basecoat`, `build:terminal`, `build:konsta`, `build:slate` y `build:webtui`; `npm run build` prepara los paquetes, sincroniza sus versiones y construye el playground con Bootstrap como entrada predeterminada. Todos generan las cinco páginas de adapter y comparten los ejemplos y sus pestañas de código.
 
 ## Componentes disponibles
 
@@ -114,7 +117,7 @@ skin.theme.setMode('dark')
 
 En `setup`, `useTheme()` de `@vue-skin/core` obtiene ese mismo servicio. `theme.state` es readonly; `theme.resolvedMode.value` indica claro/oscuro efectivo. `UiThemeSelector` admite `v-model` opcional para las preferencias y `change` para interacción.
 
-El color de acento destaca botones primarios, enlaces, selección y foco. Vibrant activado lo hace más vivo; apagado, más suave. Monochrome activado mantiene fondos neutros; apagado les da un tinte ligero del color elegido. El modo claro/oscuro sigue funcionando en ambos casos. Los colores de éxito, advertencia y error se conservan. Hay ocho acentos: blue, indigo, purple, pink, red, orange, teal y green. Estas opciones están disponibles en los cinco adapters, cada uno con su paleta y tokens.
+El color de acento destaca botones primarios, enlaces, selección y foco. Vibrant activado lo hace más vivo; apagado, más suave. Monochrome activado mantiene fondos neutros; apagado les da un tinte ligero del color elegido. El modo claro/oscuro sigue funcionando en ambos casos. Los colores de éxito, advertencia y error se conservan. Hay ocho acentos: blue, indigo, purple, pink, red, orange, teal y green. Estas opciones están disponibles en los seis adapters, cada uno con su paleta y tokens.
 
 El icono de `UiThemeSwitcher` indica la acción: luna en modo claro para activar oscuro, sol en oscuro para activar claro. Su tooltip y nombre accesible indican lo mismo.
 
@@ -198,7 +201,7 @@ La vista no depende de clases ni APIs de un framework concreto. Para usar Termin
 
 Con `type="password"`, `UiInput` y `UiInputGroup` muestran un botón de ojo para ver u ocultar la contraseña en todos los adapters, incluido el campo de `UiLogin`. Funciona con teclado, respeta `disabled` y permite consultar campos `readonly`; no modifica `v-model` ni envía el formulario.
 
-`UiInputOtp` está disponible en los cinco adapters, con la interacción de Input OTP de Basecoat: un input nativo y casillas visuales. Admite escritura/pegado continuo o con delimitador, números o alfanuméricos, contraseña, deshabilitado, ayuda y error. `v-model` es un string sin separadores y conserva ceros iniciales.
+`UiInputOtp` está disponible en los seis adapters, con la interacción de Input OTP de Basecoat: un input nativo y casillas visuales. Admite escritura/pegado continuo o con delimitador, números o alfanuméricos, contraseña, deshabilitado, ayuda y error. `v-model` es un string sin separadores y conserva ceros iniciales.
 
 ```vue
 <UiInputOtp v-model="code" label="Código" :length="6" :group-size="3" separator="-" mode="numeric" required />
@@ -259,7 +262,7 @@ async function validarNombre(value) {
 />
 ```
 
-Busca coincidencias en cualquier parte del texto, sin distinguir acentos o mayúsculas. El mínimo predeterminado es 2 caracteres. `data` también puede contener objetos `{ label, value }`: `v-model` mantiene el texto y `select` devuelve el elemento elegido. Al perder el foco exige que el texto coincida con una etiqueta completa de `data`; una búsqueda parcial muestra un error. Usa `:require-match="false"` para admitir texto libre. Un campo vacío es válido salvo con `required`. Admite teclado, ayuda, errores y `validator` adicional. Los ejemplos completos están en el playground.
+Busca coincidencias en cualquier parte del texto, sin distinguir acentos o mayúsculas. El mínimo predeterminado es 2 caracteres. Con la configuración por defecto, selecciona automáticamente una coincidencia única al escribir o pegar. Si hay varias, usa ↑ y ↓ para recorrerlas y Enter para seleccionar. `v-model` recibe la etiqueta elegida y `select` devuelve el elemento original de `data`. Al perder el foco, una búsqueda parcial sin selección muestra un error. Usa `:require-match="false"` para conservar el texto libre y elegir sugerencias manualmente. Un campo vacío es válido salvo con `required`. Admite ayuda, errores y `validator` adicional.
 
 ## Filtro de listas
 
@@ -337,11 +340,11 @@ En Bootstrap se utiliza `form-floating` oficial; el input genera el placeholder 
 </UiContainer>
 ```
 
-`span` admite 1–12 o `auto`; sin `span`, las columnas comparten el espacio disponible. `sm`, `md`, `lg`, `xl` y `xxl` sobrescriben el ancho desde 576, 768, 992, 1200 y 1400px respectivamente. `gap` admite `none`, `xs`, `sm`, `md`, `lg`, `xl` (por defecto `md`) y controla ambos ejes. `fluid` ocupa todo el ancho; sin él, el container centra y limita el contenido. Los cinco adapters implementan esta API; Bootstrap la convierte a sus clases oficiales y los demás utilizan su CSS de estructura. El playground incluye ejemplos bajo Grid.
+`span` admite 1–12 o `auto`; sin `span`, las columnas comparten el espacio disponible. `sm`, `md`, `lg`, `xl` y `xxl` sobrescriben el ancho desde 576, 768, 992, 1200 y 1400px respectivamente. `gap` admite `none`, `xs`, `sm`, `md`, `lg`, `xl` (por defecto `md`) y controla ambos ejes. `fluid` ocupa todo el ancho; sin él, el container centra y limita el contenido. Los seis adapters implementan esta API; Bootstrap la convierte a sus clases oficiales y los demás utilizan su CSS de estructura. El playground incluye ejemplos bajo Grid.
 
 ## Stepper y Wizard
 
-`UiStepper` muestra etapas completadas, actuales y pendientes en los cinco adapters. Recibe `items` con `{ id, label, description?, disabled?, completed? }`, IDs únicos string/number y `v-model` con el ID activo. `orientation` admite `horizontal` (por defecto) o `vertical`. `readonly` muestra solo el indicador; `linear` bloquea la selección de etapas futuras. Los slots `item` y `marker` permiten personalizar texto y marcador. Las flechas, Home y End mueven el foco, y Enter/Espacio seleccionan una etapa habilitada.
+`UiStepper` muestra etapas completadas, actuales y pendientes en los seis adapters. Recibe `items` con `{ id, label, description?, disabled?, completed? }`, IDs únicos string/number y `v-model` con el ID activo. `orientation` admite `horizontal` (por defecto) o `vertical`. `readonly` muestra solo el indicador; `linear` bloquea la selección de etapas futuras. Los slots `item` y `marker` permiten personalizar texto y marcador. Las flechas, Home y End mueven el foco, y Enter/Espacio seleccionan una etapa habilitada.
 
 ```vue
 <UiStepper v-model="etapa" :items="etapas" orientation="horizontal" />
@@ -381,7 +384,7 @@ El wizard emite `change`, `finish`, `cancel` e `invalid`, además de `update:mod
 
 ## Toolbar
 
-`UiToolbar` está disponible con la misma API en los cinco adapters. Se inspira en [Tabbar de Konsta](https://konstaui.com/vue/tabbar); Bootstrap utiliza [Navs](https://getbootstrap.com/docs/5.3/components/navs-tabs/). La barra es navegación, no un contenedor de paneles como `UiTabs`.
+`UiToolbar` está disponible con la misma API en los seis adapters. Se inspira en [Tabbar de Konsta](https://konstaui.com/vue/tabbar); Bootstrap utiliza [Navs](https://getbootstrap.com/docs/5.3/components/navs-tabs/). La barra es navegación, no un contenedor de paneles como `UiTabs`.
 
 ```vue
 <script setup>
@@ -473,7 +476,7 @@ El slot reemplaza la prop de texto `header`; sin el slot esa prop sigue funciona
 
 ## Gráficos
 
-Los cinco adapters incluyen `UiChart`, basado en Chart.js (dependencia de cada adapter y cargada de forma diferida; no requiere instalación adicional en la aplicación).
+Los seis adapters incluyen `UiChart`, basado en Chart.js (dependencia de cada adapter y cargada de forma diferida; no requiere instalación adicional en la aplicación).
 
 ```vue
 <script setup>
@@ -524,7 +527,7 @@ export default defineConfig({
 })
 ```
 
-Cambia la ruta `basecoat` por el adapter elegido. Incluir sus fuentes permite generar también los iconos internos de búsqueda, navegación y temas. El generador detecta referencias literales; los nombres construidos dinámicamente requieren incluir sus referencias en la generación. La aplicación desplegada utiliza CSS local y no consulta una API de iconos en ejecución. El [Vite config del playground](playground/vite.config.js) muestra cómo escanear los cinco adapters del workspace.
+Cambia la ruta `basecoat` por el adapter elegido. Incluir sus fuentes permite generar también los iconos internos de búsqueda, navegación y temas. El generador detecta referencias literales; los nombres construidos dinámicamente requieren incluir sus referencias en la generación. La aplicación desplegada utiliza CSS local y no consulta una API de iconos en ejecución. El [Vite config del playground](playground/vite.config.js) muestra cómo escanear los seis adapters del workspace.
 
 ## Menús, pestañas y notificaciones
 

@@ -20,7 +20,8 @@ export default defineConfig(({ mode }) => {
         basecoat: fileURLToPath(new URL('./basecoat.html', import.meta.url)),
         terminal: fileURLToPath(new URL('./terminal.html', import.meta.url)),
         konsta: fileURLToPath(new URL('./konsta.html', import.meta.url)),
-        slate: fileURLToPath(new URL('./slate.html', import.meta.url))
+        slate: fileURLToPath(new URL('./slate.html', import.meta.url)),
+        webtui: fileURLToPath(new URL('./webtui.html', import.meta.url))
       } }
     },
     plugins: [vue(), iconForge({ component: 'UiIcon', source: ['src', ...names.map(name => `../packages/${name}/src`), '../packages/layouts/src'] }), {

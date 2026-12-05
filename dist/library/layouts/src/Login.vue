@@ -35,7 +35,7 @@ function submit() {
       <UiInput :model-value="email" type="email" :label="emailLabel" :placeholder="emailPlaceholder" autocomplete="email" required :disabled="disabled || loading" @update:model-value="emit('update:email', $event)" />
       <UiInput :model-value="password" type="password" :label="passwordLabel" autocomplete="current-password" required :disabled="disabled || loading" @update:model-value="emit('update:password', $event)" />
       <UiCheckbox :model-value="remember" :label="rememberLabel" :disabled="disabled || loading" @update:model-value="emit('update:remember', $event)" />
-      <UiButton class="ui-login-submit w-100" type="submit" :loading="loading" :disabled="disabled">{{ submitLabel }}</UiButton>
+      <UiButton class="ui-login-submit" type="submit" :loading="loading" :disabled="disabled">{{ submitLabel }}</UiButton>
       <slot name="footer" />
     </form>
   </main>
@@ -47,5 +47,5 @@ function submit() {
 .ui-login-form { width: min(100%, 22rem); }
 .ui-login-brand { display: flex; justify-content: center; margin-bottom: 1rem; }
 .ui-login-title { margin: 0 0 1.5rem; font-size: 1.5rem; font-weight: 600; text-align: center; }
-.ui-login-submit { margin-top: .5rem; }
+.ui-login-form .ui-login-submit { width: 100%; margin-top: .5rem; }
 </style>

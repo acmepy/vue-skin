@@ -18,3 +18,12 @@ const items = computed(() => availableAdapters.map(item => ({
     <UiDropdown :label="'Adapter: ' + label" :items="items" variant="outline-secondary" size="sm" align="end" />
   </div>
 </template>
+
+<style scoped>
+.playground-adapter-selector :deep(button[aria-expanded]) {
+  box-sizing: border-box;
+  block-size: 2rem;
+  min-block-size: 2rem;
+  padding-block: 0;
+}
+</style>

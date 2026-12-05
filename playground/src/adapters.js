@@ -3,7 +3,8 @@ export const availableAdapters = Object.freeze([
   Object.freeze({ value: 'basecoat', label: 'Basecoat', page: 'basecoat.html' }),
   Object.freeze({ value: 'terminal', label: 'Terminal', page: 'terminal.html' }),
   Object.freeze({ value: 'konsta', label: 'Konsta UI', page: 'konsta.html' }),
-  Object.freeze({ value: 'slate', label: 'Slate', page: 'slate.html' })
+  Object.freeze({ value: 'slate', label: 'Slate', page: 'slate.html' }),
+  Object.freeze({ value: 'webtui', label: 'WebTUI', page: 'webtui.html' })
 ])
 
 export function adapterHref(value, currentHref, baseUrl = '/', section) {

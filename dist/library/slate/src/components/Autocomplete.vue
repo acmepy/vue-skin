@@ -72,8 +72,13 @@ function update(event) {
   validationError.value = ''
   text.value = event.target.value
   requested.value = true
-  emit('update:modelValue', text.value)
+  const deleting = event.inputType?.startsWith('delete')
+  const singleMatch = focused.value && props.requireMatch && !event.isComposing && !deleting && matches.value.length === 1
+    ? matches.value[0]
+    : undefined
+  if (!singleMatch) emit('update:modelValue', text.value)
   emit('input', event)
+  if (singleMatch) select(singleMatch)
 }
 function select(entry) {
   if (props.disabled || props.readonly) return
@@ -104,9 +109,9 @@ function keydown(event) {
     activeIndex.value = !wasOpen || activeIndex.value < 0
       ? event.key === 'ArrowDown' ? 0 : count - 1
       : (activeIndex.value + (event.key === 'ArrowDown' ? 1 : -1) + count) % count
-  } else if (event.key === 'Enter' && expanded.value && activeIndex.value >= 0) {
+  } else if (event.key === 'Enter' && expanded.value && (activeIndex.value >= 0 || matches.value.length === 1)) {
     event.preventDefault()
-    select(matches.value[activeIndex.value])
+    select(matches.value[Math.max(0, activeIndex.value)])
   } else if (event.key === 'Escape' && expanded.value) {
     event.preventDefault()
     event.stopPropagation()

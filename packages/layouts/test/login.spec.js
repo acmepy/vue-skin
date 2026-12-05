@@ -1,5 +1,9 @@
 import { mount } from '@vue/test-utils'
+import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { describe, expect, it } from 'vitest'
+import { createVueSkin } from '@vue-skin/core'
+import Slate from '../../slate/src/index.js'
 import { UiLogin } from '../src/index.js'
 
 const components = {
@@ -10,6 +14,26 @@ const components = {
 }
 
 describe('UiLogin', () => {
+  it('makes the Slate submit button as wide as the form using shared layout styles', () => {
+    const require = createRequire(import.meta.url)
+    const source = readFileSync(require.resolve('../src/Login.vue'), 'utf8')
+    const style = document.createElement('style')
+    style.textContent = source.match(/<style>([\s\S]*?)<\/style>/)[1]
+    document.head.append(style)
+    const wrapper = mount(UiLogin, {
+      attachTo: document.body,
+      global: { plugins: [createVueSkin({ adapter: Slate, theme: { persist: false } })] }
+    })
+    try {
+      const button = wrapper.get('button[type="submit"]')
+      expect(button.classes()).toContain('sl-button')
+      expect(getComputedStyle(button.element).width).toBe('100%')
+    } finally {
+      wrapper.unmount()
+      style.remove()
+    }
+  })
+
   it('binds credentials and emits them on submit', async () => {
     const wrapper = mount(UiLogin, {
       props: { email: 'ana@example.com', password: 'secret', remember: true, fullHeight: false },

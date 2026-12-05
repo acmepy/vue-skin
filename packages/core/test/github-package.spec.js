@@ -7,10 +7,10 @@ describe('GitHub package', () => {
     const manifest = JSON.parse(readFileSync('package.json', 'utf8'))
     for (const hook of ['prepare', 'preinstall', 'install', 'postinstall', 'prepack']) expect(manifest.scripts[hook]).toBeUndefined()
     expect(manifest.scripts.build).toContain('node scripts/package-github.js')
-    for (const asset of ['bootstrap/src/styles/base.css', 'basecoat/src/styles/vendor/basecoat.css', 'konsta/src/styles/vendor/konsta.css', 'terminal/src/styles/vendor/terminal.css']) {
+    for (const asset of ['bootstrap/src/styles/base.css', 'basecoat/src/styles/vendor/basecoat.css', 'konsta/src/styles/vendor/konsta.css', 'terminal/src/styles/vendor/terminal.css', 'webtui/src/styles/webtui.css']) {
       expect(existsSync('dist/library/' + asset), asset).toBe(true)
     }
-    for (const name of ['core', 'layouts', 'konsta', 'bootstrap', 'basecoat', 'terminal', 'slate']) {
+    for (const name of ['core', 'layouts', 'konsta', 'bootstrap', 'basecoat', 'terminal', 'slate', 'webtui']) {
       const entry = manifest.exports['./' + name]
       expect(existsSync(typeof entry === 'string' ? entry : entry.import)).toBe(true)
     }

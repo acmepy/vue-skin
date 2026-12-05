@@ -64,7 +64,8 @@
 .tc-autocomplete-popover,.tc-dropdown-popover { position:absolute; top:100%; left:0; min-width:100%; z-index:30; margin-top:.25rem; padding:.25rem; border:1px solid var(--border); border-radius:var(--radius); background:var(--popover); color:var(--popover-foreground); box-shadow:0 4px 12px #0002; }
 .tc-autocomplete-popover { max-height:16rem; overflow-y:auto; }
 .tc-autocomplete-popover [role=option],.tc-dropdown-popover [role=menuitem] { display:block; width:100%; padding:.5rem .65rem; cursor:pointer; text-align:start; border-radius:.25rem; white-space:normal; }
-.tc-autocomplete-popover [aria-selected=true],.tc-dropdown-popover [role=menuitem]:focus,.tc-dropdown-popover [role=menuitem]:hover { background:var(--accent); color:var(--accent-foreground); outline:none; }
+.tc-dropdown-popover [role=menuitem]:focus,.tc-dropdown-popover [role=menuitem]:hover { background:var(--accent); color:var(--accent-foreground); outline:none; }
+.tc-autocomplete-popover [role=option][aria-selected=true] { background:var(--accent); color:var(--accent-foreground); outline:1px solid var(--ring); outline-offset:-1px; }
 .tc-dropdown-popover [aria-disabled=true] { opacity:.5; cursor:not-allowed; }
 .tc-data-table { min-width:0; container-type:inline-size; }
 @container (max-width: 767.98px) { .tc-data-table .tc-table-toolbar { width:100%!important; } }
@@ -344,6 +345,8 @@ button:disabled,[aria-disabled=true] { cursor:not-allowed; opacity:.55; }
 
 /* Anchored dropdowns stay in normal component ancestry; cards must not clip them. */
 .tc-dropdown { display:inline-block; position:relative; vertical-align:middle; }
+.tc-dropdown > .tc-dropdown-trigger { gap:.25rem; }
+.tc-dropdown-indicator { flex:none; white-space:nowrap; }
 .tc-dropdown-popover { position:absolute; inset:auto; top:100%; left:0; z-index:30; display:block; width:max-content; min-width:max(100%,12rem); max-width:calc(100vw - 1rem); margin-top:.25rem; }
 .tc-dropdown[data-align=end] > .tc-dropdown-popover { left:auto; right:0; }
 .tc-dropdown-popover [role=menuitem] { overflow-wrap:anywhere; }
