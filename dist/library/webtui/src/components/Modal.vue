@@ -32,8 +32,8 @@ onMounted(() => sync(props.modelValue))
 onBeforeUnmount(() => { disposed = true; if (element.value?.open) element.value.close?.(); previousFocus?.focus?.() })
 </script>
 <template>
-  <dialog ref="element" class="dialog wt-modal" :class="{ 'wt-modal-centered': centered }" :aria-labelledby="title ? id + '-title' : undefined" @cancel.prevent="requestClose" @close="closed" @pointerdown="backdropPress = $event.target === element" @click="backdropPress && $event.target === element && requestClose()">
-    <article class="wt-modal-content" :class="['wt-modal-' + (size || 'md'), { 'wt-modal-toned': tone }]">
+  <dialog ref="element" class="wt-modal" :size-="size === 'fullscreen' ? 'full' : size === 'sm' ? 'small' : 'default'" :data-size="size || 'md'" :position-="size === 'fullscreen' ? 'start start' : centered ? 'center center' : 'center start'" :aria-labelledby="title ? id + '-title' : undefined" @cancel.prevent="requestClose" @close="closed" @pointerdown="backdropPress = $event.target === element" @click="backdropPress && $event.target === element && requestClose()">
+    <article class="wt-modal-content" :box-="size === 'fullscreen' ? undefined : 'square'" :class="{ 'wt-modal-toned': tone }">
       <header v-if="title || $slots.header" :data-tone="tone"><slot name="header"><h2 :id="id + '-title'">{{ title }}</h2></slot></header>
       <button v-if="closable" class="wt-modal-close" type="button" aria-label="Cerrar" @click="requestClose">×</button>
       <section><slot /></section><footer v-if="$slots.footer"><slot name="footer" /></footer>

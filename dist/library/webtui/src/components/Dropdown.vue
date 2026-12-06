@@ -1,6 +1,6 @@
 <script setup>
 import { nextTick, onBeforeUnmount, ref, useId, watch } from 'vue'
-import { Button } from './basic.js'
+import { buttonAttrs } from './basic.js'
 
 const props = defineProps({ label: String, items: { type: Array, default: () => [] }, variant: { default: 'primary' }, size: String, align: { default: 'start' }, disabled: Boolean })
 const emit = defineEmits(['select', 'show', 'shown', 'hide', 'hidden'])
@@ -11,7 +11,7 @@ const menu = ref()
 const open = ref(false)
 let disposed = false
 const close = () => { open.value = false }
-const focusTrigger = () => trigger.value?.$el?.focus()
+const focusTrigger = () => trigger.value?.focus()
 function outside(event) { if (!root.value?.contains(event.target)) close() }
 function toggle() { if (!props.disabled) open.value = !open.value }
 watch(open, async value => {
@@ -51,13 +51,13 @@ onBeforeUnmount(() => { disposed = true; document.removeEventListener('pointerdo
 </script>
 
 <template>
-  <div ref="root" class="wt-dropdown" :data-align="align" @keydown="keydown">
-    <Button ref="trigger" class="wt-dropdown-trigger" :variant="variant" :size="size" :disabled="disabled" aria-haspopup="menu" :aria-controls="open ? id : undefined" :aria-expanded="open" @click="toggle">
+  <details ref="root" class="wt-dropdown" is-="popover" :open="open" @keydown="keydown">
+    <summary ref="trigger" v-bind="buttonAttrs(variant, size)" :box-="undefined" class="wt-dropdown-trigger" role="button" :aria-disabled="disabled || undefined" :tabindex="disabled ? -1 : 0" aria-haspopup="menu" :aria-controls="open ? id : undefined" :aria-expanded="open" @click.prevent="toggle">
       <span>{{ label }}</span>
       <span class="wt-dropdown-indicator" aria-hidden="true">{{ open ? '▴' : '▾' }}</span>
-    </Button>
-    <div v-if="open" ref="menu" :id="id" role="menu" class="wt-dropdown-popover">
+    </summary>
+    <div v-if="open" ref="menu" :id="id" role="menu" class="wt-dropdown-popover" :position-="align === 'end' ? 'baseline-right bottom' : 'baseline-left bottom'">
       <component v-for="(item, index) in items" :key="index" :is="item.href ? 'a' : 'button'" :href="item.disabled ? undefined : item.href" :type="item.href ? undefined : 'button'" role="menuitem" :aria-disabled="item.disabled || undefined" :disabled="item.disabled" :tabindex="item.disabled ? -1 : 0" @click="item.disabled ? $event.preventDefault() : choose(item)">{{ item.label }}</component>
     </div>
-  </div>
+  </details>
 </template>

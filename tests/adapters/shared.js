@@ -134,7 +134,7 @@ export function adapterSuite(adapter, prefix) {
     it('opens dropdowns, supports keyboard navigation and emits selection', async () => {
       const { wrapper, target } = render(adapter.components.Dropdown, { label:'Opciones', items:[{label:'Editar',value:1},{label:'Deshabilitado',disabled:true},{label:'Documentación',href:'/docs'}] })
       const surface = new DOMWrapper(target)
-      await wrapper.get('button').trigger('click')
+      await wrapper.get('[aria-haspopup="menu"]').trigger('click')
       expect(surface.findAll('[role="menuitem"]')).toHaveLength(3)
       await surface.get('[role="menuitem"]').trigger('click')
       expect(wrapper.emitted('select').at(-1)[0].value).toBe(1)

@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, watch } from 'vue'
 import { UiIcon, useTheme } from '@vue-skin/core'
+import { Button } from './basic.js'
 
 const props = defineProps({ modelValue: String, storageKey: { type: String, default: 'themeMode' }, persist: { type: Boolean, default: true } })
 const emit = defineEmits(['update:modelValue', 'change'])
@@ -31,5 +32,5 @@ onMounted(() => {
 })
 </script>
 <template>
-<button type="button" class="button wt-square-button" data-variant="outline" :aria-pressed="currentTheme === 'dark'" :aria-label="currentTheme === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro'" :title="currentTheme === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro'" @click="toggle"><UiIcon v-if="currentTheme === 'dark'" key="light" name="mdi:weather-sunny" size="16" /><UiIcon v-else key="dark" name="mdi:weather-night" size="16" /></button>
+<Button class="wt-square-button" variant="outline" :aria-pressed="currentTheme === 'dark'" :aria-label="currentTheme === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro'" :title="currentTheme === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro'" @click="toggle"><UiIcon v-if="currentTheme === 'dark'" key="light" name="mdi:weather-sunny" size="16" /><UiIcon v-else key="dark" name="mdi:weather-night" size="16" /></Button>
 </template>

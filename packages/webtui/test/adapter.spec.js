@@ -14,6 +14,45 @@ it('ships the scoped WebTUI indicators for unchecked and checked radio buttons',
   expect(webtuiCss).toMatch(/:where\(\[data-ui-webtui\]\) input\[type=radio\]:checked:after/)
 })
 
+it('maps button sizing, outline and pill badges to WebTUI attributes', () => {
+  const button = mount(WebTui.components.Button, { props: { size: 'sm', variant: 'outline-primary', loading: true } })
+  const badge = mount(WebTui.components.Badge, { props: { variant: 'success', pill: true } })
+  try {
+    expect(button.attributes()).toMatchObject({ 'is-': 'button', 'size-': 'small', 'box-': 'square', 'aria-busy': 'true' })
+    expect(button.element.disabled).toBe(true)
+    expect(badge.attributes()).toMatchObject({ 'is-': 'badge', 'cap-': 'round', 'data-tone': 'success' })
+  } finally {
+    button.unmount()
+    badge.unmount()
+  }
+})
+
+it('anchors its official popover to the end and restores trigger focus after Escape', async () => {
+  const wrapper = mount(WebTui.components.Dropdown, {
+    attachTo: document.body,
+    props: { label: 'Opciones', align: 'end', items: [{ label: 'Oculto', disabled: true }, { label: 'Editar' }] }
+  })
+  try {
+    expect(wrapper.get('details').attributes('is-')).toBe('popover')
+    const trigger = wrapper.get('summary')
+    await trigger.trigger('keydown', { key: 'ArrowDown' })
+    const menu = wrapper.get('[role="menu"]')
+    expect(menu.attributes('position-')).toBe('baseline-right bottom')
+    expect(document.activeElement.textContent).toBe('Editar')
+    await menu.trigger('keydown', { key: 'Escape' })
+    expect(trigger.attributes('aria-expanded')).toBe('false')
+    expect(document.activeElement).toBe(trigger.element)
+  } finally { wrapper.unmount() }
+})
+
+it('loads native styles for the accordion, dialog, popover and textarea', () => {
+  const cssPath = createRequire(import.meta.url).resolve('../src/styles/webtui.css')
+  const css = readFileSync(cssPath, 'utf8')
+  for (const selector of ['details[is-~=accordion]', 'dialog[size-=full]', 'details[is-~=popover]', 'textarea']) {
+    expect(css).toContain(':where([data-ui-webtui]) ' + selector)
+  }
+})
+
 it('uses the shared labeled box for multiline input and associates its error', async () => {
   const wrapper = mount(WebTui.components.Textarea, {
     props: { id: 'notes', label: 'Notas', rows: 4, error: 'Revisa las notas' }

@@ -5,13 +5,17 @@ import postcss from 'postcss'
 const require = createRequire(import.meta.url)
 const modules = [
   'utils/box',
+  'components/accordion',
   'components/button',
   'components/badge',
   'components/checkbox',
+  'components/dialog',
   'components/input',
+  'components/popover',
   'components/radio',
   'components/switch',
-  'components/table'
+  'components/table',
+  'components/textarea'
 ]
 const scope = ':where([data-ui-webtui])'
 const css = modules.map(name => {
