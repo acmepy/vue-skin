@@ -90,6 +90,8 @@ La API común normaliza props, slots, eventos y `v-model`; el HTML y la aparienc
 
 `UiThemeSelector` permite elegir Claro/Oscuro/Sistema, color de acento, Vibrant y Monochrome. Comparte estado con todos los `UiThemeSwitcher` de la aplicación y recuerda la elección.
 
+Para cambiar colores directamente desde CSS, consulta la [guía de variables de tema](THEMING.md).
+
 Por defecto muestra un botón cuadrado de paleta que abre un modal pequeño y centrado. `UiAppLayout` lo integra en el navbar junto al switcher rápido. Los colores se eligen con muestras circulares sin texto, con tooltip, nombre accesible y selección marcada. Para mostrar el panel directamente en una página de ajustes, usa `<UiThemeSelector inline />`. `label` personaliza el título del modal y el nombre del botón (por defecto «Apariencia»).
 
 La sección Apariencia usa tres botones de solo icono: sol (Claro), luna (Oscuro) y círculo de dos mitades (Sistema). Sus nombres se conservan como tooltip y etiqueta accesible; el modo elegido se indica con `aria-pressed` y estado visual activo.
