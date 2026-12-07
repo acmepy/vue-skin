@@ -1,7 +1,7 @@
 <script setup>
 import '../styles/base.css'
 import '../styles/Button.css'
-import '../styles/Spinner.css'
+import Spinner from './Spinner.vue'
 defineOptions({ inheritAttrs: false })
 
 defineProps({
@@ -21,7 +21,7 @@ defineProps({
     :type="type"
     :disabled="disabled || loading"
   >
-    <span v-if="loading" class="spinner-border spinner-border-sm me-2" aria-hidden="true" />
+    <Spinner v-if="loading" size="sm" label="" class="me-2" aria-hidden="true" />
     <slot name="icon" />
     <slot />
   </button>

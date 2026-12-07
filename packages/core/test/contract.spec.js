@@ -6,9 +6,11 @@ const components = Object.fromEntries(requiredComponents.map((name) => [name, {}
 
 describe('adapter contract', () => {
   it('centralizes the public API names for every required component', () => {
-    expect(Object.keys(componentContracts)).toEqual(requiredComponents)
+    expect(Object.keys(componentContracts).filter(name => name !== 'InputLookup')).toEqual(requiredComponents)
     expect(componentContracts.Modal.props).toEqual(['modelValue', 'title', 'size', 'centered', 'closable'])
     expect(componentContracts.Input.props).toContain('error')
+    expect(componentContracts.Input.props).not.toContain('values')
+    expect(componentContracts.InputLookup.props).toContain('values')
     expect(componentContracts.Container.props).toEqual(['fluid'])
     expect(componentContracts.Row.props).toEqual(['gap'])
     expect(componentContracts.Col.props).toEqual(['span', 'sm', 'md', 'lg', 'xl', 'xxl'])
@@ -33,5 +35,17 @@ describe('adapter contract', () => {
     createVueSkin({ adapter: { name: 'test', components } }).install(app)
 
     expect([...registered.keys()]).toEqual([...requiredComponents.map((name) => `Ui${name}`), 'UiDialogHost'])
+  })
+
+  it('registers UiInputLookup when an adapter implements it', () => {
+    const component = {}
+    const registered = new Map()
+    const app = {
+      component: (name, definition) => registered.set(name, definition),
+      provide: () => {},
+      config: { globalProperties: {} }
+    }
+    createVueSkin({ adapter: { name: 'test', components: { ...components, InputLookup: component } } }).install(app)
+    expect(registered.get('UiInputLookup')).toBe(component)
   })
 })

@@ -2,12 +2,13 @@
 import FormField from './FormField.vue'
 import { computed, ref, watch } from 'vue'
 import PasswordToggle from './PasswordToggle.vue'
+import { InputControl } from '../../../core/src/primitives/inputGroup.js'
 
 defineOptions({ inheritAttrs: false })
 const props = defineProps({
   modelValue: [String, Number], id: String, label: String, type: { type: String, default: 'text' }, name: String,
   placeholder: String, help: String, tooltip: String, error: [String, Boolean], validator: Function, disabled: Boolean,
-  readonly: Boolean, required: Boolean, autocomplete: String, floating: Boolean
+  readonly: Boolean, required: Boolean, autocomplete: String, floating: Boolean, controlLayout: Object
 })
 const emit = defineEmits(['update:modelValue', 'input', 'change', 'focus', 'blur'])
 const passwordVisible = ref(false)
@@ -38,11 +39,17 @@ function update(event) {
 defineExpose({ validate })
 </script>
 <template>
-  <FormField v-bind="props" :floating="isFloating" :error="displayedError">
+  <FormField :id="id" :label="label" :help="help" :tooltip="tooltip" :floating="isFloating" :error="displayedError">
     <template #default="field">
-      <input v-bind="$attrs" class="input" :id="field.inputId" :type="inputType" :name="name" :value="modelValue" :placeholder="isFloating ? (placeholder || label) : placeholder" :disabled="disabled" :readonly="readonly" :required="required" :autocomplete="autocomplete" :aria-invalid="displayedError ? 'true' : undefined" :aria-describedby="field.describedBy" @input="update" @change="emit('change', $event)" @focus="emit('focus', $event)" @blur="validate(); emit('blur', $event)" />
+      <component :is="controlLayout || InputControl" v-bind="controlLayout ? { invalid: Boolean(displayedError), disabled } : {}">
+        <slot v-if="controlLayout" name="prefix" />
+        <input v-bind="$attrs" class="input" :id="field.inputId" :type="inputType" :name="name" :value="modelValue" :placeholder="isFloating ? (placeholder || label) : placeholder" :disabled="disabled" :readonly="readonly" :required="required" :autocomplete="autocomplete" :aria-invalid="displayedError ? 'true' : undefined" :aria-describedby="field.describedBy" @input="update" @change="emit('change', $event)" @focus="emit('focus', $event)" @blur="validate(); emit('blur', $event)" />
+        <PasswordToggle v-if="controlLayout && type === 'password'" class="bc-password-toggle-group"
+          :visible="passwordVisible" :disabled="disabled" :controls="field.inputId" @toggle="passwordVisible = !passwordVisible" />
+        <slot v-if="controlLayout" name="suffix" />
+      </component>
     </template>
-    <template v-if="type === 'password'" #control-end="field">
+    <template v-if="!controlLayout && type === 'password'" #control-end="field">
       <PasswordToggle :visible="passwordVisible" :disabled="disabled" :controls="field.inputId" @toggle="passwordVisible = !passwordVisible" />
     </template>
   </FormField>

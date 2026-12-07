@@ -10,10 +10,13 @@ import KonstaInput from '../../konsta/src/components/Input.vue'
 import KonstaGroup from '../../konsta/src/components/InputGroup.vue'
 import SlateInput from '../../slate/src/components/Input.vue'
 import SlateGroup from '../../slate/src/components/InputGroup.vue'
+import WebTuiInput from '../../webtui/src/components/Input.vue'
+import WebTuiGroup from '../../webtui/src/components/InputGroup.vue'
 
 const adapters = {
   bootstrap: [BootstrapInput, BootstrapGroup], basecoat: [BasecoatInput, BasecoatGroup],
-  terminal: [TerminalInput, TerminalGroup], konsta: [KonstaInput, KonstaGroup], slate: [SlateInput, SlateGroup]
+  terminal: [TerminalInput, TerminalGroup], konsta: [KonstaInput, KonstaGroup], slate: [SlateInput, SlateGroup],
+  webtui: [WebTuiInput, WebTuiGroup]
 }
 const wrappers = []
 afterEach(() => wrappers.splice(0).forEach(({ wrapper, form }) => { wrapper.unmount(); form.remove() }))
@@ -128,7 +131,10 @@ for (const [name, components] of Object.entries(adapters)) {
 
     if (kind === 'InputGroup') it('preserves prefix/suffix text and slots around the toggle', async () => {
       const { wrapper } = render(component, { prefix: 'Clave', suffix: 'Privada' }, { prefix: '<span>Antes</span>', suffix: '<button type="button">Copiar</button>' })
+      expect(wrapper.findComponent(components[0]).exists()).toBe(true)
+      expect(wrapper.get('label').element.closest('.ui-input-group')).toBeNull()
       const toggle = wrapper.get('button[aria-controls]')
+      if (name === 'webtui') expect(toggle.element.closest('.wt-input-box[box-="round"]')).not.toBeNull()
       expect(wrapper.text()).toContain('ClaveAntes')
       expect(wrapper.text()).toContain('PrivadaCopiar')
       await toggle.trigger('click')

@@ -1,334 +1,142 @@
-# Implementar adapter WebTUI para Vue Skin
+Implementá en vue-skin un sistema compartido de manejo de teclado para aplicaciones de gestión con interacción similar a un sistema DOS/legacy.
 
-## Objetivo
+Primero inspeccioná la arquitectura, el contrato de componentes y los adapters existentes. Integrá la solución siguiendo sus convenciones. El adapter WebTUI está en desarrollo: el comportamiento debe ser independiente del adapter y reutilizable por todos.
 
-Implementar un nuevo adapter `@vue-skin/webtui` basado en WebTUI, manteniendo la arquitectura, el contrato público y las convenciones existentes de Vue Skin.
+OBJETIVO
 
-Referencias oficiales:
+Cada pantalla debe poder declarar:
+- Sus acciones y atajos.
+- El orden de navegación de sus campos.
+- El contexto en el que se habilita cada acción.
+- La consulta de valores disponible para cada campo.
 
-- https://webtui.ironclad.sh/
-- https://webtui.ironclad.sh/installation/vite/
-- https://github.com/webtui/webtui
+Separar el comportamiento de teclado de la presentación y de la lógica de negocio.
 
-WebTUI debe incorporarse como un sexto adapter independiente, sin reemplazar ni modificar el comportamiento de los adapters existentes.
+ARQUITECTURA
 
-## 1. Análisis previo
+Crear un administrador común de teclado y mecanismos de registro declarativos para pantallas, ventanas y controles.
 
-Antes de implementar:
+Los nombres concretos de componentes, composables y propiedades deben respetar las convenciones actuales de vue-skin.
 
-- Leer `AGENTS.md`, `IMPLEMENTATION.md`, `DESIGN-GUIDANCE.md` y `README.md`.
-- Revisar el contrato actual de componentes en `packages/core`.
-- Analizar `packages/terminal` como referencia funcional.
-- Revisar `packages/basecoat` y `packages/bootstrap` como referencia para la preparación y distribución del CSS.
-- Consultar la documentación oficial de WebTUI para identificar sus componentes, atributos, utilidades, variables y temas.
-- Identificar qué componentes tienen soporte nativo en WebTUI y cuáles necesitan una implementación complementaria.
+Debe existir una jerarquía de contextos:
+aplicación → pantalla → ventana/modal → selector o lista de valores.
 
-Presentar un plan breve de implementación antes de realizar cambios. No asumir APIs, atributos ni variables CSS que no estén documentados.
+El contexto activo más específico tiene prioridad. Una tecla debe producir una sola acción.
 
-## 2. Estructura del adapter
+No registrar un manejador global independiente por cada campo. Limpiar registros y listeners al desmontar o desactivar componentes.
 
-Crear una estructura consistente con los demás adapters:
+FOCO Y NAVEGACIÓN
 
-```text
-packages/webtui/
-├── package.json
-├── README.md
-├── index.d.ts
-└── src/
-    ├── index.js
-    ├── theme.js
-    ├── components/
-    └── styles/
-        ├── index.css
-        └── integration.css
-```
+- Permitir declarar explícitamente el orden de los campos.
+- Tab avanza y Shift+Tab retrocede.
+- Enter confirma el ingreso y avanza cuando el control y la pantalla lo permitan.
+- Validar antes de avanzar. Si falla, conservar el foco y mostrar el error.
+- Admitir validaciones asíncronas y evitar acciones duplicadas mientras se resuelven.
+- Considerar campos ocultos, deshabilitados y condicionales.
+- Permitir configurar si un campo de solo lectura participa de la navegación.
+- Al abrir una ventana, enfocar el control inicial correspondiente.
+- Al cerrarla, devolver el foco al control que la abrió.
+- Mantener el foco dentro del modal activo cuando corresponda.
+- Mostrar el foco de forma consistente en todos los adapters.
 
-Adaptar esta estructura si las convenciones actuales del repositorio lo requieren.
+Enter no debe interferir con áreas de texto multilínea, composición de texto ni controles que tengan su propio comportamiento de confirmación.
 
-El adapter debe poder utilizarse de ambas formas:
+ESC POR CAPAS
 
-```js
-import WebTUI from '@vue-skin/webtui'
-```
+Esc debe cerrar o cancelar solamente la instancia activa:
+1. Selector o lista de valores.
+2. Ventana secundaria.
+3. Pantalla.
 
-```js
-import WebTUI from 'vue-skin/webtui'
-```
+No debe cerrar varias capas con una sola pulsación.
 
-Su instalación debe mantener la API existente:
+La pantalla debe poder interceptar la salida para resolver cambios pendientes. El administrador emite la intención; la aplicación decide si necesita confirmación.
 
-```js
-app.use(createVueSkin({
-  adapter: WebTUI
-}))
-```
+ATAJOS DECLARABLES
 
-## 3. Integración de WebTUI
+Los atajos deben poder configurarse por pantalla, ventana o control. Cada contexto puede elegir la tecla o combinación de una acción y desactivar el atajo cuando corresponda. La barra de ayuda debe mostrar el atajo configurado.
 
-Utilizar el paquete oficial `@webtui/css`.
+Contemplar estas convenciones, sin habilitarlas automáticamente en todas las pantallas:
 
-- Aprovechar sus estilos, atributos HTML, utilidades y variables CSS nativas.
-- Utilizar la importación modular de CSS por componente cuando esté disponible.
-- Respetar el orden de las capas CSS (`@layer`) definido por WebTUI.
-- Preparar el CSS durante el proceso de construcción de Vue Skin.
-- Distribuir los estilos necesarios junto con el adapter.
-- No requerir configuración adicional de Vite en la aplicación consumidora.
-- No requerir Tailwind CSS.
-- No incorporar dependencias innecesarias.
-- No utilizar CDN ni fuentes remotas.
-- Garantizar el funcionamiento sin conexión a Internet.
+- Esc: salir o cancelar la instancia activa.
+- /: abrir las opciones de listado de la pantalla.
+- *: abrir Memo o lista de valores del campo activo.
+- ↑ / ↓: mover la selección en una consulta o grilla.
+- −: solicitar borrar el registro o renglón seleccionado.
+- +: solicitar agregar un registro o renglón.
+- F9: abrir el menú de operaciones.
+- F1: ayuda contextual.
+- F2: calculadora.
+- F10: grabar todo, únicamente en pantallas que declaren esa acción.
+- Alt+B: búsqueda por texto dentro de una consulta.
+- Alt+S: siguiente coincidencia dentro de esa consulta.
 
-El CSS personalizado debe limitarse a completar las funcionalidades que WebTUI no proporciona y a resolver necesidades de integración con Vue Skin.
+Los atajos pertenecen al contexto. Por ejemplo, Alt+S puede tener otra función fuera de una consulta.
 
-No recrear componentes visuales que WebTUI ya proporciona.
+También debe ser posible declarar navegación adicional para listados, como primera/última fila y avance por página, sin imponer combinaciones globales.
 
-## 4. Componentes
+LISTA DE VALORES / MEMO
 
-Implementar todos los componentes definidos en el contrato público actual de Vue Skin.
+- El atajo configurado abre la consulta asociada al campo enfocado, si existe. `*` es una opción que se habilita explícitamente.
+- `UiInputLookup` ya admite `key-lov="F9"` (la tecla de función F9), `key-lov="*"` y `:key-lov="false"` para desactivar el atajo. `key-lov` tiene prioridad sobre `values.shortcut`. Si se omiten ambos, se usa `Alt + ↓`.
+- La pantalla proporciona la consulta y recibe el valor seleccionado.
+- Enter confirma y devuelve el valor al campo de origen.
+- Esc cancela la selección.
+- Al cerrar, recuperar el foco del campo de origen.
+- Las flechas deben actuar sobre la lista mientras esté abierta.
+- No permitir que el atajo atraviese una ventana activa y opere sobre un campo del fondo.
 
-Utilizar `packages/terminal` como referencia para el comportamiento, pero no como dependencia ni como fuente de estilos visuales.
+CAMPOS DE FECHA
 
-Priorizar los componentes y utilidades nativas de WebTUI para:
+Implementar navegación por segmentos, respetando la máscara configurada; por ejemplo DD/MM/AAAA:
 
-- Botones y grupos de botones.
-- Inputs y formularios.
-- Checkbox, radio y switch.
-- Select y textarea.
-- Badges y alertas.
-- Cards y paneles.
-- Tablas y listas.
-- Tipografía y enlaces.
-- Contenedores y bordes.
+- Flecha izquierda: segmento anterior.
+- Flecha derecha: segmento siguiente.
+- Flecha arriba: decrementar el segmento activo.
+- Flecha abajo: incrementar el segmento activo.
+- Enter: validar y avanzar.
+- Tab y Shift+Tab: navegar entre campos.
 
-Para los componentes sin equivalente nativo, implementar la funcionalidad necesaria utilizando Vue, HTML semántico y las utilidades visuales de WebTUI.
+Usar operaciones de calendario: contemplar meses de distinta duración y años bisiestos. Si se cambia mes o año y el día deja de existir, ajustar al último día válido.
 
-Esto incluye, según corresponda:
+Distinguir entre texto parcialmente ingresado y una fecha confirmada. No completar silenciosamente una fecha inválida al abandonar el campo.
 
-- Autocomplete.
-- Input OTP.
-- Modal y Dialog.
-- Dropdown.
-- Tabs y Accordion.
-- Sidebar, Navbar y Toolbar.
-- Stepper.
-- Toast y Spinner.
-- DataTable.
-- Chart.
-- Selector de apariencia.
+Si hay un calendario o selector abierto, sus teclas tienen prioridad sobre la edición por segmentos.
 
-Mantener exactamente el contrato existente:
+EDICIÓN FRENTE A OPERACIONES
 
-- Props.
-- Eventos.
-- Slots.
-- `v-model`.
-- Métodos expuestos.
-- Validaciones.
-- Estados de carga.
-- Accesibilidad.
-- Navegación mediante teclado.
-- Comportamiento responsivo.
+Distinguir escribir un carácter de ejecutar un atajo:
 
-No modificar el contrato común para acomodar particularidades de WebTUI.
+- / dentro de una fecha puede ser un separador.
+- − dentro de un importe puede ser el signo.
+- + puede formar parte de una entrada permitida.
+- * puede tener significado dentro de una calculadora o expresión.
+- Retroceso y Suprimir editan el campo; no deben borrar un registro por defecto.
 
-## 5. Diseño visual
+Las acciones de agregar y borrar deben activarse en el modo o contexto adecuado, como navegación de registros o selección de una fila.
 
-El adapter debe conservar la identidad visual original de WebTUI.
+Normalizar las teclas equivalentes del teclado numérico y del teclado principal. Respetar la distribución del teclado.
 
-Priorizar:
+Respetar event.defaultPrevented, la composición de texto y las teclas ya consumidas por el control. Usar preventDefault solamente cuando se gestione efectivamente la tecla.
 
-- Tipografía monoespaciada.
-- Bordes y cajas de estilo terminal.
-- Interfaces compactas.
-- Alineación consistente con la cuadrícula tipográfica.
-- Separadores y paneles.
-- Jerarquía visual mediante colores y contraste.
-- Estados de foco claramente visibles.
+Permitir repetición para navegación e incremento de fechas, pero evitar que mantener una tecla presionada dispare múltiples altas, borrados, guardados o aperturas.
 
-Evitar convertir WebTUI en una imitación de Bootstrap, Basecoat o Terminal.css.
+ACCIONES Y AYUDA
 
-Prestar especial atención a las unidades tipográficas utilizadas por WebTUI, la altura de línea y el comportamiento de los componentes en pantallas pequeñas.
+El administrador debe emitir acciones o ejecutar callbacks registrados. No debe implementar guardado, borrado ni consultas de negocio.
 
-Los layouts compartidos deben funcionar sin modificaciones específicas para este adapter.
+Usar la misma declaración de acciones para generar la barra de ayuda contextual, por ejemplo:
 
-## 6. Sistema de temas
+[ESC] Sale [/] Lista [*] Memo [↑↓] Mueve [-] Borra [+] Agrega [F9] Menú
 
-Integrar WebTUI con el sistema de apariencia existente de Vue Skin.
+Mostrar solamente las acciones aplicables al contexto activo, evitando mantener por separado el texto de ayuda y los atajos reales.
 
-Mantener soporte para:
+ENTREGABLES
 
-- Light.
-- Dark.
-- System.
-- Color de acento.
-- Vibrant.
-- Monochrome.
-- Persistencia de preferencias.
-- `theme.target`.
+- Implementación integrada al contrato común de vue-skin.
+- Documentación de la API y de la resolución de prioridades.
+- Ejemplo funcional con formulario, fecha segmentada, grilla editable, modal y lista de valores.
+- Pruebas de prioridades, recuperación del foco, validación, edición de caracteres, fechas y limpieza de registros.
+- Verificación con los adapters disponibles, sin depender de que WebTUI esté terminado.
 
-Implementar el mapeo de las preferencias comunes a las variables CSS oficiales de WebTUI mediante `theme.js`.
-
-Mantener compatibilidad con:
-
-```vue
-<UiThemeSelector />
-<UiThemeSwitcher />
-```
-
-Y con:
-
-```js
-const theme = useTheme()
-
-theme.setMode('dark')
-theme.setColor('green')
-theme.setVibrant(true)
-theme.setMonochrome(false)
-```
-
-Evaluar los temas oficiales de WebTUI, como Catppuccin, Nord y Gruvbox, siempre que estén disponibles y sean compatibles.
-
-En esta primera implementación, no modificar la API pública del sistema de temas ni agregar todos los paquetes de temas como dependencias obligatorias.
-
-Documentar cómo podrían incorporarse posteriormente como temas opcionales.
-
-## 7. Aislamiento
-
-El adapter debe ser completamente independiente.
-
-- No importar componentes de otros adapters.
-- No importar Terminal.css.
-- No depender de Bootstrap, Konsta o Basecoat.
-- Evitar duplicación de lógica cuando existan utilidades reutilizables en `core`.
-- Revisar el alcance de los estilos globales y resets de WebTUI.
-- Mantener las garantías de aislamiento que proporciona actualmente Vue Skin.
-- No cargar estilos de otros adapters en la entrada WebTUI.
-
-## 8. Playground
-
-Integrar WebTUI en el playground existente.
-
-Agregar:
-
-- Opción WebTUI al selector de adapters.
-- Entrada `webtui.html`.
-- Soporte para `VITE_UI_SKIN=webtui`.
-- Script `npm run dev:webtui`.
-- Script `npm run build:webtui`.
-
-Reutilizar todos los ejemplos existentes de componentes y layouts.
-
-Verificar especialmente:
-
-- Formularios.
-- Tablas de datos.
-- Dashboard.
-- Login.
-- Wizard.
-- OTP Verification.
-- Sidebar.
-- Diálogos.
-- Selector de apariencia.
-- Gráficos.
-
-No crear un playground separado ni duplicar los ejemplos existentes.
-
-## 9. Build y distribución
-
-Integrar el nuevo adapter en los mecanismos actuales del monorepo:
-
-- Workspaces.
-- Exports del paquete raíz.
-- Sincronización de versiones.
-- Build de librería.
-- Empaquetado para GitHub.
-- Generación de `dist/library`.
-- Declaraciones de tipos.
-- Verificación de aislamiento por página.
-
-Los comandos existentes deben continuar funcionando:
-
-```bash
-npm run build
-npm run build:library
-npm run test
-```
-
-El consumidor debe poder instalar Vue Skin y utilizar WebTUI sin pasos adicionales de preparación del CSS.
-
-## 10. Pruebas
-
-Incorporar WebTUI a las pruebas compartidas del contrato de componentes.
-
-Verificar:
-
-- Registro de todos los componentes.
-- Props, eventos y slots.
-- `v-model`.
-- Validaciones.
-- Estados disabled, readonly y loading.
-- Modales y diálogos.
-- Navegación mediante teclado.
-- Cambios de tema.
-- Persistencia de preferencias.
-- Compatibilidad con layouts.
-- Aislamiento de estilos y dependencias.
-- Build y distribución.
-
-Realizar una revisión visual en resoluciones de escritorio, tablet y móvil.
-
-Ejecutar las pruebas existentes para detectar regresiones en los demás adapters.
-
-No modificar las pruebas existentes únicamente para ocultar incompatibilidades.
-
-## 11. Orden de implementación
-
-### Fase 1: Base
-
-- Crear el paquete.
-- Integrar el CSS oficial.
-- Implementar el sistema de temas.
-- Implementar Button, Input, Card, DataTable y Modal.
-- Incorporar una entrada funcional al playground.
-
-Validar el resultado visual y funcional antes de continuar.
-
-### Fase 2: Contrato completo
-
-- Implementar los componentes restantes.
-- Integrar los layouts compartidos.
-- Completar accesibilidad y comportamiento responsivo.
-
-### Fase 3: Distribución y validación
-
-- Completar exports y build.
-- Ejecutar las pruebas.
-- Verificar el aislamiento.
-- Actualizar la documentación.
-
-## 12. Restricciones
-
-- No reemplazar el adapter Terminal.
-- No modificar innecesariamente `core`.
-- No introducir nuevas abstracciones sin una necesidad concreta.
-- No cambiar la API pública.
-- No incorporar librerías adicionales para resolver funcionalidades que Vue Skin ya implementa.
-- No inventar APIs de WebTUI.
-- No realizar refactorizaciones ajenas al objetivo.
-- Mantener las convenciones JavaScript, Vue y CSS existentes.
-- Respetar las licencias de las dependencias.
-
-## Criterios de aceptación
-
-La implementación se considera completa cuando:
-
-- WebTUI puede seleccionarse como cualquier otro adapter.
-- Implementa la totalidad del contrato público vigente.
-- Conserva la identidad visual de WebTUI.
-- Los layouts existentes funcionan sin cambios.
-- El sistema de temas funciona correctamente.
-- El consumidor no necesita configuración adicional.
-- Los builds y las pruebas finalizan correctamente.
-- Los cinco adapters existentes mantienen su funcionamiento.
-
-Al finalizar, presentar un resumen de los cambios, dependencias incorporadas, pruebas ejecutadas, limitaciones detectadas y decisiones técnicas relevantes.
+No agregar dependencias grandes si Vue y las utilidades existentes permiten resolverlo. Documentar las decisiones y cualquier limitación encontrada.

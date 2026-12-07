@@ -20,11 +20,13 @@ describe('Bootstrap adapter', () => {
   })
 
   it('satisfies and installs the Vue Skin contract', () => {
-    const wrapper = mount({ template: '<UiButton>Guardar</UiButton>' }, {
+    const wrapper = mount({ template: '<UiButton loading>Guardar</UiButton>' }, {
       global: { plugins: [createVueSkin({ adapter: BootstrapSkin })] }
     })
 
     expect(wrapper.get('button').classes()).toContain('btn-primary')
+    expect(wrapper.get('button').element.disabled).toBe(true)
+    expect(wrapper.getComponent(BootstrapSkin.components.Spinner).props('size')).toBe('sm')
     expect(wrapper.text()).toContain('Guardar')
   })
 

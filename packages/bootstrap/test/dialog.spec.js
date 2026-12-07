@@ -2,6 +2,7 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import Dialog from '../src/components/Dialog.vue'
 import Modal from '../src/components/Modal.vue'
+import Spinner from '../src/components/Spinner.vue'
 
 describe('Bootstrap semantic dialogs', () => {
   it.each([
@@ -42,6 +43,7 @@ describe('Bootstrap semantic dialogs', () => {
       expect(wrapper.find('.modal-footer').exists()).toBe(false)
       expect(wrapper.getComponent(Modal).props('closable')).toBe(false)
       const loader = wrapper.get('.bs-loader')
+      expect(wrapper.getComponent(Spinner).exists()).toBe(true)
       expect([...loader.element.children].map(node => node.tagName)).toEqual(['STRONG', 'SPAN'])
       await wrapper.setProps({ message: 'Espera un momento…' })
       expect([...loader.element.children].map(node => node.tagName)).toEqual(['STRONG', 'SPAN', 'P'])

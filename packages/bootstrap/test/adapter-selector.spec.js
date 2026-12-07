@@ -47,6 +47,18 @@ describe('playground adapter selection', () => {
     } finally { wrapper.unmount() }
   })
 
+  it('orders components and layouts alphabetically within their own sections', () => {
+    const wrapper = render(App)
+    try {
+      const menu = wrapper.findAll('aside [role="heading"], aside a[href^="#"]').map(item => item.text())
+      const separator = menu.indexOf('Layouts')
+      const components = menu.slice(0, separator)
+      expect(components.length).toBeGreaterThan(30)
+      expect(components).toEqual([...components].sort((first, second) => first.localeCompare(second, 'es')))
+      expect(menu.slice(separator + 1)).toEqual(['UiAppLayout', 'UiDashboard', 'UiLogin', 'UiOtpVerification'])
+    } finally { wrapper.unmount() }
+  })
+
   it.each(['app-layout', 'login', 'dashboard'])('offers selection in the standalone %s layout', layout => {
     window.history.replaceState({}, '', `/bootstrap.html?layout=${layout}&section=orders`)
     const wrapper = render(LayoutPreview, { layout })

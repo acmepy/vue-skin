@@ -1,0 +1,5 @@
+.input-group.ui-input-group > button,
+.input-group.ui-input-group > [role="button"] {
+  align-self: stretch;
+  height: auto;
+}

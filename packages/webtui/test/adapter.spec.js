@@ -1,11 +1,184 @@
 import { mount } from '@vue/test-utils'
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
+import { createVueSkin } from '@vue-skin/core'
+import App from '../../../playground/src/App.vue'
 import WebTui from '../src/index.js'
 import { adapterSuite } from '../../../tests/adapters/shared.js'
 
 adapterSuite(WebTui, 'wt')
+
+it('uses the official default spinner in the blocking preloader', async () => {
+  const cssPath = createRequire(import.meta.url).resolve('../src/styles/webtui.css')
+  expect(readFileSync(cssPath, 'utf8')).toContain(':where([data-ui-webtui]) [is-=spinner]{')
+  const wrapper = mount(WebTui.components.Dialog, {
+    attachTo: document.body,
+    props: { modelValue: true, type: 'preloader', title: 'Procesando', message: 'Un momento' }
+  })
+  try {
+    const loader = wrapper.get('.wt-loader')
+    expect([...loader.element.children].map(element => element.tagName)).toEqual(['STRONG', 'SPAN', 'P'])
+    const spinner = loader.get('[role="status"]')
+    expect(spinner.text()).toContain('Cargando')
+    const glyph = spinner.get('[is-="spinner"]')
+    expect(glyph.attributes('variant-')).toBeUndefined()
+    expect(glyph.attributes()).toMatchObject({ 'data-size': 'lg', 'aria-hidden': 'true' })
+    expect(wrapper.find('button[aria-label="Cerrar"]').exists()).toBe(false)
+    await wrapper.get('dialog').trigger('cancel')
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    await wrapper.setProps({ title: undefined, message: undefined })
+    const compactLoader = wrapper.get('dialog.wt-preloader-compact .wt-loader')
+    expect([...compactLoader.element.children].map(element => element.tagName)).toEqual(['SPAN'])
+    expect(compactLoader.get('[role="status"] [is-="spinner"]').attributes('variant-')).toBeUndefined()
+  } finally { wrapper.unmount() }
+})
+
+it('closes the playground preloader after five seconds and restores focus', async () => {
+  const url = window.location.href
+  window.history.replaceState({}, '', '?section=dialog')
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+  const skin = createVueSkin({ adapter: WebTui, theme: { persist: false } })
+  const wrapper = mount(App, {
+    attachTo: document.body,
+    global: { plugins: [skin], provide: { playgroundAdapter: 'webtui' }, stubs: { UiChart: true } }
+  })
+  try {
+    const trigger = wrapper.findAll('main button').find(button => button.text() === 'Preloader')
+    trigger.element.focus()
+    await trigger.trigger('click')
+    const dialog = wrapper.get('dialog[open]')
+    expect(dialog.get('.wt-loader strong').text()).toBe('Procesando cambios')
+    expect(dialog.get('.wt-loader p').text()).toBe('Espera un momento…')
+    expect(dialog.get('[is-="spinner"]').attributes('variant-')).toBeUndefined()
+    await dialog.trigger('cancel')
+    await dialog.trigger('pointerdown')
+    await dialog.trigger('click')
+    await vi.advanceTimersByTimeAsync(4999)
+    expect(wrapper.find('dialog[open]').exists()).toBe(true)
+    expect(wrapper.find('main .example-result').exists()).toBe(false)
+    await vi.advanceTimersByTimeAsync(1)
+    expect(wrapper.find('dialog[open]').exists()).toBe(false)
+    expect(wrapper.find('.wt-loader').exists()).toBe(false)
+    expect(wrapper.get('main .example-result').text()).toBe('Proceso finalizado')
+    expect(document.activeElement).toBe(trigger.element)
+  } finally {
+    wrapper.unmount()
+    vi.useRealTimers()
+    window.history.replaceState({}, '', url)
+  }
+})
+
+it.each(['alert', 'error'])('aligns the close button with the title in a %s dialog', async type => {
+  const style = document.createElement('style')
+  style.textContent = readFileSync(createRequire(import.meta.url).resolve('../src/styles/integration.css'), 'utf8')
+  document.head.append(style)
+  const wrapper = mount(WebTui.components.Dialog, {
+    attachTo: document.body,
+    props: { modelValue: true, type, title: 'Mensaje' }
+  })
+  try {
+    const header = wrapper.get('.wt-modal-header')
+    const close = header.get('button[aria-label="Cerrar"]')
+    expect(header.get('h2').text()).toBe('Mensaje')
+    expect(getComputedStyle(header.element).alignItems).toBe('center')
+    expect(header.attributes('data-tone')).toBe(type === 'error' ? 'danger' : undefined)
+    await close.trigger('click')
+    expect(wrapper.emitted('update:modelValue')).toEqual([[false]])
+  } finally {
+    wrapper.unmount()
+    style.remove()
+  }
+})
+
+it('preserves the WebTUI divider modes for striped tables', async () => {
+  const wrapper = mount(WebTui.components.DataTable, {
+    props: { data: [{ name: 'Ana' }, { name: 'Luis' }], striped: true }
+  })
+  try {
+    const table = wrapper.get('table')
+    expect(table.classes()).toContain('wt-table-striped')
+    expect(table.attributes('divide-')).toBe('horizontal')
+    await wrapper.setProps({ verticalBorders: true })
+    expect(table.attributes('divide-')).toBe('both')
+    await wrapper.setProps({ horizontalBorders: false })
+    expect(table.attributes('divide-')).toBe('vertical')
+    await wrapper.setProps({ verticalBorders: false })
+    expect(table.attributes('divide-')).toBe('none')
+  } finally { wrapper.unmount() }
+})
+
+it('uses regular row action buttons and keeps the explicit compact size', async () => {
+  const items = [
+    { label: 'Editar', icon: 'mdi:pencil' },
+    { label: 'Detalle', icon: 'mdi:eye', link: '#detalle' }
+  ]
+  const wrapper = mount(WebTui.components.DataTableColumnButton, { props: { items } })
+  try {
+    const group = wrapper.getComponent(WebTui.components.ButtonGroup)
+    expect(group.attributes('aria-label')).toBe('Acciones de fila')
+    expect(group.props('size')).toBeUndefined()
+    expect(group.get('button').attributes('data-size')).toBeUndefined()
+    expect(group.get('a').attributes('data-size')).toBeUndefined()
+    expect(group.get('button span').element.style.width).toBe('1.25em')
+    await group.get('button').trigger('click')
+    expect(wrapper.emitted('select')).toEqual([[items[0]]])
+    await wrapper.setProps({ size: 'sm' })
+    expect(group.props('size')).toBe('sm')
+    expect(group.get('button').attributes('data-size')).toBe('sm')
+    expect(group.get('a').attributes('data-size')).toBe('sm')
+  } finally { wrapper.unmount() }
+})
+
+it('stretches buttons inside InputGroup and keeps standalone button sizes', () => {
+  const cssPath = createRequire(import.meta.url).resolve('@vue-skin/core/input-group.css')
+  const style = document.createElement('style')
+  style.textContent = '.button[size-="small"] { height: 1rem; align-self: center; }\n' + readFileSync(cssPath, 'utf8')
+  document.head.append(style)
+  const wrapper = mount({
+    components: { InputGroup: WebTui.components.InputGroup, Button: WebTui.components.Button },
+    template: '<InputGroup><template #suffix><Button size="sm">Buscar</Button></template></InputGroup><Button size="sm" data-test="standalone">Acción</Button>'
+  }, { attachTo: document.body })
+  try {
+    const grouped = wrapper.get('.ui-input-group button')
+    const standalone = wrapper.get('[data-test="standalone"]')
+    expect(getComputedStyle(grouped.element).height).toBe('auto')
+    expect(getComputedStyle(grouped.element).alignSelf).toBe('stretch')
+    expect(getComputedStyle(standalone.element).height).toBe('1rem')
+  } finally {
+    wrapper.unmount()
+    style.remove()
+  }
+})
+
+it('keeps a boxed input group aligned without separate addon or button surfaces', () => {
+  const require = createRequire(import.meta.url)
+  const style = document.createElement('style')
+  style.textContent = ['../../../playground/src/framework-demo.css', '../src/styles/integration.css']
+    .map(file => readFileSync(require.resolve(file), 'utf8')).join('\n')
+  document.head.append(style)
+  const wrapper = mount({
+    components: { InputGroup: WebTui.components.InputGroup, Button: WebTui.components.Button },
+    template: `<InputGroup label="Sitio web" suffix=".com">
+      <template #prefix><span class="input-group-text"><span aria-hidden="true">🌐</span></span></template>
+      <template #suffix><Button variant="outline-secondary">Buscar</Button></template>
+    </InputGroup>`
+  }, { attachTo: document.body })
+  try {
+    const row = wrapper.get('[box-="round"] .wt-input-group')
+    expect(getComputedStyle(row.element).alignItems).toBe('stretch')
+    for (const addon of row.findAll('.input-group-text, .wt-input-addon, button')) {
+      const computed = getComputedStyle(addon.element)
+      expect(computed.alignSelf).toBe('stretch')
+      expect(computed.minHeight).toBe('0')
+      expect(computed.backgroundColor).toBe('rgba(0, 0, 0, 0)')
+      expect(computed.borderTopStyle).toBe('')
+    }
+  } finally {
+    wrapper.unmount()
+    style.remove()
+  }
+})
 
 it('ships the scoped WebTUI indicators for unchecked and checked radio buttons', () => {
   const cssPath = createRequire(import.meta.url).resolve('../src/styles/webtui.css')
@@ -14,12 +187,19 @@ it('ships the scoped WebTUI indicators for unchecked and checked radio buttons',
   expect(webtuiCss).toMatch(/:where\(\[data-ui-webtui\]\) input\[type=radio\]:checked:after/)
 })
 
-it('maps button sizing, outline and pill badges to WebTUI attributes', () => {
+it('maps button sizing, loading and pill badges to WebTUI components and attributes', async () => {
   const button = mount(WebTui.components.Button, { props: { size: 'sm', variant: 'outline-primary', loading: true } })
   const badge = mount(WebTui.components.Badge, { props: { variant: 'success', pill: true } })
   try {
     expect(button.attributes()).toMatchObject({ 'is-': 'button', 'size-': 'small', 'box-': 'square', 'aria-busy': 'true' })
     expect(button.element.disabled).toBe(true)
+    const spinner = button.getComponent(WebTui.components.Spinner)
+    expect(spinner.props('size')).toBe('sm')
+    expect(spinner.attributes('aria-hidden')).toBe('true')
+    expect(spinner.get('[is-="spinner"]').attributes('variant-')).toBeUndefined()
+    await button.setProps({ loading: false })
+    expect(button.findComponent(WebTui.components.Spinner).exists()).toBe(false)
+    expect(button.element.disabled).toBe(false)
     expect(badge.attributes()).toMatchObject({ 'is-': 'badge', 'cap-': 'round', 'data-tone': 'success' })
   } finally {
     button.unmount()
@@ -136,8 +316,31 @@ it('uses the boxed label for selects and preserves floating mode', async () => {
   } finally { wrapper.unmount() }
 })
 
+it('uses the same boxed input and floating label inside InputGroup', async () => {
+  const wrapper = mount(WebTui.components.InputGroup, {
+    attachTo: document.body,
+    props: { id: 'lookup', label: 'Buscar', floating: true, error: 'Código inválido' },
+    slots: { suffix: '<button type="button">Elegir</button>' }
+  })
+  try {
+    expect(wrapper.getComponent(WebTui.components.Input).props('floating')).toBe(true)
+    const box = wrapper.get('.wt-input-box-floating[box-="round"][shear-="top"]')
+    const row = box.get('.wt-input-group')
+    const input = row.get('input')
+    expect(row.get('button').text()).toBe('Elegir')
+    input.element.focus()
+    expect(document.activeElement).toBe(input.element)
+    expect(box.get('.wt-input-legend').attributes('for')).toBe(input.element.id)
+    expect(box.attributes('data-invalid')).toBe('true')
+    await wrapper.setProps({ floating: false })
+    expect(wrapper.get('.wt-input-box[box-="round"] .wt-input-group input').element).toBe(input.element)
+    expect(wrapper.find('.wt-input-box-floating').exists()).toBe(false)
+  } finally { wrapper.unmount() }
+})
+
 it('places the label on the WebTUI box and preserves its relationship with the input', async () => {
   const wrapper = mount(WebTui.components.Input, {
+    attachTo: document.body,
     props: { id: 'username', label: 'Username', placeholder: 'johndoe123', error: 'Usuario incorrecto' }
   })
   try {
@@ -148,8 +351,16 @@ it('places the label on the WebTUI box and preserves its relationship with the i
     expect(box.attributes('data-invalid')).toBe('true')
     await box.get('input').setValue('ana')
     expect(wrapper.emitted('update:modelValue')).toEqual([['ana']])
+    const input = box.get('input').element
     await wrapper.setProps({ floating: true })
-    expect(wrapper.find('[box-="round"]').exists()).toBe(false)
-    expect(wrapper.get('.wt-floating-label').text()).toBe('Username')
+    const floatingBox = wrapper.get('.wt-input-box-floating[box-="round"][shear-="top"]')
+    expect(floatingBox.get('input').element).toBe(input)
+    input.focus()
+    expect(document.activeElement).toBe(input)
+    expect(floatingBox.get('.wt-input-legend[is-="badge"]').text()).toBe('Username')
+    expect(floatingBox.get('label').attributes('for')).toBe(input.id)
+    expect(floatingBox.attributes('data-invalid')).toBe('true')
+    input.blur()
+    expect(wrapper.find('.wt-input-box-floating[box-="round"]').exists()).toBe(true)
   } finally { wrapper.unmount() }
 })

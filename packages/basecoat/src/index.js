@@ -1,6 +1,7 @@
 import InputOtp from './components/InputOtp.vue'
 import { Button, ButtonGroup, Badge, Spinner, Card, Link, Navbar, Container, Row, Col, Icon } from './components/basic.js'
 import Input from './components/Input.vue'
+import { createInputLookup } from '@vue-skin/core/input-lookup'
 import InputGroup from './components/InputGroup.vue'
 import Select from './components/Select.vue'
 import Textarea from './components/Textarea.vue'
@@ -30,8 +31,10 @@ import './styles/vendor/basecoat.css'
 import './styles/integration.css'
 
 export const adapterName = 'basecoat'
+const InputLookup = createInputLookup({ InputGroup, Modal, inputClass: 'input' })
+
 export default {
   name: adapterName,
   theme: { colors, create: createBasecoatTheme },
-  components: { InputOtp, Toolbar, Stepper, Button, ButtonGroup, Badge, Spinner, Card, Link, Navbar, Container, Row, Col, Icon, Input, InputGroup, Select, Textarea, Checkbox, Radio, Switch, Autocomplete, List, ListItem, DataTable, DataTableColumnButton, Chart, Modal, Dialog, Sidebar, Dropdown, Tabs, Accordion, Alert, Toast, ThemeSwitcher, ThemeSelector }
+  components: { InputOtp, Toolbar, Stepper, Button, ButtonGroup, Badge, Spinner, Card, Link, Navbar, Container, Row, Col, Icon, Input, InputLookup, InputGroup, Select, Textarea, Checkbox, Radio, Switch, Autocomplete, List, ListItem, DataTable, DataTableColumnButton, Chart, Modal, Dialog, Sidebar, Dropdown, Tabs, Accordion, Alert, Toast, ThemeSwitcher, ThemeSelector }
 }

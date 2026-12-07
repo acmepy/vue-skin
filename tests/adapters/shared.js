@@ -4,6 +4,8 @@ import { afterEach, beforeAll, afterAll, describe, expect, it, vi } from 'vitest
 import { createVueSkin, componentContracts, validateAdapter } from '@vue-skin/core'
 import { UiAppLayout } from '@vue-skin/layouts'
 import App from '../../playground/src/App.vue'
+import AdapterSelector from '../../playground/src/AdapterSelector.vue'
+import adapterSelectorSource from '../../playground/src/AdapterSelector.vue?raw'
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 
@@ -51,6 +53,9 @@ export function adapterSuite(adapter, prefix) {
       expect(wrapper.text()).toContain('Detalle')
       expect(wrapper.text()).toContain('Pie')
       expect(wrapper.get('button.custom').element.disabled).toBe(true)
+      const spinner = wrapper.getComponent(adapter.components.Spinner)
+      expect(spinner.props('size')).toBe('sm')
+      expect(spinner.attributes('aria-hidden')).toBe('true')
       expect(wrapper.get('button.custom').text()).toContain('+')
       expect(wrapper.get('a').attributes('href')).toBeUndefined()
     })
@@ -162,15 +167,41 @@ export function adapterSuite(adapter, prefix) {
       expect(skin.theme.state.color).toBe('green')
     })
 
-    it('keeps shell icon buttons square and reserves space for the selected theme outline', () => {
+    it('matches the default standalone button height to the standard input', () => {
       const stylesheet = document.createElement('style')
       stylesheet.textContent = readFileSync(createRequire(import.meta.url).resolve('../../packages/' + adapter.name + '/src/styles/integration.css'), 'utf8')
       document.head.append(stylesheet)
       try {
-        const { wrapper } = render({ components: { UiAppLayout }, template:'<UiAppLayout title="App"><UiThemeSelector inline /></UiAppLayout>' })
+        const { wrapper } = render('<UiInput /><UiButton data-test="default">Guardar</UiButton><UiButton size="sm" data-test="small">Guardar</UiButton>')
+        const input = getComputedStyle(wrapper.get('input').element)
+        const button = getComputedStyle(wrapper.get('[data-test="default"]').element)
+        const smallButton = getComputedStyle(wrapper.get('[data-test="small"]').element)
+        expect(input.minHeight).toMatch(/^\d/)
+        expect(button.minHeight).toBe(input.minHeight)
+        expect(parseFloat(smallButton.minHeight)).toBeLessThan(parseFloat(button.minHeight))
+      } finally { stylesheet.remove() }
+    })
+
+    it('keeps shell icon buttons square and reserves space for the selected theme outline', () => {
+      const stylesheet = document.createElement('style')
+      stylesheet.textContent = readFileSync(createRequire(import.meta.url).resolve('../../packages/' + adapter.name + '/src/styles/integration.css'), 'utf8')
+        + '\n' + adapterSelectorSource.match(/<style>([\s\S]*?)<\/style>/)[1]
+      document.head.append(stylesheet)
+      try {
+        const { wrapper } = render({
+          components: { UiAppLayout, AdapterSelector },
+          template: '<UiAppLayout title="App"><template #navbar-actions><AdapterSelector /></template><UiThemeSelector inline /></UiAppLayout>'
+        })
         for (const label of ['Mostrar navegación', 'Activar modo oscuro', 'Apariencia']) {
           expect(getComputedStyle(wrapper.get(`button[aria-label="${label}"]`).element).minHeight).toBe('2rem')
         }
+        const adapterTrigger = wrapper.get('.playground-adapter-selector [aria-expanded]')
+        const adapterHeight = getComputedStyle(adapterTrigger.element).height
+        expect(adapterHeight).toBe('2rem')
+        for (const label of ['Activar modo oscuro', 'Apariencia']) {
+          expect(getComputedStyle(wrapper.get(`button[aria-label="${label}"]`).element).height).toBe(adapterHeight)
+        }
+        expect(getComputedStyle(adapterTrigger.element).maxHeight).toBe('2rem')
         expect(getComputedStyle(wrapper.get(`.${prefix}-theme-options`).element).paddingLeft).toBe('0.25rem')
       } finally { stylesheet.remove() }
     })
@@ -188,6 +219,7 @@ export function adapterSuite(adapter, prefix) {
       await expect(prompted).resolves.toBe('Ana')
       const loading = skin.dialog.preloader('Cargando')
       await nextTick()
+      expect(wrapper.getComponent(adapter.components.Spinner).exists()).toBe(true)
       expect(wrapper.find('dialog button[aria-label="Cerrar"]').exists()).toBe(false)
       loading.close()
       await nextTick()

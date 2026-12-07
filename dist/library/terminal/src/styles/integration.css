@@ -263,6 +263,7 @@ button,a { -webkit-tap-highlight-color:transparent; }
 button { cursor:pointer; }
 button:disabled,[aria-disabled=true] { cursor:not-allowed; opacity:.55; }
 .button { display:inline-flex; gap:.5rem; align-items:center; justify-content:center; min-height:2.25rem; padding:.5rem 1rem; border:1px solid var(--border); border-radius:var(--radius); background:var(--primary); color:var(--primary-foreground); text-decoration:none; vertical-align:middle; }
+.button:not([data-size]),.button[data-size=default] { min-height:2.75rem; padding-block:.6rem; }
 .button:focus-visible,a:focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
 .button[data-variant=outline],.button[data-variant=ghost],.button[data-variant=link] { background:transparent; color:var(--foreground); }
 .button[data-variant=secondary] { background:var(--secondary); color:var(--secondary-foreground); }
@@ -340,7 +341,7 @@ button:disabled,[aria-disabled=true] { cursor:not-allowed; opacity:.55; }
 .tc-modal-content { margin:0 auto; }
 .tc-modal:has(> .tc-modal-fullscreen) { padding:0; }
 .tc-modal > .tc-modal-fullscreen { border-radius:0; max-height:100dvh; }
-.tc-square-button.button,.button.ui-app-layout-sidebar-switcher { min-height:2rem; }
+.tc-square-button.button,.button.ui-app-layout-sidebar-switcher { min-height:2rem; padding:0; }
 .tc-list-active .tc-list-content { font-weight:inherit; }
 
 /* Anchored dropdowns stay in normal component ancestry; cards must not clip them. */

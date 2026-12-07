@@ -15,6 +15,7 @@ import DataTable from './components/DataTable.vue'
 import DataTableColumnButton from './components/DataTableColumnButton.vue'
 import Dropdown from './components/Dropdown.vue'
 import Input from './components/Input.vue'
+import { createInputLookup } from '../../core/src/primitives/createInputLookup.js'
 import Autocomplete from './components/Autocomplete.vue'
 import InputGroup from './components/InputGroup.vue'
 import { UiIcon as Icon } from '../../core/src/index.js'
@@ -37,8 +38,10 @@ import ThemeSelector from './components/ThemeSelector.vue'
 import { colors, createBootstrapTheme } from './theme.js'
 import Toast from './components/Toast.vue'
 
+const InputLookup = createInputLookup({ InputGroup, Modal, inputClass: 'form-control' })
+
 export default {
   name: 'bootstrap',
   theme: { colors, create: createBootstrapTheme },
-  components: { InputOtp, Toolbar, Stepper, Accordion, Alert, Autocomplete, Badge, Button, ButtonGroup, Card, Chart, Checkbox, Col, Container, Row, DataTable, DataTableColumnButton, Dialog, Dropdown, Icon, Input, InputGroup, Link, List, ListItem, Modal, Navbar, Radio, Select, Sidebar, Spinner, Switch, Tabs, Textarea, ThemeSelector, ThemeSwitcher, Toast }
+  components: { InputOtp, Toolbar, Stepper, Accordion, Alert, Autocomplete, Badge, Button, ButtonGroup, Card, Chart, Checkbox, Col, Container, Row, DataTable, DataTableColumnButton, Dialog, Dropdown, Icon, Input, InputLookup, InputGroup, Link, List, ListItem, Modal, Navbar, Radio, Select, Sidebar, Spinner, Switch, Tabs, Textarea, ThemeSelector, ThemeSwitcher, Toast }
 }

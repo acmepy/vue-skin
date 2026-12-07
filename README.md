@@ -76,7 +76,7 @@ Las páginas `/bootstrap.html`, `/basecoat.html`, `/terminal.html`, `/konsta.htm
 | Grupo | Componentes |
 | --- | --- |
 | Acciones y contenido | `UiButton`, `UiButtonGroup`, `UiLink`, `UiIcon`, `UiBadge`, `UiCard` |
-| Formularios | `UiInput`, `UiInputGroup`, `UiAutocomplete`, `UiSelect`, `UiTextarea`, `UiCheckbox`, `UiRadio`, `UiSwitch` |
+| Formularios | `UiInput`, `UiInputLookup`, `UiInputGroup`, `UiAutocomplete`, `UiSelect`, `UiTextarea`, `UiCheckbox`, `UiRadio`, `UiSwitch` |
 | Estructura y navegación | `UiContainer`, `UiRow`, `UiCol`, `UiNavbar`, `UiToolbar`, `UiSidebar`, `UiDropdown`, `UiTabs`, `UiStepper`, `UiAccordion` |
 | Datos | `UiList`, `UiListItem`, `UiDataTable`, `UiDataTableColumnButton`, `UiChart` |
 | Mensajes y carga | `UiModal`, `UiDialog`, `UiAlert`, `UiToast`, `UiSpinner` |
@@ -200,6 +200,23 @@ La vista no depende de clases ni APIs de un framework concreto. Para usar Termin
 ## Inputs y validación
 
 `UiInput` admite campos de texto, números, fechas y horas. `type` se pasa al input HTML; el editor sugiere `text`, `password`, `email`, `search`, `tel`, `url`, `number`, `date`, `time` y `datetime-local`. Con `number`, `v-model` recibe un número o `''` si se vacía; fechas y horas conservan las cadenas de los controles HTML. `error` acepta un mensaje externo; `help` y `tooltip` añaden contexto. Para casillas y opciones utiliza `UiCheckbox` y `UiRadio`.
+
+`UiInputLookup` abre una lista de valores en un modal. En `values` puedes pasar el array de opciones, la URL de un endpoint GET que devuelve ese array o un objeto con `data` o `endpoint` y la configuración del selector. Cada opción tiene `label` y `value`. Al elegir, `v-model` recibe el valor y `@select` emite el objeto original.
+
+El código, el botón y la descripción comparten un `InputGroup`. Por defecto, el código ocupa el 20 % del ancho y la descripción deshabilitada usa el espacio restante junto al botón. Ajusta el ancho del código con `code-width="40%"` o `:code-width="140"` para usar píxeles.
+
+```vue
+<UiInputLookup v-model="cityCode" label="Código de ciudad" :values="cities" key-lov="F9" />
+<UiInputLookup
+  v-model="customerId"
+  type="number"
+  label="Cliente"
+  :values="{ endpoint: '/api/customers', title: 'Seleccionar cliente', width: '40rem', height: 480, shortcut: 'F4' }"
+  @select="customer = $event"
+/>
+```
+
+Por defecto se abre con el botón de flecha o con **Alt + ↓** desde el campo. `key-lov="F9"` o `key-lov="*"` tienen prioridad sobre `values.shortcut`. Usa `:key-lov="false"` para desactivar el atajo o `showButton: false` para ocultar el botón. Por debajo de 768 px el modal ocupa toda la pantalla. En pantallas más grandes, `width` y `height` aceptan píxeles como número o una medida CSS.
 
 Con `type="password"`, `UiInput` y `UiInputGroup` muestran un botón de ojo para ver u ocultar la contraseña en todos los adapters, incluido el campo de `UiLogin`. Funciona con teclado, respeta `disabled` y permite consultar campos `readonly`; no modifica `v-model` ni envía el formulario.
 

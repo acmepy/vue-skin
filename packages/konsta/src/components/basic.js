@@ -4,11 +4,20 @@ import { Button as KButton, Badge as KBadge, Card as KCard, Preloader as KPreloa
 export const variant = v => v?.startsWith('outline') ? 'outline' : ({ danger: 'destructive', ghost: 'ghost', secondary: 'secondary', link: 'link', primary: 'primary' }[v] ?? 'primary')
 export const Button = defineComponent({
   inheritAttrs: false, props: { variant: { default: 'primary' }, size: String, disabled: Boolean, loading: Boolean, type: { default: 'button' } },
-  setup: (p, { attrs, slots }) => () => h(KButton, mergeProps(attrs, { class: 'ks-button', type: p.type, disabled: p.disabled || p.loading, 'aria-busy': p.loading || undefined, outline: p.variant?.startsWith('outline'), clear: ['link', 'ghost'].includes(p.variant), tonal: p.variant === 'secondary', small: p.size === 'sm', large: p.size === 'lg', 'data-variant': variant(p.variant), 'data-tone': p.variant, 'data-size': p.size }), { default: () => [p.loading ? h(KPreloader, { class: 'ks-loading', colors: { iconIos: 'text-current', iconMaterial: 'text-current' }, 'aria-hidden': 'true' }) : null, slots.icon?.(), slots.default?.()] })
+  setup: (p, { attrs, slots }) => () => h(KButton, mergeProps(attrs, { class: 'ks-button', type: p.type, disabled: p.disabled || p.loading, 'aria-busy': p.loading || undefined, outline: p.variant?.startsWith('outline'), clear: ['link', 'ghost'].includes(p.variant), tonal: p.variant === 'secondary', small: p.size === 'sm', large: p.size === 'lg', 'data-variant': variant(p.variant), 'data-tone': p.variant, 'data-size': p.size }), {
+    default: () => [p.loading ? h(Spinner, { size: 'sm', label: '', inheritColor: true, 'aria-hidden': 'true' }) : null, slots.icon?.(), slots.default?.()]
+  })
 })
 export const ButtonGroup = defineComponent({ props: { size: String, vertical: Boolean, label: { default: 'Grupo de botones' } }, setup: (p, { slots }) => () => h('div', { class: 'button-group ks-button-group', role: 'group', 'aria-label': p.label, 'data-orientation': p.vertical ? 'vertical' : 'horizontal', 'data-size': p.size }, slots.default?.()) })
 export const Badge = defineComponent({ props: { variant: { default: 'primary' }, pill: Boolean }, setup: (p, { slots }) => () => h(KBadge, { class: ['ks-badge', { 'ks-pill': p.pill }], 'data-tone': p.variant }, { default: slots.default }) })
-export const Spinner = defineComponent({ props: { size: String, label: { default: 'Cargando…' } }, setup: p => () => h('span', { role: 'status', class: 'ks-spinner-status' }, [h(KPreloader, { class: p.size === 'sm' ? 'ks-loading' : '', 'aria-hidden': 'true' }), h('span', { class: 'ks-sr-only' }, p.label)]) })
+const inheritedSpinnerColors = { iconIos: 'text-current', iconMaterial: 'text-current' }
+export const Spinner = defineComponent({
+  props: { size: String, label: { default: 'Cargando…' }, inheritColor: Boolean },
+  setup: p => () => h('span', { role: 'status', class: 'ks-spinner-status' }, [
+    h(KPreloader, { class: p.size === 'sm' ? 'ks-loading' : '', colors: p.inheritColor ? inheritedSpinnerColors : undefined, 'aria-hidden': 'true' }),
+    h('span', { class: 'ks-sr-only' }, p.label)
+  ])
+})
 export const Card = defineComponent({ props: { title: String }, setup: (p, { slots }) => () => h(KCard, { component: 'section', class: 'ks-card', contentWrap: false, headerDivider: true, footerDivider: true }, { ...(p.title || slots.header ? { header: () => slots.header?.() ?? h('h2', {}, p.title) } : {}), default: () => [slots.default ? h('section', { class: 'ks-card-body' }, slots.default()) : null, slots.list?.()], ...(slots.footer ? { footer: slots.footer } : {}) }) })
 export const Link = defineComponent({
   inheritAttrs: false, props: { href: String, target: String, disabled: Boolean }, emits: ['click'],

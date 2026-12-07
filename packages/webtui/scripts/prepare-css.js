@@ -13,6 +13,7 @@ const modules = [
   'components/input',
   'components/popover',
   'components/radio',
+  'components/spinner',
   'components/switch',
   'components/table',
   'components/textarea'

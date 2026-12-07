@@ -1,9 +1,7 @@
 <script setup>
-import { Button } from './basic.js'
+import { Button, Spinner } from './basic.js'
 import Input from './Input.vue'
 import Modal from './Modal.vue'
-import { Spinner } from './basic.js'
-import { UiIcon } from '../../../core/src/index.js'
 import { computed } from 'vue'
 
 const props = defineProps({
@@ -48,7 +46,7 @@ function visibilityChanged(visible) {
   <Input v-if="isPrompt()" :model-value="inputValue" :label="label" :placeholder="placeholder" autofocus @update:model-value="emit('update:inputValue', $event)" />
   <div v-if="type === 'preloader'" class="wt-loader">
     <strong v-if="title">{{ title }}</strong>
-    <Spinner />
+    <Spinner size="lg" />
     <p v-if="message">{{ message }}</p>
   </div>
   <template v-if="type !== 'preloader'" #footer><Button v-if="canCancel()" variant="secondary" @click="cancel">{{ cancelText }}</Button><Button :variant="state?.variant ?? 'primary'" @click="accept">{{ acceptText }}</Button></template>

@@ -16,7 +16,7 @@ export const Button = defineComponent({
   inheritAttrs: false, props: { variant: { default: 'primary' }, size: String, disabled: Boolean, loading: Boolean, type: { default: 'button' } },
   setup: (p, { attrs, slots }) => () => h('button', mergeProps(attrs, buttonAttrs(p.variant, p.size), {
     type: p.type, disabled: p.disabled || p.loading, 'aria-busy': p.loading || undefined
-  }), [p.loading ? h('span', { class: 'wt-spinner', 'aria-hidden': 'true' }) : null, slots.icon?.(), slots.default?.()])
+  }), [p.loading ? h(Spinner, { size: 'sm', label: '', 'aria-hidden': 'true' }) : null, slots.icon?.(), slots.default?.()])
 })
 export const ButtonGroup = defineComponent({ props: { size: String, vertical: Boolean, label: { default: 'Grupo de botones' } }, setup: (p, { slots }) => () => h('div', { class: 'button-group wt-button-group', role: 'group', 'aria-label': p.label, 'data-orientation': p.vertical ? 'vertical' : 'horizontal', 'data-size': p.size }, slots.default?.()) })
 export const Badge = defineComponent({
@@ -25,7 +25,13 @@ export const Badge = defineComponent({
     'is-': 'badge', 'cap-': p.pill ? 'round' : undefined, 'data-tone': p.variant
   }, slots.default?.())
 })
-export const Spinner = defineComponent({ props: { size: String, label: { default: 'Cargando…' } }, setup: p => () => h('span', { role: 'status', class: 'wt-spinner-status' }, [h('span', { class: ['wt-spinner', { 'wt-spinner-sm': p.size === 'sm' }], 'aria-hidden': 'true' }), h('span', { class: 'wt-sr-only' }, p.label)]) })
+export const Spinner = defineComponent({
+  props: { size: String, label: { default: 'Cargando…' } },
+  setup: props => () => h('span', { role: 'status', class: 'wt-spinner-status' }, [
+    h('span', { class: 'wt-spinner-glyph', 'is-': 'spinner', 'data-size': props.size, 'aria-hidden': 'true' }),
+    h('span', { class: 'wt-sr-only' }, props.label)
+  ])
+})
 export const Card = defineComponent({ props: { title: String }, setup: (p, { slots }) => () => h('section', { class: 'card wt-card' }, [p.title || slots.header ? h('header', { class: 'card-header' }, slots.header?.() ?? h('h2', { class: 'card-header-title' }, p.title)) : null, slots.default ? h('section', { class: 'card-content' }, slots.default()) : null, slots.list?.(), slots.footer ? h('footer', { class: 'card-footer' }, slots.footer()) : null]) })
 export const Link = defineComponent({
   inheritAttrs: false, props: { href: String, target: String, disabled: Boolean }, emits: ['click'],

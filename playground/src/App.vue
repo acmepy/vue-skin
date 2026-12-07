@@ -17,15 +17,25 @@ import toolbarExampleCode from './ToolbarExample.vue?raw'
 import WizardExample from './WizardExample.vue'
 import OtpExample from './OtpExample.vue'
 import otpExampleCode from './OtpExample.vue?raw'
+import InputLookupExample from './InputLookupExample.vue'
+import inputLookupExampleCode from './InputLookupExample.vue?raw'
 import wizardExampleCode from './WizardExample.vue?raw'
 
-const sections = [
+const components = [
   ['input-otp', 'UiInputOtp'],
   ['button', 'UiButton'], ['button-group', 'UiButtonGroup'], ['badge', 'UiBadge'], ['icon', 'UiIcon'], ['link', 'UiLink'], ['list', 'UiList / UiListItem'], ['input', 'UiInput'], ['input-group', 'UiInputGroup'], ['select', 'UiSelect'], ['checkbox', 'UiCheckbox'], ['switch', 'UiSwitch'],
-  ['autocomplete', 'UiAutocomplete'], ['textarea', 'UiTextarea'], ['radio', 'UiRadio'], ['navbar', 'UiNavbar'], ['theme-switcher', 'UiThemeSwitcher'], ['theme-selector', 'UiThemeSelector'], ['dropdown', 'UiDropdown'], ['sidebar', 'UiSidebar'], ['card', 'UiCard'],
+  ['input-lookup', 'UiInputLookup'], ['autocomplete', 'UiAutocomplete'], ['textarea', 'UiTextarea'], ['radio', 'UiRadio'], ['navbar', 'UiNavbar'], ['theme-switcher', 'UiThemeSwitcher'], ['theme-selector', 'UiThemeSelector'], ['dropdown', 'UiDropdown'], ['sidebar', 'UiSidebar'], ['card', 'UiCard'],
   ['accordion', 'UiAccordion'], ['tabs', 'UiTabs'], ['toolbar', 'UiToolbar'], ['stepper', 'UiStepper'], ['wizard', 'UiWizard'], ['modal', 'UiModal'], ['dialog', 'UiDialog'], ['alert', 'UiAlert'], ['toast', 'UiToast'], ['spinner', 'UiSpinner'],
-  ['data-table', 'UiDataTable'], ['data-table-column-button', 'UiDataTableColumnButton'], ['chart', 'UiChart'], ['grid', 'Grid / Container / Row / Col'],
-  { id: 'layouts-group', title: 'Layouts', groupTitle: true }, ['app-layout', 'UiAppLayout'], ['login', 'UiLogin'], ['otp-verification', 'UiOtpVerification'], ['dashboard', 'UiDashboard']
+  ['data-table', 'UiDataTable'], ['data-table-column-button', 'UiDataTableColumnButton'], ['chart', 'UiChart'], ['grid', 'UiContainer / UiRow / UiCol']
+]
+const layouts = [
+  ['app-layout', 'UiAppLayout'], ['login', 'UiLogin'], ['otp-verification', 'UiOtpVerification'], ['dashboard', 'UiDashboard']
+]
+const byName = ([, first], [, second]) => first.localeCompare(second, 'es')
+const sections = [
+  ...components.sort(byName),
+  { id: 'layouts-group', title: 'Layouts', groupTitle: true },
+  ...layouts.sort(byName)
 ]
 const uiDialog = inject('uiDialog')
 const adapter = inject('playgroundAdapter', __VUE_SKIN_ADAPTER__)
@@ -307,6 +317,7 @@ async function validateNameField() {
   <UiInput v-model="email" type="email" label="Correo electrónico flotante" floating help="El label se eleva al escribir o enfocar." />
   <UiInput v-model="age" type="number" label="Edad flotante" floating />
 </section>`,
+  'input-lookup': inputLookupExampleCode,
   'input-group': `<UiInputGroup v-model="amount" label="Monto" prefix="$" help="Ingrese el monto a aplicar">
   <template #suffix><UiButton variant="secondary">Aplicar</UiButton></template>
 </UiInputGroup>
@@ -612,7 +623,7 @@ function login({ email, remember }) { loginResult.value = `Enviado: ${email || '
 </script>
 
 <template>
-  <UiAppLayout v-model="active" title="Vue Skin" header="Componentes" :sections="sections">
+  <UiAppLayout v-model="active" title="Vue Skin" header="Componentes" sidebar-width="20.4rem" :sections="sections">
     <template #header>
       <div class="d-flex align-items-center gap-3">
         <UiIcon name="mdi:home" size="32" class="text-primary flex-shrink-0" />
@@ -752,6 +763,8 @@ function login({ email, remember }) { loginResult.value = `Enviado: ${email || '
           <UiInput v-model="age" type="number" label="Edad flotante" floating />
         </section>
       </UiCard>
+
+      <InputLookupExample v-else-if="active === 'input-lookup'" />
 
       <UiCard v-else-if="active === 'input-group'" title="Grupo de input">
         <UiInputGroup v-model="amount" label="Monto" prefix="$" help="Ingrese el monto a aplicar"><template #suffix><UiButton variant="secondary">Aplicar</UiButton></template></UiInputGroup>

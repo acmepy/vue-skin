@@ -1,13 +1,14 @@
 <script setup>
 import { toRef } from 'vue'
 import { useFieldIds } from '../../../core/src/index.js'
-const props = defineProps({ id: String, label: String, help: String, tooltip: String, error: [String, Boolean], floating: Boolean, boxed: Boolean })
+const props = defineProps({ id: String, label: String, help: String, tooltip: String, error: [String, Boolean], floating: Boolean, boxed: Boolean, floatInBox: Boolean })
 const { inputId, helpId, errorId, describedBy } = useFieldIds(toRef(props, 'id'), toRef(props, 'help'), toRef(props, 'error'))
 </script>
 <template>
-  <div class="wt-field" :class="{ 'wt-floating': floating && label }">
+  <div class="wt-field" :class="{ 'wt-floating': floating && label && !floatInBox }">
     <label v-if="label && !floating && !boxed" class="label" :for="inputId" :title="tooltip">{{ label }}</label>
-    <div v-if="boxed && label && !floating" class="wt-input-box" box-="round" shear-="top" :data-invalid="error ? 'true' : undefined">
+    <div v-if="boxed && label && (!floating || floatInBox)" class="wt-input-box"
+      :class="{ 'wt-input-box-floating': floating }" box-="round" shear-="top" :data-invalid="error ? 'true' : undefined">
       <label class="wt-input-legend" is-="badge" variant-="background0" :for="inputId" :title="tooltip">{{ label }}</label>
       <div class="wt-field-control" :class="{ 'wt-password-control': $slots['control-end'] }">
         <slot :input-id="inputId" :described-by="describedBy" />

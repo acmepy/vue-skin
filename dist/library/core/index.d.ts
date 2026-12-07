@@ -45,8 +45,17 @@ export interface UiColProps { span?: GridSpan; sm?: GridSpan; md?: GridSpan; lg?
 export interface UiIconProps { name: string; label?: string; size?: IconSize }
 export type ValidatorResult = boolean | string | null | undefined | void
 export type Validator = (value: unknown) => ValidatorResult | Promise<ValidatorResult>
+export interface UiInputValue { label: string; value: string | number; disabled?: boolean; [field: string]: unknown }
+export type UiInputValuesOptions = {
+  title?: string
+  width?: string | number
+  height?: string | number
+  showButton?: boolean
+  shortcut?: 'Alt+ArrowDown' | 'F4' | false
+} & ({ data: readonly UiInputValue[]; endpoint?: never } | { endpoint: string; data?: never })
 export interface UiInputProps { modelValue?: string | number; label?: string; type?: InputType; name?: string; placeholder?: string; help?: string; tooltip?: string; error?: string | boolean | null; validator?: Validator; disabled?: boolean; readonly?: boolean; required?: boolean; autocomplete?: string; floating?: boolean }
-export interface UiInputGroupProps extends Omit<UiInputProps, 'floating'> { prefix?: string; suffix?: string }
+export interface UiInputLookupProps extends UiInputProps { values?: UiInputValuesOptions | readonly UiInputValue[] | string; codeWidth?: string | number; keyLov?: string | false; onSelect?: (option: UiInputValue) => void }
+export interface UiInputGroupProps extends UiInputProps { prefix?: string; suffix?: string }
 export interface UiInputOtpProps { modelValue?: string; id?: string; name?: string; label?: string; help?: string; tooltip?: string; error?: string | boolean; validator?: Validator; length?: number; groupSize?: number; separator?: string; mode?: 'numeric' | 'alphanumeric'; password?: boolean; disabled?: boolean; readonly?: boolean; required?: boolean; autocomplete?: string }
 export const inputOtpProps: Record<string, unknown>
 export function useInputOtp(props: UiInputOtpProps, emit: (...args: any[]) => void): Record<string, any>
@@ -117,6 +126,7 @@ declare module 'vue' {
     UiCol: ComponentOf<UiColProps>
     UiIcon: ComponentOf<UiIconProps>
     UiInput: ComponentOf<UiInputProps>
+    UiInputLookup: ComponentOf<UiInputLookupProps>
     UiInputGroup: ComponentOf<UiInputGroupProps>
     UiInputOtp: ComponentOf<UiInputOtpProps>
     UiAutocomplete: ComponentOf<UiAutocompleteProps>

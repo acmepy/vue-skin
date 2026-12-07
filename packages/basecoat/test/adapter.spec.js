@@ -1,7 +1,7 @@
 import { mount, flushPromises, DOMWrapper } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { afterEach, beforeAll, afterAll, describe, expect, it, vi } from 'vitest'
-import { createVueSkin, requiredComponents, componentContracts, validateAdapter } from '@vue-skin/core'
+import { createVueSkin, componentContracts, validateAdapter } from '@vue-skin/core'
 import Basecoat from '../src/index.js'
 import { UiAppLayout, UiDashboard, UiLogin } from '@vue-skin/layouts'
 import { readFileSync } from 'node:fs'
@@ -34,8 +34,8 @@ afterEach(() => { wrappers.splice(0).forEach(({ wrapper, target }) => { wrapper.
 describe('Basecoat adapter contract', () => {
   it('implements and registers every required public component and prop', () => {
     expect(validateAdapter(Basecoat)).toBe(Basecoat)
-    expect(Object.keys(Basecoat.components).sort()).toEqual([...requiredComponents].sort())
-    for (const name of requiredComponents) {
+    expect(Object.keys(Basecoat.components).sort()).toEqual(Object.keys(componentContracts).sort())
+    for (const name of Object.keys(componentContracts)) {
       const declared = Object.keys(Basecoat.components[name].props ?? {})
       for (const prop of componentContracts[name].props) expect(declared, `${name}.${prop}`).toContain(prop)
     }
@@ -48,6 +48,7 @@ describe('Basecoat adapter contract', () => {
     expect(wrapper.get('button').attributes('data-variant')).toBe('primary')
     expect(wrapper.get('button').attributes('style')).toContain('color: red')
     expect(wrapper.get('button').element.disabled).toBe(true)
+    expect(wrapper.getComponent(Basecoat.components.Spinner).props('size')).toBe('sm')
     expect(wrapper.get('a').attributes('href')).toBeUndefined()
     expect(wrapper.get('a').attributes('aria-disabled')).toBe('true')
     expect(wrapper.get('footer').text()).toBe('Pie')
@@ -219,6 +220,7 @@ describe('Basecoat adapter contract', () => {
     const { wrapper, skin } = render('<UiDialogHost />')
     const handle = skin.dialog.preloader('Procesando')
     await nextTick()
+    expect(wrapper.getComponent(Basecoat.components.Spinner).exists()).toBe(true)
     expect(wrapper.find('dialog header').exists()).toBe(false)
     handle.close()
     await nextTick(); await nextTick()

@@ -496,7 +496,9 @@ La ayuda normal y el error son conceptos distintos.
 
 `UiInput` y `UiSelect` admiten la prop booleana `floating` (false por defecto). Requiere `label`; sin él se conserva el control normal. En Bootstrap, `form-floating` contiene directamente el control y luego su label asociado; ayuda y error quedan fuera de ese wrapper. No cambia `v-model`, eventos, validación, atributos o estados disabled/readonly.
 
-Para `UiInput`, se admite con `text`, `password`, `email`, `search`, `tel`, `url`, `number`, `date`, `time` y `datetime-local`; otros tipos conservan el label normal. Si falta un placeholder no vacío, se utiliza el label, ya que el CSS oficial depende de `:placeholder-shown`. Los campos de fecha/hora que no muestran placeholder nativo mantienen el label elevado. Para `UiSelect`, el label siempre está elevado; con atributos `multiple` o `size` se conserva el label normal, conforme a las limitaciones oficiales de Bootstrap. Esta primera opción se limita a Input/Select, no a InputGroup, Autocomplete o Textarea.
+En WebTUI, `UiInput` y `UiInputGroup` usan la misma caja redondeada para sus campos con etiqueta. Con `floating`, la etiqueta se ubica sobre el borde al recibir el foco o al mostrar un valor. Si el grupo incluye un prefijo, la etiqueta queda en el borde para dejar espacio al prefijo.
+
+Para `UiInput`, se admite con `text`, `password`, `email`, `search`, `tel`, `url`, `number`, `date`, `time` y `datetime-local`; otros tipos conservan el label normal. En Bootstrap se usa el label como placeholder de respaldo, ya que el CSS oficial depende de `:placeholder-shown`. Los campos de fecha/hora que no muestran placeholder nativo mantienen el label elevado. Para `UiSelect`, el label siempre está elevado; con atributos `multiple` o `size` se conserva el label normal, conforme a las limitaciones oficiales de Bootstrap.
 
 ### 11.5 Slots auxiliares
 
@@ -515,6 +517,8 @@ No agregar slots sin una necesidad clara.
 ---
 
 ## 12. `UiButton`
+
+La altura predeterminada de `UiButton` coincide con la de un campo `UiInput` de tamaño normal. Los tamaños explícitos `sm` y `lg` permiten variar la altura.
 
 Contrato inicial sugerido:
 
@@ -612,6 +616,16 @@ El componente expone `validate()`: ejecuta `validator`, muestra el error resulta
 
 Con `type="password"`, `UiInput` y `UiInputGroup` incluyen automáticamente un botón de ojo para mostrar u ocultar la contraseña en los cinco adapters. El campo empieza oculto; el botón alterna el tipo HTML entre `password` y `text` sin cambiar el valor ni emitir eventos de edición o enviar el formulario. Tiene un nombre accesible de acción («Mostrar contraseña» / «Ocultar contraseña») y `aria-controls` asociado al input. Funciona con teclado y conserva el foco del campo al pulsarlo con el ratón. Se deshabilita con `disabled`; con `readonly` permite consultar el valor. Cambiar `type` o `disabled` restablece la visibilidad a oculta. Conserva etiquetas flotantes, ayuda, errores, atributos HTML y complementos de `UiInputGroup`; `UiLogin` hereda este comportamiento al usar `UiInput`.
 
+### `UiInputLookup`
+
+`UiInputLookup` reúne el código, el botón y la descripción en el `InputGroup` del adapter. `codeWidth` ajusta el ancho del código y su valor predeterminado es `20%`. Acepta medidas CSS o números en píxeles. El campo deshabilitado de descripción ocupa el espacio restante y muestra la etiqueta cuando el código coincide con los datos locales o con los valores ya cargados del endpoint.
+
+`UiInputLookup` es un campo con lista de valores. Su prop `values` admite un array de objetos `{ label, value, disabled? }`, un endpoint GET que devuelva ese array o un objeto con `data` o `endpoint` y las opciones `title`, `width`, `height`, `showButton` y `shortcut`. El modal muestra la etiqueta y el valor de cada opción. Al elegirla, el valor (string o número) se aplica a `v-model`. El evento `select` entrega el objeto original y se valida el valor aplicado. El endpoint se consulta al abrir, muestra estados de carga, vacío y error, y se cancela al cerrar.
+
+La lista reutiliza el modal del adapter en los seis paquetes incluidos. Los adapters externos pueden registrar su propia implementación como `components.InputLookup`. Por debajo de 768 px ocupa toda la pantalla. Desde ese ancho es un modal centrado y admite medidas CSS o números en píxeles. El botón opcional tiene una flecha y el atajo desde el input es `Alt+ArrowDown` por defecto. También admite `F4` o `false`. Dentro del modal, las flechas y Home/End recorren las opciones habilitadas, Enter elige y Escape cierra. Al cerrar vuelve el foco al control desde el que se abrió. Los campos deshabilitados, de solo lectura y de contraseña no abren el selector.
+
+Al abrir, el foco pasa a **Filtrar valores**. La búsqueda encuentra coincidencias parciales en `label` y `value`, sin distinguir acentos ni mayúsculas. Filtra en memoria también cuando las opciones se obtienen de un endpoint. Desde el filtro, **↓** enfoca el primer resultado habilitado.
+
 ### `UiAutocomplete`
 
 Campo de texto con sugerencias locales y el mismo aspecto que `UiInput`. Props: `modelValue` (texto), `data`, `minLength` (2 por defecto), `requireMatch` (true por defecto), `id`, `name`, `label`, `placeholder`, `help`, `tooltip`, `error`, `validator`, `disabled`, `readonly`, `required` y `autocomplete` (atributo HTML; por defecto `off`). Eventos: `update:modelValue`, `select`, `input`, `change`, `focus` y `blur`.
@@ -626,7 +640,7 @@ Después de las comprobaciones de campo obligatorio y coincidencia, ejecuta el `
 
 ### 13.1 `UiInputGroup`
 
-Campo de texto con contenido antes o después del control.
+Reutiliza `UiInput` para el campo, la validación, la etiqueta, la ayuda y los errores. El contenedor del grupo reúne el campo con sus complementos de prefijo y sufijo.
 
 ```text
 Props: mismas de UiInput, prefix, suffix
@@ -634,6 +648,7 @@ Slots: prefix, suffix
 ```
 
 Los slots permiten usar texto, iconos o botones como complementos del campo.
+Los botones que se colocan directamente en el grupo se estiran a la altura del campo.
 
 Tipos HTML razonables deben propagarse cuando sea posible:
 
@@ -959,7 +974,7 @@ En Bootstrap, la barra completa (filtro y acciones juntos) ocupa el 50% del anch
 
 Renombrado desde `UiDataTableButton`; actualizar usos y tipos al nuevo nombre. Es un componente público de acciones por fila, distinto del slot `actions` de la tabla.
 
-Renderiza botones o enlaces para las acciones de una fila. Recibe `items`, un array de objetos `{ label, icon?, link?, value?, variant?, disabled? }`, y las props comunes `size` (por defecto `sm`) y `variant` (por defecto `outline-secondary`). Cada opción con `link` se renderiza como enlace; las demás como botones. `disabled` impide navegar o ejecutar la acción.
+Renderiza botones o enlaces para las acciones de una fila. Recibe `items`, un array de objetos `{ label, icon?, link?, value?, variant?, disabled? }`, y las props comunes `size` (por defecto `sm`, con el tamaño normal de `UiButton` en WebTUI) y `variant` (por defecto `outline-secondary`). Cada opción con `link` se renderiza como enlace; las demás como botones. `disabled` impide navegar o ejecutar la acción.
 
 Al pulsar un botón sin `link`, emite `select` con el objeto original. La aplicación vincula la acción a la fila desde el slot: `<template #detail="{ row }"><UiDataTableColumnButton :items="acciones" @select="ejecutar($event, row)" /></template>`. El componente no modifica datos ni realiza peticiones por sí mismo.
 
@@ -1128,6 +1143,8 @@ Slots:
 ```
 
 Debe incluir una alternativa accesible para indicar carga.
+
+Cada adapter reutiliza su `UiSpinner` en los botones con `loading` y en los diálogos de tipo `preloader`. El spinner del botón usa tamaño `sm` y se oculta a las tecnologías de asistencia para que lean el nombre accesible del botón.
 
 ---
 

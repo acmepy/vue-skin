@@ -19,11 +19,19 @@ const items = computed(() => availableAdapters.map(item => ({
   </div>
 </template>
 
-<style scoped>
-.playground-adapter-selector :deep(button[aria-expanded]) {
+<style>
+.playground-adapter-selector {
+  display: flex;
+  align-items: center;
+}
+.playground-adapter-selector button[aria-expanded],
+.playground-adapter-selector [role="button"][aria-expanded] {
+  display: inline-flex;
+  align-items: center;
   box-sizing: border-box;
-  block-size: 2rem;
-  min-block-size: 2rem;
+  height: 2rem;
+  min-height: 2rem;
+  max-height: 2rem;
   padding-block: 0;
 }
 </style>
