@@ -427,14 +427,18 @@ async function showPreloader() { const preloader = uiDialog.preloader('Procesand
 
 <template>
   <div class="example-row">
-    <UiButton variant="info" @click="showInfo">Información</UiButton>
-    <UiButton variant="success" @click="showSuccess">Éxito</UiButton>
-    <UiButton variant="warning" @click="showWarning">Advertencia</UiButton>
-    <UiButton variant="danger" @click="showError">Error</UiButton>
-    <UiButton @click="showAlert">Alert</UiButton>
-    <UiButton variant="secondary" @click="showConfirm">Confirm</UiButton>
-    <UiButton variant="secondary" @click="showPrompt">Prompt</UiButton>
-    <UiButton variant="secondary" @click="showPreloader">Preloader</UiButton>
+    <UiButtonGroup label="Diálogos por tipo de mensaje">
+      <UiButton variant="info" @click="showInfo">Información</UiButton>
+      <UiButton variant="success" @click="showSuccess">Éxito</UiButton>
+      <UiButton variant="warning" @click="showWarning">Advertencia</UiButton>
+      <UiButton variant="danger" @click="showError">Error</UiButton>
+    </UiButtonGroup>
+    <UiButtonGroup label="Diálogos de interacción">
+      <UiButton @click="showAlert">Alert</UiButton>
+      <UiButton variant="secondary" @click="showConfirm">Confirm</UiButton>
+      <UiButton variant="secondary" @click="showPrompt">Prompt</UiButton>
+      <UiButton variant="secondary" @click="showPreloader">Preloader</UiButton>
+    </UiButtonGroup>
   </div>
   <p v-if="result" class="example-result">{{ result }}</p>
 </template>`,
@@ -924,8 +928,20 @@ function login({ email, remember }) { loginResult.value = `Enviado: ${email || '
       <UiCard v-else-if="active === 'dialog'" title="Diálogos desde JavaScript">
         <p>El servicio usa el adapter activo y muestra un único diálogo a la vez.</p>
         <p><code>success()</code> comunica una operación realizada; <code>confirm()</code> solicita una decisión con Aceptar y Cancelar.</p>
-        <div class="example-row"><UiButton variant="info" @click="showInfo">Información</UiButton><UiButton variant="success" @click="showSuccess">Éxito</UiButton><UiButton variant="warning" @click="showWarning">Advertencia</UiButton><UiButton variant="danger" @click="showError">Error</UiButton></div>
-        <div class="example-row"><UiButton @click="showAlert">Alert</UiButton><UiButton variant="secondary" @click="showConfirm">Confirm</UiButton><UiButton variant="secondary" @click="showPrompt">Prompt</UiButton><UiButton variant="secondary" @click="showPreloader">Preloader</UiButton></div>
+        <div class="example-row">
+          <UiButtonGroup label="Diálogos por tipo de mensaje">
+            <UiButton variant="info" @click="showInfo">Información</UiButton>
+            <UiButton variant="success" @click="showSuccess">Éxito</UiButton>
+            <UiButton variant="warning" @click="showWarning">Advertencia</UiButton>
+            <UiButton variant="danger" @click="showError">Error</UiButton>
+          </UiButtonGroup>
+          <UiButtonGroup label="Diálogos de interacción">
+            <UiButton @click="showAlert">Alert</UiButton>
+            <UiButton variant="secondary" @click="showConfirm">Confirm</UiButton>
+            <UiButton variant="secondary" @click="showPrompt">Prompt</UiButton>
+            <UiButton variant="secondary" @click="showPreloader">Preloader</UiButton>
+          </UiButtonGroup>
+        </div>
         <p v-if="result" class="example-result">{{ result }}</p>
       </UiCard>
 

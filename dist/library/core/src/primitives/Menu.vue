@@ -1,5 +1,6 @@
 <script setup>
-import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
+import { nextTick, onBeforeUnmount, ref, useId, watch } from 'vue'
+import { normalizeShortcut, useKeyboardShortcut } from '../keyboard.js'
 import MenuItems from './MenuItems.vue'
 
 const props = defineProps({
@@ -44,11 +45,7 @@ function position() {
   panel.style.top = Math.max(4, top) + 'px'
 }
 watch(() => props.disabled, value => { if (value) close() })
-onMounted(() => document.addEventListener('keydown', outsideShortcut))
-onBeforeUnmount(() => {
-  listen('removeEventListener')
-  document.removeEventListener('keydown', outsideShortcut)
-})
+onBeforeUnmount(() => listen('removeEventListener'))
 
 async function open(last = false) {
   if (props.disabled) return
@@ -69,31 +66,23 @@ function findShortcut(items, shortcut) {
     if (item.disabled || item.divider) continue
     const match = item.children?.length
       ? findShortcut(item.children, shortcut)
-      : item.shortcut?.toLowerCase() === shortcut ? item : undefined
+      : normalizeShortcut(item.shortcut) === shortcut ? item : undefined
     if (match) return match
   }
 }
-function shortcut(event) {
-  if (props.disabled || event.defaultPrevented || event.isComposing || event.repeat) return
-  const key = [event.ctrlKey && 'ctrl', event.altKey && 'alt', event.shiftKey && 'shift', event.metaKey && 'meta', event.key]
-    .filter(Boolean).join('+').toLowerCase()
-  const item = findShortcut(props.items, key)
-  if (!item) return
-  event.preventDefault()
-  event.stopPropagation()
-  select(item)
-  if (item.href) window.location.assign(item.href)
-}
-function outsideShortcut(event) {
-  if (root.value?.contains(event.target)) return
-  if (event.target instanceof Element &&
-      event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="dialog"], dialog')) return
-  shortcut(event)
-}
+useKeyboardShortcut({
+  element: root,
+  enabled: () => !props.disabled,
+  match: key => findShortcut(props.items, key),
+  run(_event, item) {
+    select(item)
+    if (item.href) window.location.assign(item.href)
+  }
+})
 </script>
 
 <template>
-  <div ref="root" class="ui-menu" @keydown.capture="shortcut" @focusout="outside({ target: $event.relatedTarget })">
+  <div ref="root" class="ui-menu" @focusout="outside({ target: $event.relatedTarget })">
     <component :is="trigger || 'button'" :id="id + '-trigger'" ref="button"
       class="ui-menu-trigger" :class="triggerClass" :variant="trigger ? 'ghost' : undefined" type="button"
       aria-haspopup="menu" :aria-expanded="visible" :aria-controls="visible ? id + '-menu' : undefined" :disabled="disabled"

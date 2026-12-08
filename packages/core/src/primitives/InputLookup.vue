@@ -2,6 +2,7 @@
 import { computed, nextTick, ref, shallowRef, watch } from 'vue'
 import { isInputValue, useInputValues } from './inputValues.js'
 import InputValues from './InputValues.vue'
+import { useKeyboardShortcut } from '../keyboard.js'
 
 defineOptions({ inheritAttrs: false })
 const props = defineProps({
@@ -14,12 +15,21 @@ const props = defineProps({
 })
 const emit = defineEmits(['update:modelValue', 'input', 'change', 'focus', 'blur', 'select'])
 const inputGroup = ref()
+const fields = ref()
 const validate = () => inputGroup.value?.validate() ?? Promise.resolve(false)
 const isFloating = computed(() => props.floating && Boolean(props.label) && ['text', 'password', 'email', 'search', 'tel', 'url', 'number', 'date', 'time', 'datetime-local'].includes(props.type))
 const {
   id: valuesId, open: valuesOpen, mounted: valuesMounted, options: valuesOptions, available: valuesAvailable, disabled: valuesDisabled,
-  shortcut, showButton, show: showValues, onKeydown, select: selectValue, onOpen: onValuesOpen, restoreFocus
+  shortcut, showButton, showFrom, select: selectValue, onOpen: onValuesOpen, restoreFocus
 } = useInputValues(props, emit, () => nextTick(validate))
+useKeyboardShortcut({
+  key: shortcut,
+  element: () => fields.value?.querySelector('input'),
+  focusOnly: true,
+  allowEditable: true,
+  enabled: () => valuesAvailable.value && !valuesDisabled.value && !valuesMounted.value,
+  run: event => showFrom(event.target)
+})
 const codeId = computed(() => props.id || `${valuesId}-code`)
 const shortcutAttrs = computed(() => valuesAvailable.value && !valuesDisabled.value && shortcut.value
   ? { 'aria-keyshortcuts': shortcut.value } : {})
@@ -41,20 +51,20 @@ defineExpose({ validate })
 </script>
 
 <template>
-  <div class="ui-input-lookup-fields" :style="{ '--ui-input-lookup-code-width': width }">
+  <div ref="fields" class="ui-input-lookup-fields" :style="{ '--ui-input-lookup-code-width': width }">
     <component :is="config.InputGroup" ref="inputGroup" v-bind="{ ...$attrs, ...shortcutAttrs }"
       class="ui-input-lookup-code" :class="{ 'ui-input-lookup-code-floating': isFloating }" :style="codeStyle"
       :id="codeId" :model-value="modelValue" :label="isFloating ? undefined : label" :type="type" :name="name"
       :placeholder="isFloating ? (placeholder || ' ') : placeholder" :help="help" :tooltip="tooltip" :error="error"
       :validator="validator" :disabled="disabled" :readonly="readonly" :required="required" :autocomplete="autocomplete"
-      @keydown="onKeydown" @update:model-value="emit('update:modelValue', $event)" @input="emit('input', $event)"
+      @update:model-value="emit('update:modelValue', $event)" @input="emit('input', $event)"
       @change="emit('change', $event)" @focus="emit('focus', $event)" @blur="emit('blur', $event)">
       <template #suffix>
         <label v-if="isFloating" class="ui-input-lookup-floating-label" :for="codeId" :title="tooltip">{{ label }}</label>
         <button v-if="showButton" type="button" class="ui-input-lookup-trigger" :disabled="valuesDisabled"
           aria-label="Abrir lista de valores" title="Abrir lista de valores" aria-haspopup="dialog"
           :aria-expanded="valuesOpen" :aria-controls="valuesMounted ? valuesId : undefined"
-          @mousedown.prevent @click="showValues">
+          @mousedown.prevent @click="showFrom($event.currentTarget)">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
             <path d="m6 9 6 6 6-6" />
           </svg>

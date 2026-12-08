@@ -5,7 +5,7 @@ import Input from './Input.vue'
 import Modal from './Modal.vue'
 import Spinner from './Spinner.vue'
 import { UiIcon } from '../../../core/src/index.js'
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 
 const props = defineProps({
   modelValue: Boolean,
@@ -19,6 +19,10 @@ const props = defineProps({
   cancelText: { type: String, default: 'Cancelar' }
 })
 const emit = defineEmits(['update:modelValue', 'update:inputValue', 'accept', 'cancel', 'closed'])
+const acceptButton = ref()
+function focusAccept() {
+  if (props.modelValue && !isPrompt()) acceptButton.value?.$el?.focus()
+}
 const isPrompt = () => props.type === 'prompt'
 const canCancel = () => props.type === 'confirm' || props.type === 'prompt'
 const states = {
@@ -45,7 +49,7 @@ function visibilityChanged(visible) {
 </script>
 
 <template>
-  <Modal :model-value="modelValue" :title="modalTitle()" :class="[state && `ui-dialog-${state.variant}`, { 'bs-preloader-compact': type === 'preloader' && !title && !message }]" :aria-label="type === 'preloader' ? (title || 'Cargando') : undefined" centered :closable="type !== 'preloader'" @update:model-value="visibilityChanged" @closed="emit('closed')">
+  <Modal :model-value="modelValue" :title="modalTitle()" :class="[state && `ui-dialog-${state.variant}`, { 'bs-preloader-compact': type === 'preloader' && !title && !message }]" :aria-label="type === 'preloader' ? (title || 'Cargando') : undefined" centered :closable="type !== 'preloader'" :close-on-backdrop="false" @update:model-value="visibilityChanged" @opened="focusAccept" @closed="emit('closed')">
     <template v-if="state" #header>
       <div class="d-flex align-items-center gap-3">
         <UiIcon v-if="type === 'info'" name="mdi:information-outline" size="xl" class="flex-shrink-0" />
@@ -64,7 +68,7 @@ function visibilityChanged(visible) {
     </div>
     <template v-if="type !== 'preloader'" #footer>
       <Button v-if="canCancel()" variant="secondary" @click="cancel">{{ cancelText }}</Button>
-      <Button :variant="state?.variant ?? 'primary'" @click="accept">{{ acceptText }}</Button>
+      <Button ref="acceptButton" :autofocus="!isPrompt()" :variant="state?.variant ?? 'primary'" @click="accept">{{ acceptText }}</Button>
     </template>
   </Modal>
 </template>

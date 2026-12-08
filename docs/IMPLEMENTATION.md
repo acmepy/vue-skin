@@ -976,7 +976,13 @@ El adapter Bootstrap registra `UiTreeView` como componente opcional. Recibe `ite
 
 ### `UiMenu`
 
-Los adapters incluidos registran `UiMenu` como componente opcional del contrato. Comparten la lógica de interacción y usan los botones y colores del adapter. `items` contiene opciones, ramas y separadores con IDs únicos por nivel. Los atajos declarados con `shortcut` se resuelven desde el componente mientras está montado, incluso con el menú cerrado. Fuera del menú se omiten en campos editables y diálogos. La aplicación recibe la opción original mediante `select`. Escape cierra el nivel activo y restaura el foco en su disparador.
+Los adapters incluidos registran `UiMenu` como componente opcional del contrato. Comparten la lógica de interacción y usan los botones y colores del adapter. `items` contiene opciones, ramas y separadores con IDs únicos por nivel. Los atajos declarados con `shortcut` se registran en core mientras el menú está montado, incluso cerrado. Se omiten en campos editables y solo se ejecutan dentro del modal activo cuando está abierto. La aplicación recibe la opción original mediante `select`. Escape cierra el nivel activo y restaura el foco en su disparador.
+
+### Administrador de atajos
+
+`provideKeyboardContext(tipo, elemento)` delimita los atajos que registren los componentes descendientes. Los tipos son `application`, `screen`, `modal` y `selector`. El elemento puede ser un ref o una función y debe contener el foco. `useKeyboardShortcut({ key, element, enabled, focusOnly, allowEditable, run })` registra una acción desde `setup` y la limpia al desmontar. `key` admite una tecla, una combinación o `false`. Las combinaciones aceptan los modificadores en cualquier orden y reconocen `Ctrl` y `Control`.
+
+Un control enfocado con `focusOnly` tiene la prioridad más alta. Luego se consideran selector, modal, pantalla y aplicación. Dentro de un nivel, se prioriza el elemento que contiene el foco. Si sigue habiendo empate para la misma combinación, se ejecuta la primera acción registrada. El modal activo bloquea los atajos del fondo. Core respeta las teclas consumidas por los controles, la composición de texto y las preferencias de edición. Mientras una acción devuelve una promesa pendiente, su atajo se consume sin ejecutarla de nuevo.
 
 ### 19.4 `UiDataTableColumnButton`
 
@@ -1039,7 +1045,7 @@ La aplicación debe controlar visibilidad principalmente mediante `v-model`.
 
 ## 21. `UiDialog`
 
-`UiDialog` encapsula diálogos semánticos construidos sobre `UiModal`.
+`UiDialog` encapsula diálogos semánticos construidos sobre `UiModal`. Un clic fuera del panel mantiene abierto el diálogo. Escape y el botón de cierre se habilitan en los diálogos interactivos.
 
 Props:
 

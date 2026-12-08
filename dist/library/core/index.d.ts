@@ -117,6 +117,17 @@ export type VueSkin = Plugin & { dialog: DialogService; theme: ThemeService }
 
 export function validateAdapter(adapter: VueSkinAdapter): VueSkinAdapter
 export function createVueSkin(options: { adapter: VueSkinAdapter; theme?: ThemeOptions }): VueSkin
+export type KeyboardContext = 'application' | 'screen' | 'modal' | 'selector'
+export type KeyboardSource<T> = T | Readonly<{ value: T }> | (() => T)
+export function provideKeyboardContext(type: KeyboardContext, element: KeyboardSource<HTMLElement | null | undefined>): void
+export function useKeyboardShortcut(binding: {
+  key: KeyboardSource<string | false | undefined>
+  element?: KeyboardSource<HTMLElement | null | undefined>
+  enabled?: KeyboardSource<boolean>
+  focusOnly?: boolean
+  allowEditable?: boolean
+  run: (event: KeyboardEvent) => void | Promise<unknown>
+}): void
 export function useTheme(): ThemeService
 export function createDialogService(adapter: VueSkinAdapter): DialogService
 export function useFieldIds(id?: MaybeRef<string | undefined>, help?: MaybeRef<unknown>, error?: MaybeRef<unknown>): { inputId: ComputedRef<string>; helpId: ComputedRef<string | undefined>; errorId: ComputedRef<string | undefined>; describedBy: ComputedRef<string | undefined> }

@@ -6,7 +6,7 @@ import '../styles/Transitions.css'
 import { Modal as BootstrapModal } from 'bootstrap'
 import { onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 
-const props = defineProps({ modelValue: Boolean, title: String, size: String, centered: Boolean, closable: { type: Boolean, default: true } })
+const props = defineProps({ modelValue: Boolean, title: String, size: String, centered: Boolean, closeOnBackdrop: { type: Boolean, default: true }, closable: { type: Boolean, default: true } })
 const emit = defineEmits(['update:modelValue', 'open', 'opened', 'close', 'closed'])
 const element = ref()
 const titleId = useId()
@@ -47,14 +47,18 @@ function onHidden() {
   emit('closed')
 }
 function requestClose() { emit('update:modelValue', false) }
+function onHidePrevented(event) {
+  if (!props.closeOnBackdrop) event.preventDefault()
+}
 
 watch(() => props.modelValue, sync)
 onMounted(() => {
-  instance = BootstrapModal.getOrCreateInstance(element.value, { backdrop: props.closable ? true : 'static', keyboard: props.closable })
+  instance = BootstrapModal.getOrCreateInstance(element.value, { backdrop: props.closable && props.closeOnBackdrop ? true : 'static', keyboard: props.closable })
   element.value.addEventListener('show.bs.modal', onShow)
   element.value.addEventListener('shown.bs.modal', onShown)
   element.value.addEventListener('hide.bs.modal', onHide)
   element.value.addEventListener('hidden.bs.modal', onHidden)
+  element.value.addEventListener('hidePrevented.bs.modal', onHidePrevented)
   sync(props.modelValue)
 })
 onBeforeUnmount(() => {
@@ -62,6 +66,7 @@ onBeforeUnmount(() => {
   element.value?.removeEventListener('shown.bs.modal', onShown)
   element.value?.removeEventListener('hide.bs.modal', onHide)
   element.value?.removeEventListener('hidden.bs.modal', onHidden)
+  element.value?.removeEventListener('hidePrevented.bs.modal', onHidePrevented)
   if (isVisible) {
     element.value?.addEventListener('hidden.bs.modal', disposeInstance, { once: true })
     instance?.hide()

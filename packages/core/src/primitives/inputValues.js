@@ -22,22 +22,11 @@ export function useInputValues(props, emit, validateSelection) {
   let opener
   let modalActive = false
 
-  function show(event) {
+  function showFrom(element) {
     if (!available.value || disabled.value || mounted.value) return
-    opener = event.currentTarget
+    opener = element
     mounted.value = true
     open.value = true
-  }
-
-  function onKeydown(event) {
-    if (!available.value || disabled.value || mounted.value || event.defaultPrevented ||
-        event.repeat || event.isComposing || event.ctrlKey || event.metaKey ||
-        (event.shiftKey && (event.altKey || event.key.length !== 1))) return
-    const pressed = event.altKey ? 'Alt+' + event.key : event.key
-    if (pressed !== shortcut.value) return
-    event.preventDefault()
-    event.stopPropagation()
-    show(event)
   }
 
   function select(option) {
@@ -65,7 +54,7 @@ export function useInputValues(props, emit, validateSelection) {
   watch(open, visible => { if (!visible && !modalActive) restoreFocus() }, { flush: 'sync' })
 
   return {
-    id, open, mounted, options, available, disabled, shortcut, showButton, show, onKeydown, select, restoreFocus,
+    id, open, mounted, options, available, disabled, shortcut, showButton, showFrom, select, restoreFocus,
     onOpen: () => { modalActive = true }
   }
 }

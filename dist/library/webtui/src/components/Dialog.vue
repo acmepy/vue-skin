@@ -2,7 +2,7 @@
 import { Button, Spinner } from './basic.js'
 import Input from './Input.vue'
 import Modal from './Modal.vue'
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 
 const props = defineProps({
   modelValue: Boolean,
@@ -16,6 +16,10 @@ const props = defineProps({
   cancelText: { type: String, default: 'Cancelar' }
 })
 const emit = defineEmits(['update:modelValue', 'update:inputValue', 'accept', 'cancel', 'closed'])
+const acceptButton = ref()
+function focusAccept() {
+  if (props.modelValue && !isPrompt()) acceptButton.value?.$el?.focus()
+}
 const isPrompt = () => props.type === 'prompt'
 const canCancel = () => props.type === 'confirm' || props.type === 'prompt'
 const states = {
@@ -41,7 +45,7 @@ function visibilityChanged(visible) {
 }
 </script>
 <template>
-<Modal :model-value="modelValue" :title="modalTitle()" :tone="state?.variant" :class="{ 'wt-preloader-compact': type === 'preloader' && !title && !message }" :aria-label="type === 'preloader' ? (title || 'Cargando') : undefined" centered :closable="type !== 'preloader'" @update:model-value="visibilityChanged" @closed="emit('closed')">
+<Modal :model-value="modelValue" :title="modalTitle()" :tone="state?.variant" :class="{ 'wt-preloader-compact': type === 'preloader' && !title && !message }" :aria-label="type === 'preloader' ? (title || 'Cargando') : undefined" centered :closable="type !== 'preloader'" :close-on-backdrop="false" @update:model-value="visibilityChanged" @opened="focusAccept" @closed="emit('closed')">
   <p v-if="message && type !== 'preloader'" :role="type === 'error' || type === 'warning' ? 'alert' : undefined">{{ message }}</p>
   <Input v-if="isPrompt()" :model-value="inputValue" :label="label" :placeholder="placeholder" autofocus @update:model-value="emit('update:inputValue', $event)" />
   <div v-if="type === 'preloader'" class="wt-loader">
@@ -49,6 +53,6 @@ function visibilityChanged(visible) {
     <Spinner size="lg" />
     <p v-if="message">{{ message }}</p>
   </div>
-  <template v-if="type !== 'preloader'" #footer><Button v-if="canCancel()" variant="secondary" @click="cancel">{{ cancelText }}</Button><Button :variant="state?.variant ?? 'primary'" @click="accept">{{ acceptText }}</Button></template>
+  <template v-if="type !== 'preloader'" #footer><Button v-if="canCancel()" variant="secondary" @click="cancel">{{ cancelText }}</Button><Button ref="acceptButton" :autofocus="!isPrompt()" :variant="state?.variant ?? 'primary'" @click="accept">{{ acceptText }}</Button></template>
 </Modal>
 </template>

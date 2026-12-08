@@ -1,4 +1,5 @@
 import { mount } from '@vue/test-utils'
+import { h } from 'vue'
 import { expect, it, vi } from 'vitest'
 import { createVueSkin } from '@vue-skin/core'
 import Bootstrap from '../src/index.js'
@@ -82,7 +83,41 @@ it.each([Bootstrap, Basecoat, Konsta, Slate, Terminal, WebTUI])('$name opens the
     await file.trigger('keydown', { key: 'S', ctrlKey: true, shiftKey: true })
     expect(info).toHaveBeenCalledTimes(4)
     expect(info).toHaveBeenLastCalledWith('Se ejecutó la acción Guardar como.', 'Guardar como…')
+    const code = wrapper.get('.ui-input-lookup-code')
+    code.element.focus()
+    await code.trigger('keydown', { key: 'F9' })
+    expect(wrapper.find('.ui-input-values-modal').exists()).toBe(true)
+    expect(info).toHaveBeenCalledTimes(4)
+    await vi.waitFor(() => expect(document.activeElement).toBe(wrapper.get('[aria-label="Filtrar valores"]').element))
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'F9', bubbles: true, cancelable: true }))
+    expect(info).toHaveBeenCalledTimes(4)
+    await wrapper.get('.ui-input-values-modal li button').trigger('click')
+    await vi.waitFor(() => expect(wrapper.find('.ui-input-values-modal').exists()).toBe(false))
+    expect(document.activeElement).toBe(code.element)
   } finally { wrapper.unmount() }
   document.dispatchEvent(new KeyboardEvent('keydown', { key: 'F9', bubbles: true, cancelable: true }))
   expect(info).toHaveBeenCalledTimes(4)
+})
+
+it.each([Bootstrap, Basecoat, Konsta, Slate, Terminal, WebTUI])('$name focuses Aceptar in the dialog opened by F9', async adapter => {
+  const skin = createVueSkin({ adapter })
+  const wrapper = mount({ render: () => [h(MenuExample), h(skin.dialog.Host)] }, {
+    attachTo: document.body,
+    global: { plugins: [skin] }
+  })
+  try {
+    const file = wrapper.get('.ui-menu-trigger')
+    file.element.focus()
+    await file.trigger('keydown', { key: 'F9' })
+    const dialog = wrapper.getComponent(adapter.components.Dialog)
+    const accept = dialog.get('footer button')
+    expect(accept.text()).toBe('Aceptar')
+    await vi.waitFor(() => expect(document.activeElement).toBe(accept.element))
+    await dialog.trigger('pointerdown')
+    await dialog.trigger('mousedown')
+    await dialog.trigger('click')
+    expect(dialog.props('modelValue')).toBe(true)
+    await accept.trigger('click')
+    await vi.waitFor(() => expect(wrapper.findComponent(adapter.components.Dialog).exists()).toBe(false))
+  } finally { wrapper.unmount() }
 })

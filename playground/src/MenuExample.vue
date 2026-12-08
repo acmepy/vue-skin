@@ -3,6 +3,11 @@ import { inject, ref } from 'vue'
 
 const uiDialog = inject('uiDialog')
 const selected = ref()
+const cityCode = ref('')
+const cities = [
+  { value: 'ASU', label: 'Asunción' },
+  { value: 'ENC', label: 'Encarnación' }
+]
 const items = [
   { id: 'new', label: 'Nuevo', icon: 'mdi:plus', shortcut: 'Ctrl+N' },
   { id: 'open', label: 'Abrir…', shortcut: 'Ctrl+O' },
@@ -67,6 +72,8 @@ function select(item) {
       <UiMenu label="Ver" :items="viewItems" @select="select" />
     </div>
     <p v-if="selected" role="status">Acción seleccionada · {{ selected.label }}</p>
+    <p>Con el foco en Código de ciudad, F9 abre la lista de ciudades. Con el foco en Archivo, abre el diálogo de CSV.</p>
+    <UiInputLookup v-model="cityCode" label="Código de ciudad" :values="cities" key-lov="F9" />
   </UiCard>
 </template>
 

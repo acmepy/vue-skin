@@ -1,6 +1,6 @@
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
-const props = defineProps({ modelValue: Boolean, title: String, size: String, centered: Boolean, closable: { type: Boolean, default: true }, tone: String })
+const props = defineProps({ modelValue: Boolean, title: String, size: String, centered: Boolean, closeOnBackdrop: { type: Boolean, default: true }, closable: { type: Boolean, default: true }, tone: String })
 const emit = defineEmits(['update:modelValue', 'open', 'opened', 'close', 'closed'])
 const element = ref()
 const id = useId()
@@ -32,7 +32,7 @@ onMounted(() => sync(props.modelValue))
 onBeforeUnmount(() => { disposed = true; if (element.value?.open) element.value.close?.(); previousFocus?.focus?.() })
 </script>
 <template>
-  <dialog ref="element" class="dialog tc-modal" :class="{ 'tc-modal-centered': centered }" :aria-labelledby="title ? id + '-title' : undefined" @cancel.prevent="requestClose" @close="closed" @pointerdown="backdropPress = $event.target === element" @click="backdropPress && $event.target === element && requestClose()">
+  <dialog ref="element" class="dialog tc-modal" :class="{ 'tc-modal-centered': centered }" :aria-labelledby="title ? id + '-title' : undefined" @cancel.prevent="requestClose" @close="closed" @pointerdown="backdropPress = $event.target === element" @click="closeOnBackdrop && backdropPress && $event.target === element && requestClose()">
     <article class="tc-modal-content" :class="['tc-modal-' + (size || 'md'), { 'tc-modal-toned': tone }]">
       <header v-if="title || $slots.header" :data-tone="tone"><slot name="header"><h2 :id="id + '-title'">{{ title }}</h2></slot></header>
       <button v-if="closable" class="tc-modal-close" type="button" aria-label="Cerrar" @click="requestClose">×</button>

@@ -106,7 +106,7 @@ function onKeydown(event) {
 </script>
 
 <template>
-  <component :is="modal" class="ui-input-values-modal" :style="dimensions"
+  <component :is="modal" class="ui-input-values-modal" :style="dimensions" :close-on-backdrop="false"
     :model-value="modelValue" :title="options?.title || 'Lista de valores'" :size="mobile ? 'fullscreen' : undefined" centered
     @update:model-value="emit('update:modelValue', $event)" @open="emit('open')" @opened="onOpened" @closed="onClosed">
     <div class="ui-input-values" @keydown="onKeydown">
