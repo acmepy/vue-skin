@@ -18,11 +18,17 @@ import WizardExample from './WizardExample.vue'
 import OtpExample from './OtpExample.vue'
 import otpExampleCode from './OtpExample.vue?raw'
 import InputLookupExample from './InputLookupExample.vue'
+import TreeViewExample from './TreeViewExample.vue'
+import MenuExample from './MenuExample.vue'
+import menuExampleCode from './MenuExample.vue?raw'
+import treeViewExampleCode from './TreeViewExample.vue?raw'
 import inputLookupExampleCode from './InputLookupExample.vue?raw'
 import wizardExampleCode from './WizardExample.vue?raw'
 
+const adapter = inject('playgroundAdapter', __VUE_SKIN_ADAPTER__)
 const components = [
-  ['input-otp', 'UiInputOtp'],
+  ...(adapter === 'bootstrap' ? [['tree-view', 'UiTreeView']] : []),
+  ['input-otp', 'UiInputOtp'], ['menu', 'UiMenu'],
   ['button', 'UiButton'], ['button-group', 'UiButtonGroup'], ['badge', 'UiBadge'], ['icon', 'UiIcon'], ['link', 'UiLink'], ['list', 'UiList / UiListItem'], ['input', 'UiInput'], ['input-group', 'UiInputGroup'], ['select', 'UiSelect'], ['checkbox', 'UiCheckbox'], ['switch', 'UiSwitch'],
   ['input-lookup', 'UiInputLookup'], ['autocomplete', 'UiAutocomplete'], ['textarea', 'UiTextarea'], ['radio', 'UiRadio'], ['navbar', 'UiNavbar'], ['theme-switcher', 'UiThemeSwitcher'], ['theme-selector', 'UiThemeSelector'], ['dropdown', 'UiDropdown'], ['sidebar', 'UiSidebar'], ['card', 'UiCard'],
   ['accordion', 'UiAccordion'], ['tabs', 'UiTabs'], ['toolbar', 'UiToolbar'], ['stepper', 'UiStepper'], ['wizard', 'UiWizard'], ['modal', 'UiModal'], ['dialog', 'UiDialog'], ['alert', 'UiAlert'], ['toast', 'UiToast'], ['spinner', 'UiSpinner'],
@@ -38,7 +44,6 @@ const sections = [
   ...layouts.sort(byName)
 ]
 const uiDialog = inject('uiDialog')
-const adapter = inject('playgroundAdapter', __VUE_SKIN_ADAPTER__)
 const active = ref(initialSection(sections, window.location.search, 'button'))
 const activeName = computed(() => {
   const section = sections.find((item) => (Array.isArray(item) ? item[0] : item.id) === active.value)
@@ -318,6 +323,8 @@ async function validateNameField() {
   <UiInput v-model="age" type="number" label="Edad flotante" floating />
 </section>`,
   'input-lookup': inputLookupExampleCode,
+  'tree-view': treeViewExampleCode,
+  menu: menuExampleCode,
   'input-group': `<UiInputGroup v-model="amount" label="Monto" prefix="$" help="Ingrese el monto a aplicar">
   <template #suffix><UiButton variant="secondary">Aplicar</UiButton></template>
 </UiInputGroup>
@@ -765,6 +772,8 @@ function login({ email, remember }) { loginResult.value = `Enviado: ${email || '
       </UiCard>
 
       <InputLookupExample v-else-if="active === 'input-lookup'" />
+      <TreeViewExample v-else-if="active === 'tree-view'" />
+      <MenuExample v-else-if="active === 'menu'" />
 
       <UiCard v-else-if="active === 'input-group'" title="Grupo de input">
         <UiInputGroup v-model="amount" label="Monto" prefix="$" help="Ingrese el monto a aplicar"><template #suffix><UiButton variant="secondary">Aplicar</UiButton></template></UiInputGroup>

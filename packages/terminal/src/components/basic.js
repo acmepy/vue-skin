@@ -7,7 +7,13 @@ export const Button = defineComponent({
 })
 export const ButtonGroup = defineComponent({ props: { size: String, vertical: Boolean, label: { default: 'Grupo de botones' } }, setup: (p, { slots }) => () => h('div', { class: 'button-group tc-button-group', role: 'group', 'aria-label': p.label, 'data-orientation': p.vertical ? 'vertical' : 'horizontal', 'data-size': p.size }, slots.default?.()) })
 export const Badge = defineComponent({ props: { variant: { default: 'primary' }, pill: Boolean }, setup: (p, { slots }) => () => h('span', { class: ['tag', 'is-' + variant(p.variant), { 'tc-pill': p.pill }], 'data-variant': variant(p.variant), 'data-tone': p.variant }, slots.default?.()) })
-export const Spinner = defineComponent({ props: { size: String, label: { default: 'Cargando…' } }, setup: p => () => h('span', { role: 'status', class: 'tc-spinner-status' }, [h('span', { class: ['tc-spinner', { 'tc-spinner-sm': p.size === 'sm' }], 'aria-hidden': 'true' }), h('span', { class: 'tc-sr-only' }, p.label)]) })
+export const Spinner = defineComponent({
+  props: { size: String, label: { default: 'Cargando…' } },
+  setup: p => () => h('span', { role: 'status', class: 'tc-spinner-status' }, [
+    h('span', { class: 'tc-spinner', 'data-size': p.size, 'aria-hidden': 'true' }),
+    h('span', { class: 'tc-sr-only' }, p.label)
+  ])
+})
 export const Card = defineComponent({ props: { title: String }, setup: (p, { slots }) => () => h('section', { class: 'card tc-card' }, [p.title || slots.header ? h('header', { class: 'card-header' }, slots.header?.() ?? h('h2', { class: 'card-header-title' }, p.title)) : null, slots.default ? h('section', { class: 'card-content' }, slots.default()) : null, slots.list?.(), slots.footer ? h('footer', { class: 'card-footer' }, slots.footer()) : null]) })
 export const Link = defineComponent({
   inheritAttrs: false, props: { href: String, target: String, disabled: Boolean }, emits: ['click'],

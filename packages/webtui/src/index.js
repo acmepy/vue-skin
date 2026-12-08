@@ -1,3 +1,4 @@
+import { createMenu } from '@vue-skin/core/menu'
 import InputOtp from './components/InputOtp.vue'
 import { Button, ButtonGroup, Badge, Spinner, Card, Link, Navbar, Container, Row, Col, Icon } from './components/basic.js'
 import Input from './components/Input.vue'
@@ -31,10 +32,11 @@ import './styles/webtui.css'
 import './styles/integration.css'
 
 export const adapterName = 'webtui'
+const Menu = createMenu({ Button, menuClass: 'wt-menu' })
 const InputLookup = createInputLookup({ InputGroup, Modal, inputClass: 'input' })
 
 export default {
   name: adapterName,
   theme: { colors, create: createWebTuiTheme },
-  components: { InputOtp, Toolbar, Stepper, Button, ButtonGroup, Badge, Spinner, Card, Link, Navbar, Container, Row, Col, Icon, Input, InputLookup, InputGroup, Select, Textarea, Checkbox, Radio, Switch, Autocomplete, List, ListItem, DataTable, DataTableColumnButton, Chart, Modal, Dialog, Sidebar, Dropdown, Tabs, Accordion, Alert, Toast, ThemeSwitcher, ThemeSelector }
+  components: { Menu, InputOtp, Toolbar, Stepper, Button, ButtonGroup, Badge, Spinner, Card, Link, Navbar, Container, Row, Col, Icon, Input, InputLookup, InputGroup, Select, Textarea, Checkbox, Radio, Switch, Autocomplete, List, ListItem, DataTable, DataTableColumnButton, Chart, Modal, Dialog, Sidebar, Dropdown, Tabs, Accordion, Alert, Toast, ThemeSwitcher, ThemeSelector }
 }

@@ -311,6 +311,28 @@ Admite `title`, `footer` o slot `footer`, `striped`, `vertical-borders`, `horizo
 
 ## Acciones de DataTable
 
+`UiTreeView` está disponible en Bootstrap. Recibe `items` con `id`, `label` y, opcionalmente, `children`, `href`, `icon`, `expanded` o `disabled`. Las ramas se abren con el control nativo de expansión. Las hojas pueden ser enlaces o acciones. Al elegir una hoja, `v-model` recibe el ID y `@select` recibe el objeto.
+
+```vue
+<UiTreeView v-model="section" :items="menu" orientation="horizontal" label="Menú principal" />
+```
+
+La orientación predeterminada es vertical. En la horizontal, los submenús se despliegan debajo desde 768 px. En pantallas más estrechas, las ramas se muestran en columna. Los iconos se agregan por nodo.
+
+Inserta `{ id: 'separador', divider: true }` entre ítems para separarlos visualmente. Funciona en el primer nivel y en `children`.
+
+`single-expand` permite abrir solo una rama por nivel. Está activo por defecto en horizontal. Usa `:single-expand="false"` para permitir varias ramas abiertas.
+
+`UiMenu` agrupa acciones de estilo clásico. Usa `<UiMenu label="Archivo" :items="acciones" @select="ejecutar" />`. Los ítems admiten `id`, `label`, `children`, `href`, `disabled`, `icon` y `shortcut`. Inserta `{ id: 'separador', divider: true }` para separar opciones. Configura atajos como `F9` o `Ctrl+S`, activos mientras el menú está montado, incluso cerrado, salvo cuando el foco está en un campo editable o diálogo. Para combinaciones con varios modificadores, usa el orden Ctrl, Alt, Shift, Meta. Las flechas recorren las opciones y los submenús. Escape cierra una capa y devuelve el foco.
+
+`UiTreeView` está disponible en Bootstrap. Recibe `items` con `id`, `label` y, opcionalmente, `children`, `href`, `icon`, `expanded` o `disabled`. Las ramas se abren con el control nativo de expansión. Las hojas pueden ser enlaces o acciones. Al elegir una hoja, `v-model` recibe el ID y `@select` recibe el objeto.
+
+```vue
+<UiTreeView v-model="section" :items="menu" orientation="horizontal" label="Menú principal" />
+```
+
+La orientación predeterminada es vertical. En la horizontal, los submenús se despliegan debajo desde 768 px. En pantallas más estrechas, las ramas se muestran en columna. Los iconos se agregan por nodo.
+
 `UiDataTableColumnButton` reemplaza el nombre anterior `UiDataTableButton` para las acciones de cada fila. Para acciones generales junto al filtro, utiliza `#actions`; recibe las filas filtradas (`data`) y la cantidad original (`total`), y funciona también sin filtro.
 
 ```vue

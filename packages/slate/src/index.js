@@ -1,3 +1,4 @@
+import { createMenu } from '@vue-skin/core/menu'
 import InputOtp from './components/InputOtp.vue'
 import { Button, ButtonGroup, Badge, Spinner, Card, Link, Navbar, Container, Row, Col, Icon } from './components/basic.js'
 import Input from './components/Input.vue'
@@ -30,10 +31,11 @@ import { colors, createSlateTheme } from './theme.js'
 import './styles/integration.css'
 
 export const adapterName = 'slate'
+const Menu = createMenu({ Button })
 const InputLookup = createInputLookup({ InputGroup, Modal, inputClass: 'sl-input' })
 
 export default {
   name: adapterName,
   theme: { colors, create: createSlateTheme },
-  components: { InputOtp, Toolbar, Stepper, Button, ButtonGroup, Badge, Spinner, Card, Link, Navbar, Container, Row, Col, Icon, Input, InputLookup, InputGroup, Select, Textarea, Checkbox, Radio, Switch, Autocomplete, List, ListItem, DataTable, DataTableColumnButton, Chart, Modal, Dialog, Sidebar, Dropdown, Tabs, Accordion, Alert, Toast, ThemeSwitcher, ThemeSelector }
+  components: { Menu, InputOtp, Toolbar, Stepper, Button, ButtonGroup, Badge, Spinner, Card, Link, Navbar, Container, Row, Col, Icon, Input, InputLookup, InputGroup, Select, Textarea, Checkbox, Radio, Switch, Autocomplete, List, ListItem, DataTable, DataTableColumnButton, Chart, Modal, Dialog, Sidebar, Dropdown, Tabs, Accordion, Alert, Toast, ThemeSwitcher, ThemeSelector }
 }

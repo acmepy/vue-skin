@@ -261,6 +261,7 @@ button:disabled,[aria-disabled=true] { cursor:not-allowed; opacity:.55; }
 .ks-button { display:inline-flex; gap:.5rem; align-items:center; justify-content:center; min-height:2.75rem; padding:.5rem 1rem; border:1px solid var(--border); border-radius:var(--radius); background:var(--primary); color:var(--primary-foreground); text-decoration:none; vertical-align:middle; }
 .ks-button:not([data-size]),.ks-button[data-size=default] { padding-block:.6rem; font-size:inherit; line-height:inherit; }
 .ks-button:focus-visible,a:focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
+.ks-menu > .ks-button.ui-menu-trigger { border-color:transparent; }
 .ks-button[data-variant=outline],.ks-button[data-variant=ghost],.ks-button[data-variant=link] { background:transparent; color:var(--foreground); }
 .ks-button[data-variant=secondary] { background:var(--secondary); color:var(--secondary-foreground); }
 .ks-button[data-variant=destructive] { background:var(--destructive); color:white; }

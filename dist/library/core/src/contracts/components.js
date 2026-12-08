@@ -35,6 +35,7 @@ export const componentContracts = Object.freeze({
   Stepper: Object.freeze({ props: ['modelValue', 'items', 'orientation', 'linear', 'readonly', 'disabled', 'label'], events: ['update:modelValue', 'change'], slots: ['item', 'marker'] }),
   Modal: Object.freeze({ props: ['modelValue', 'title', 'size', 'centered', 'closable'], events: ['update:modelValue', 'open', 'opened', 'close', 'closed'], slots: ['header', 'default', 'footer'] }),
   Dialog: Object.freeze({ props: ['modelValue', 'type', 'title', 'message', 'label', 'inputValue', 'placeholder', 'acceptText', 'cancelText'], events: ['update:modelValue', 'update:inputValue', 'accept', 'cancel', 'closed'] }),
+  Menu: Object.freeze({ props: ['label', 'items', 'disabled'], events: ['select'] }),
   Dropdown: Object.freeze({ props: ['label', 'items', 'variant', 'size', 'align', 'disabled'], events: ['select', 'show', 'shown', 'hide', 'hidden'] }),
   Alert: Object.freeze({ props: ['variant', 'dismissible'], events: ['close'], slots: ['default'] }),
   Badge: Object.freeze({ props: ['variant', 'pill'], slots: ['default'] }),
@@ -42,4 +43,4 @@ export const componentContracts = Object.freeze({
   Spinner: Object.freeze({ props: ['size', 'label'] })
 })
 
-export const requiredComponents = Object.freeze(Object.keys(componentContracts).filter(name => name !== 'InputLookup'))
+export const requiredComponents = Object.freeze(Object.keys(componentContracts).filter(name => !['InputLookup', 'Menu'].includes(name)))

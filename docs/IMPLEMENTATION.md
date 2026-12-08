@@ -970,6 +970,14 @@ El slot `actions` recibe `{ data, total }` (filas filtradas y cantidad original)
 
 En Bootstrap, la barra completa (filtro y acciones juntos) ocupa el 50% del ancho de la tabla desde `lg` (992px) y el 100% en pantallas menores, mediante `col-12 col-lg-6` oficiales. El ancho de la tabla y de sus columnas no cambia.
 
+### `UiTreeView` en Bootstrap
+
+El adapter Bootstrap registra `UiTreeView` como componente opcional. Recibe `items` anidados, `modelValue`, `label` y `orientation` (`vertical` por defecto o `horizontal`). Cada hoja emite `update:modelValue` con su ID y `select` con el objeto original. Las ramas usan `details` y `summary` para expandirse. En un menú horizontal, los submenús se despliegan debajo desde 768 px.
+
+### `UiMenu`
+
+Los adapters incluidos registran `UiMenu` como componente opcional del contrato. Comparten la lógica de interacción y usan los botones y colores del adapter. `items` contiene opciones, ramas y separadores con IDs únicos por nivel. Los atajos declarados con `shortcut` se resuelven desde el componente mientras está montado, incluso con el menú cerrado. Fuera del menú se omiten en campos editables y diálogos. La aplicación recibe la opción original mediante `select`. Escape cierra el nivel activo y restaura el foco en su disparador.
+
 ### 19.4 `UiDataTableColumnButton`
 
 Renombrado desde `UiDataTableButton`; actualizar usos y tipos al nuevo nombre. Es un componente público de acciones por fila, distinto del slot `actions` de la tabla.

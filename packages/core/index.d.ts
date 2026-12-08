@@ -56,6 +56,10 @@ export type UiInputValuesOptions = {
 export interface UiInputProps { modelValue?: string | number; label?: string; type?: InputType; name?: string; placeholder?: string; help?: string; tooltip?: string; error?: string | boolean | null; validator?: Validator; disabled?: boolean; readonly?: boolean; required?: boolean; autocomplete?: string; floating?: boolean }
 export interface UiInputLookupProps extends UiInputProps { values?: UiInputValuesOptions | readonly UiInputValue[] | string; codeWidth?: string | number; keyLov?: string | false; onSelect?: (option: UiInputValue) => void }
 export interface UiInputGroupProps extends UiInputProps { prefix?: string; suffix?: string }
+export type UiTreeViewNode = { id: string | number; divider: true } | { id: string | number; label: string; divider?: false; children?: UiTreeViewNode[]; href?: string; icon?: string; expanded?: boolean; disabled?: boolean }
+export interface UiTreeViewProps { items?: UiTreeViewNode[]; modelValue?: string | number; orientation?: 'vertical' | 'horizontal'; singleExpand?: boolean; label?: string; onSelect?: (node: UiTreeViewNode) => void }
+export type UiMenuItem = { id: string | number; divider: true } | { id: string | number; label: string; divider?: false; children?: UiMenuItem[]; href?: string; icon?: string; disabled?: boolean; shortcut?: string }
+export interface UiMenuProps { items?: UiMenuItem[]; label?: string; disabled?: boolean; onSelect?: (item: UiMenuItem) => void }
 export interface UiInputOtpProps { modelValue?: string; id?: string; name?: string; label?: string; help?: string; tooltip?: string; error?: string | boolean; validator?: Validator; length?: number; groupSize?: number; separator?: string; mode?: 'numeric' | 'alphanumeric'; password?: boolean; disabled?: boolean; readonly?: boolean; required?: boolean; autocomplete?: string }
 export const inputOtpProps: Record<string, unknown>
 export function useInputOtp(props: UiInputOtpProps, emit: (...args: any[]) => void): Record<string, any>
@@ -127,6 +131,8 @@ declare module 'vue' {
     UiIcon: ComponentOf<UiIconProps>
     UiInput: ComponentOf<UiInputProps>
     UiInputLookup: ComponentOf<UiInputLookupProps>
+    UiTreeView: ComponentOf<UiTreeViewProps>
+    UiMenu: ComponentOf<UiMenuProps>
     UiInputGroup: ComponentOf<UiInputGroupProps>
     UiInputOtp: ComponentOf<UiInputOtpProps>
     UiAutocomplete: ComponentOf<UiAutocompleteProps>

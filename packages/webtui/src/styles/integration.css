@@ -395,6 +395,9 @@
 .wt-dropdown-indicator { flex:none; white-space:nowrap; }
 .wt-dropdown-popover { width:max-content; min-width:max(100%,12rem); max-width:calc(100vw - 1rem); padding:.25rem; border:1px solid var(--border); background:var(--popover); color:var(--popover-foreground); }
 .wt-dropdown-popover [role=menuitem] { height:auto; padding-block:.2rem; overflow-wrap:anywhere; }
+.wt-menu .ui-menu-list { padding-block:.2rem; }
+.wt-menu .ui-menu-item { height:auto; min-height:1.5rem; padding-block:.1rem; line-height:1.25; justify-content:flex-start; }
+.wt-menu .ui-menu-divider { margin-block:.15rem; }
 .wt-card { overflow:visible; }
 .wt-card > :first-child { border-start-start-radius:inherit; border-start-end-radius:inherit; }
 .wt-card > :last-child { border-end-start-radius:inherit; border-end-end-radius:inherit; }

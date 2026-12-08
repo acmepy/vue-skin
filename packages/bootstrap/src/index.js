@@ -37,11 +37,16 @@ import ThemeSwitcher from './components/ThemeSwitcher.vue'
 import ThemeSelector from './components/ThemeSelector.vue'
 import { colors, createBootstrapTheme } from './theme.js'
 import Toast from './components/Toast.vue'
+import TreeView from './components/TreeView.vue'
+import Menu from './components/Menu.vue'
 
 const InputLookup = createInputLookup({ InputGroup, Modal, inputClass: 'form-control' })
 
 export default {
   name: 'bootstrap',
   theme: { colors, create: createBootstrapTheme },
-  components: { InputOtp, Toolbar, Stepper, Accordion, Alert, Autocomplete, Badge, Button, ButtonGroup, Card, Chart, Checkbox, Col, Container, Row, DataTable, DataTableColumnButton, Dialog, Dropdown, Icon, Input, InputLookup, InputGroup, Link, List, ListItem, Modal, Navbar, Radio, Select, Sidebar, Spinner, Switch, Tabs, Textarea, ThemeSelector, ThemeSwitcher, Toast }
+  components: { InputOtp, Toolbar, Stepper, Accordion, Alert, Autocomplete, Badge, Button, ButtonGroup, Card, Chart, Checkbox, Col, Container, Row, DataTable, DataTableColumnButton, Dialog, Dropdown, Icon, Input, InputLookup, InputGroup, Link, List, ListItem, Modal, Navbar, Radio, Select, Sidebar, Spinner, Switch, Tabs, Textarea, ThemeSelector, ThemeSwitcher, Toast, TreeView, Menu },
+  install(app) {
+    app.component('UiTreeView', TreeView)
+  }
 }

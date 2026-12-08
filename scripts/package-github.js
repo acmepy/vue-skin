@@ -27,6 +27,8 @@ function rewrite(directory) {
         const target = join(output, name, file.endsWith('.d.ts') ? 'index.d.ts' : 'src/index.js')
         return quote + relativeImport(file, target) + quote
       })
+      .replace(/(['"])@vue-skin\/core\/menu\1/g, (_, quote) =>
+        quote + relativeImport(file, join(output, 'core/src/primitives/createMenu.js')) + quote)
       .replace(/(['"])@vue-skin\/core\/input-lookup\1/g, (_, quote) =>
         quote + relativeImport(file, join(output, 'core/src/primitives/createInputLookup.js')) + quote)
       .replace(/(['"])@vue-skin\/core\/input-group\.css\1/g, (_, quote) =>

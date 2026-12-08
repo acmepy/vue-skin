@@ -6,7 +6,7 @@ const components = Object.fromEntries(requiredComponents.map((name) => [name, {}
 
 describe('adapter contract', () => {
   it('centralizes the public API names for every required component', () => {
-    expect(Object.keys(componentContracts).filter(name => name !== 'InputLookup')).toEqual(requiredComponents)
+    expect(Object.keys(componentContracts).filter(name => !['InputLookup', 'Menu'].includes(name))).toEqual(requiredComponents)
     expect(componentContracts.Modal.props).toEqual(['modelValue', 'title', 'size', 'centered', 'closable'])
     expect(componentContracts.Input.props).toContain('error')
     expect(componentContracts.Input.props).not.toContain('values')

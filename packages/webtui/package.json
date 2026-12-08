@@ -1,6 +1,6 @@
 {
   "name": "@vue-skin/webtui",
-  "version": "0.6.3",
+  "version": "0.6.4",
   "description": "Adapter WebTUI para Vue Skin.",
   "type": "module",
   "license": "MIT",

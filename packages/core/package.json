@@ -1,6 +1,6 @@
 {
   "name": "@vue-skin/core",
-  "version": "0.6.3",
+  "version": "0.6.4",
   "description": "Contrato y plugin agnósticos de Vue Skin.",
   "type": "module",
   "files": [
@@ -13,6 +13,7 @@
       "types": "./index.d.ts",
       "import": "./src/index.js"
     },
+    "./menu": "./src/primitives/createMenu.js",
     "./input-lookup": "./src/primitives/createInputLookup.js",
     "./input-group.css": "./src/primitives/input-group.css",
     "./input-group": "./src/primitives/inputGroup.js"

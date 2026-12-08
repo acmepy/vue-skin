@@ -91,6 +91,27 @@ it.each(['alert', 'error'])('aligns the close button with the title in a %s dial
   }
 })
 
+it('uses compact, start-aligned rows in WebTUI submenus', async () => {
+  const style = document.createElement('style')
+  style.textContent = readFileSync(createRequire(import.meta.url).resolve('../src/styles/integration.css'), 'utf8')
+  document.head.append(style)
+  const wrapper = mount(WebTui.components.Menu, {
+    attachTo: document.body,
+    props: { items: [{ id: 'zoom', label: 'Zoom', children: [{ id: 'zoom-in', label: 'Acercar' }] }] }
+  })
+  try {
+    await wrapper.get('button').trigger('click')
+    await wrapper.get('[data-menu-id="zoom"]').trigger('click')
+    const item = getComputedStyle(wrapper.get('.ui-menu-submenu [role="menuitem"]').element)
+    expect(item.minHeight).toBe('1.5rem')
+    expect(item.paddingBlock).toBe('.1rem')
+    expect(item.justifyContent).toBe('flex-start')
+  } finally {
+    wrapper.unmount()
+    style.remove()
+  }
+})
+
 it('preserves the WebTUI divider modes for striped tables', async () => {
   const wrapper = mount(WebTui.components.DataTable, {
     props: { data: [{ name: 'Ana' }, { name: 'Luis' }], striped: true }
