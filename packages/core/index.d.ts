@@ -59,7 +59,7 @@ export interface UiInputGroupProps extends UiInputProps { prefix?: string; suffi
 export type UiTreeViewNode = { id: string | number; divider: true } | { id: string | number; label: string; divider?: false; children?: UiTreeViewNode[]; href?: string; icon?: string; expanded?: boolean; disabled?: boolean }
 export interface UiTreeViewProps { items?: UiTreeViewNode[]; modelValue?: string | number; orientation?: 'vertical' | 'horizontal'; singleExpand?: boolean; label?: string; onSelect?: (node: UiTreeViewNode) => void }
 export type UiMenuItem = { id: string | number; divider: true } | { id: string | number; label: string; divider?: false; children?: UiMenuItem[]; href?: string; icon?: string; disabled?: boolean; shortcut?: string }
-export interface UiMenuProps { items?: UiMenuItem[]; label?: string; disabled?: boolean; onSelect?: (item: UiMenuItem) => void }
+export interface UiMenuProps { items?: UiMenuItem[]; label?: string; shortcut?: string | false; disabled?: boolean; onSelect?: (item: UiMenuItem) => void }
 export interface UiInputOtpProps { modelValue?: string; id?: string; name?: string; label?: string; help?: string; tooltip?: string; error?: string | boolean; validator?: Validator; length?: number; groupSize?: number; separator?: string; mode?: 'numeric' | 'alphanumeric'; password?: boolean; disabled?: boolean; readonly?: boolean; required?: boolean; autocomplete?: string }
 export const inputOtpProps: Record<string, unknown>
 export function useInputOtp(props: UiInputOtpProps, emit: (...args: any[]) => void): Record<string, any>

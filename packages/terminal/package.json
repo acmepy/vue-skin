@@ -1,6 +1,6 @@
 {
   "name": "@vue-skin/terminal",
-  "version": "0.6.5",
+  "version": "0.6.6",
   "description": "Adapter Terminal.css para Vue Skin.",
   "type": "module",
   "license": "MIT",
