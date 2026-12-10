@@ -273,6 +273,7 @@ button:disabled,[aria-disabled=true] { cursor:not-allowed; opacity:.55; }
 .button:not([data-size]),.button[data-size=default] { min-height:2.75rem; padding-block:.6rem; }
 .button:focus-visible,a:focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
 .tc-menu > .button.ui-menu-trigger { border-color:transparent; }
+.tc-menu .ui-menu-divider { border-block-start-style:dashed; }
 .button[data-variant=outline],.button[data-variant=ghost],.button[data-variant=link] { background:transparent; color:var(--foreground); }
 .button[data-variant=secondary] { background:var(--secondary); color:var(--secondary-foreground); }
 .button[data-variant=destructive] { background:var(--destructive); color:white; }
