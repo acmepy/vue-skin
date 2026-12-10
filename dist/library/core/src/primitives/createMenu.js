@@ -7,6 +7,7 @@ export function createMenu({ Button, triggerClass, menuClass } = {}) {
     props: {
       label: String,
       items: Array,
+      shortcut: [String, Boolean],
       disabled: Boolean
     },
     emits: ['select'],

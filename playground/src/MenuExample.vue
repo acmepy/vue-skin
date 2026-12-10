@@ -67,7 +67,7 @@ function select(item) {
 <template>
   <UiCard title="Menú de acciones">
     <div class="menu-example-bar">
-      <UiMenu label="Archivo" :items="items" @select="select" />
+      <UiMenu label="Archivo" shortcut="Alt+A" :items="items" @select="select" />
       <UiMenu label="Editar" :items="editItems" @select="select" />
       <UiMenu label="Ver" :items="viewItems" @select="select" />
     </div>

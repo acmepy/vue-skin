@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils'
-import { h } from 'vue'
+import { h, nextTick } from 'vue'
 import { expect, it, vi } from 'vitest'
 import { createVueSkin } from '@vue-skin/core'
 import Bootstrap from '../src/index.js'
@@ -18,6 +18,62 @@ const items = [
   { id: 'disabled', label: 'Imprimir', disabled: true, shortcut: 'F8' },
   { id: 'export', label: 'Exportar', children: [pdf] }
 ]
+
+it.each([Bootstrap, Basecoat, Konsta, Slate, Terminal, WebTUI])('$name opens by the menu shortcut without selecting an action', async adapter => {
+  const wrapper = mount(adapter.components.Menu, {
+    props: { items, shortcut: 'Ctrl+O' }, attachTo: document.body,
+    global: { plugins: [createVueSkin({ adapter, theme: { persist: false } })] }
+  })
+  const outside = document.createElement('button')
+  const input = document.createElement('input')
+  const modal = document.createElement('div')
+  modal.setAttribute('role', 'dialog')
+  modal.setAttribute('aria-modal', 'true')
+  document.body.append(outside, input)
+  const press = async (target, key = 'o') => {
+    target.dispatchEvent(new KeyboardEvent('keydown', { key, ctrlKey: true, bubbles: true, cancelable: true }))
+    await nextTick()
+    await nextTick()
+  }
+  try {
+    outside.focus()
+    await press(outside)
+    expect(wrapper.get('[aria-haspopup="menu"]').attributes('aria-expanded')).toBe('true')
+    expect(document.activeElement).toBe(wrapper.get('[data-menu-id="save"]').element)
+    expect(wrapper.emitted('select')).toBeUndefined()
+    await press(document.activeElement)
+    expect(wrapper.findAll('[role="menu"]')).toHaveLength(1)
+    await wrapper.get('[data-menu-id="save"]').trigger('keydown', { key: 'Escape' })
+    expect(document.activeElement).toBe(wrapper.get('[aria-haspopup="menu"]').element)
+    await wrapper.setProps({ disabled: true })
+    await press(outside)
+    expect(wrapper.find('[role="menu"]').exists()).toBe(false)
+    await wrapper.setProps({ disabled: false })
+    input.focus()
+    await press(input)
+    expect(document.activeElement).toBe(input)
+    expect(wrapper.find('[role="menu"]').exists()).toBe(false)
+    document.body.append(modal)
+    await press(outside)
+    expect(wrapper.find('[role="menu"]').exists()).toBe(false)
+    modal.remove()
+    await wrapper.setProps({ shortcut: 'Ctrl+P' })
+    outside.focus()
+    await press(outside)
+    expect(wrapper.find('[role="menu"]').exists()).toBe(false)
+    await press(outside, 'p')
+    expect(wrapper.find('[role="menu"]').exists()).toBe(true)
+    await wrapper.get('[data-menu-id="save"]').trigger('keydown', { key: 'Escape' })
+    await wrapper.setProps({ shortcut: false })
+    await press(outside, 'p')
+    expect(wrapper.find('[role="menu"]').exists()).toBe(false)
+  } finally {
+    wrapper.unmount()
+    outside.remove()
+    input.remove()
+    modal.remove()
+  }
+})
 
 it('navigates a nested menu with the keyboard and closes one layer on Escape', async () => {
   const wrapper = mount(Bootstrap.components.Menu, { props: { items }, attachTo: document.body })

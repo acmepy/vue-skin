@@ -7,6 +7,7 @@ const props = defineProps({
   label: { type: String, default: 'Menú' },
   items: { type: Array, default: () => [] },
   disabled: Boolean,
+  shortcut: [String, Boolean],
   trigger: [String, Object, Function],
   triggerClass: String
 })
@@ -71,6 +72,12 @@ function findShortcut(items, shortcut) {
   }
 }
 useKeyboardShortcut({
+  key: () => props.shortcut,
+  element: root,
+  enabled: () => !props.disabled,
+  run: () => open()
+})
+useKeyboardShortcut({
   element: root,
   enabled: () => !props.disabled,
   match: key => findShortcut(props.items, key),
@@ -86,6 +93,7 @@ useKeyboardShortcut({
     <component :is="trigger || 'button'" :id="id + '-trigger'" ref="button"
       class="ui-menu-trigger" :class="triggerClass" :variant="trigger ? 'ghost' : undefined" type="button"
       aria-haspopup="menu" :aria-expanded="visible" :aria-controls="visible ? id + '-menu' : undefined" :disabled="disabled"
+      :aria-keyshortcuts="normalizeShortcut(shortcut)?.replace(/^ctrl\+/, 'Control+').replace(/(^|\+)alt\+/, '$1Alt+').replace(/(^|\+)shift\+/, '$1Shift+').replace(/(^|\+)meta\+/, '$1Meta+')"
       @click="visible ? close() : open()" @keydown.down.prevent="open()" @keydown.up.prevent="open(true)">{{ label }}<span v-if="trigger" aria-hidden="true">▾</span></component>
     <MenuItems v-if="visible" :id="id + '-menu'" ref="menu" :labelledby="id + '-trigger'" :items="items" :top-layer="topLayer"
       @select="select" @dismiss="close(true)" />

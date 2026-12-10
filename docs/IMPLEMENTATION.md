@@ -976,6 +976,8 @@ El adapter Bootstrap registra `UiTreeView` como componente opcional. Recibe `ite
 
 ### `UiMenu`
 
+La prop `shortcut?: string | false` abre el menú y enfoca su primera opción habilitada. No emite `select` ni alterna el cierre si ya estaba abierto. El atajo se registra en el administrador compartido: respeta `disabled`, los campos editables y la prioridad del modal activo; se actualiza al cambiar la prop y se limpia al desmontar. El atributo `aria-keyshortcuts` del disparador anuncia la combinación. Ejemplo: `<UiMenu label="Operaciones" shortcut="Ctrl+O" :items="operaciones" />`. Los atajos de `items[].shortcut` conservan su función de ejecutar una opción.
+
 Los adapters incluidos registran `UiMenu` como componente opcional del contrato. Comparten la lógica de interacción y usan los botones y colores del adapter. `items` contiene opciones, ramas y separadores con IDs únicos por nivel. Los atajos declarados con `shortcut` se registran en core mientras el menú está montado, incluso cerrado. Se omiten en campos editables y solo se ejecutan dentro del modal activo cuando está abierto. La aplicación recibe la opción original mediante `select`. Escape cierra el nivel activo y restaura el foco en su disparador.
 
 ### Administrador de atajos
