@@ -2,19 +2,23 @@
 import '../styles/base.css'
 import '../styles/Button.css'
 import Spinner from './Spinner.vue'
+import { useButtonShortcut } from '../../../core/src/index.js'
 defineOptions({ inheritAttrs: false })
 
-defineProps({
+const props = defineProps({
   variant: { type: String, default: 'primary' },
   size: String,
   disabled: Boolean,
   loading: Boolean,
-  type: { type: String, default: 'button' }
+  type: { type: String, default: 'button' },
+  shortcut: [String, Boolean]
 })
+const button = useButtonShortcut(props)
 </script>
 
 <template>
   <button
+    ref="button"
     v-bind="$attrs"
     class="btn"
     :class="[`btn-${variant}`, size ? `btn-${size}` : null]"

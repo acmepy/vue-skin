@@ -45,6 +45,7 @@ const sections = [
 ]
 const uiDialog = inject('uiDialog')
 const active = ref(initialSection(sections, window.location.search, 'button'))
+const buttonShortcutCount = ref(0)
 const activeName = computed(() => {
   const section = sections.find((item) => (Array.isArray(item) ? item[0] : item.id) === active.value)
   return Array.isArray(section) ? section[1] : section?.title
@@ -233,7 +234,7 @@ function exportTableClients(rows) {
 <p>Una opción con link se muestra como enlace:</p>
 <UiDataTableColumnButton :items="[{ label: 'Volver a la tabla', icon: 'mdi:eye', link: '#table-example' }]" />
 <!-- Asignar id="table-example" al contenedor de la tabla. -->`,
-  button: '<UiButton>Primario</UiButton>\n<UiButton variant="secondary">Secundario</UiButton>\n<UiButton variant="danger">Eliminar</UiButton>\n<UiButton loading>Guardando</UiButton>',
+  button: '<UiButton>Primario</UiButton>\n<UiButton variant="secondary">Secundario</UiButton>\n<UiButton variant="danger">Eliminar</UiButton>\n<UiButton loading>Guardando</UiButton>\n<UiButton shortcut="F6" @click="buttonShortcutCount++">Acción [F6]</UiButton>\n<p>Activaciones: {{ buttonShortcutCount }}</p>',
   'button-group': '<UiButtonGroup label="Acciones de documento"><UiButton>Editar</UiButton><UiButton variant="secondary">Duplicar</UiButton><UiButton variant="danger">Eliminar</UiButton></UiButtonGroup>',
   badge: '<UiBadge>Nuevo</UiBadge>\n<UiBadge variant="success" pill>Activo</UiBadge>\n<UiBadge variant="danger">3 errores</UiBadge>',
   icon: '<UiIcon name="mdi:home" label="Extra pequeño" size="xs" />\n<UiIcon name="mdi:home" label="Pequeño" size="sm" />\n<UiIcon name="mdi:account" label="Mediano" size="md" />\n<UiIcon name="mdi:bell" label="Grande" size="lg" />\n<UiIcon name="mdi:bell" label="Extra grande" size="xl" />\n<UiIcon name="mdi:bell" label="16 píxeles" size="16" />\n<UiIcon name="mdi:bell" label="2.4 em" size="2.4em" />',
@@ -657,6 +658,7 @@ function login({ email, remember }) { loginResult.value = `Enviado: ${email || '
 
       <UiCard v-if="active === 'button'" title="Botones">
         <div class="example-row"><UiButton>Primario</UiButton><UiButton variant="secondary">Secundario</UiButton><UiButton variant="danger">Eliminar</UiButton><UiButton loading>Guardando</UiButton></div>
+        <div class="example-row"><UiButton shortcut="F6" @click="buttonShortcutCount++">Acción [F6]</UiButton><span>Activaciones: {{ buttonShortcutCount }}</span></div>
       </UiCard>
 
       <StepperExample v-else-if="active === 'stepper'" />

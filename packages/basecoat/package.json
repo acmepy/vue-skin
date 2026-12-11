@@ -1,6 +1,6 @@
 {
   "name": "@vue-skin/basecoat",
-  "version": "0.6.7",
+  "version": "0.6.8",
   "description": "Adapter Basecoat para Vue Skin.",
   "type": "module",
   "files": [

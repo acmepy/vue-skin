@@ -1,9 +1,12 @@
 import { defineComponent, h, mergeProps } from 'vue'
-import { UiIcon } from '@vue-skin/core'
+import { UiIcon, useButtonShortcut } from '@vue-skin/core'
 export const variant = v => v?.startsWith('outline') ? 'outline' : (v || 'primary')
 export const Button = defineComponent({
-  inheritAttrs: false, props: { variant: { default: 'primary' }, size: String, disabled: Boolean, loading: Boolean, type: { default: 'button' } },
-  setup: (p, { attrs, slots }) => () => h('button', mergeProps(attrs, { class: ['button', 'is-' + variant(p.variant)], type: p.type, disabled: p.disabled || p.loading, 'data-variant': variant(p.variant), 'data-tone': p.variant, 'data-size': p.size }), [p.loading ? h(Spinner, { size: 'sm', label: '', 'aria-hidden': 'true' }) : null, slots.icon?.(), slots.default?.()])
+  inheritAttrs: false, props: { variant: { default: 'primary' }, size: String, disabled: Boolean, loading: Boolean, type: { default: 'button' }, shortcut: [String, Boolean] },
+  setup: (p, { attrs, slots }) => {
+    const button = useButtonShortcut(p)
+    return () => h('button', mergeProps(attrs, { ref: button }, { class: ['button', 'is-' + variant(p.variant)], type: p.type, disabled: p.disabled || p.loading, 'data-variant': variant(p.variant), 'data-tone': p.variant, 'data-size': p.size }), [p.loading ? h(Spinner, { size: 'sm', label: '', 'aria-hidden': 'true' }) : null, slots.icon?.(), slots.default?.()])
+  }
 })
 export const ButtonGroup = defineComponent({ props: { size: String, vertical: Boolean, label: { default: 'Grupo de botones' } }, setup: (p, { slots }) => () => h('div', { class: 'button-group tc-button-group', role: 'group', 'aria-label': p.label, 'data-orientation': p.vertical ? 'vertical' : 'horizontal', 'data-size': p.size }, slots.default?.()) })
 export const Badge = defineComponent({ props: { variant: { default: 'primary' }, pill: Boolean }, setup: (p, { slots }) => () => h('span', { class: ['tag', 'is-' + variant(p.variant), { 'tc-pill': p.pill }], 'data-variant': variant(p.variant), 'data-tone': p.variant }, slots.default?.()) })

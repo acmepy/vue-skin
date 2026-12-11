@@ -518,6 +518,8 @@ No agregar slots sin una necesidad clara.
 
 ## 12. `UiButton`
 
+`shortcut?: string | false` permite activar el mismo `click` del botón desde el teclado. Ejemplo: `<UiButton shortcut="Ctrl+S" @click="guardar">Guardar</UiButton>`. `false` desactiva el atajo y el cambio de prop se aplica sin remontar. Los seis adapters comparten `useButtonShortcut` de core y el registro declarativo de teclado: no actúa con `disabled`, `loading`, botones ocultos o dentro de un fieldset deshabilitado; tampoco en campos editables ni sobre un modal de fondo. Se limpia al desmontar. No agrega texto al botón: la aplicación decide cómo presentar el atajo. Con `type="submit"`, el clic conserva el envío y la validación nativa del formulario.
+
 La altura predeterminada de `UiButton` coincide con la de un campo `UiInput` de tamaño normal. Los tamaños explícitos `sm` y `lg` permiten variar la altura.
 
 Contrato inicial sugerido:
@@ -529,6 +531,7 @@ Props:
 - disabled
 - loading
 - type
+- shortcut
 
 Events:
 - click

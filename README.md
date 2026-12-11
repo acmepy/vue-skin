@@ -71,6 +71,8 @@ Las páginas `/bootstrap.html`, `/basecoat.html`, `/terminal.html`, `/konsta.htm
 
 ## Componentes disponibles
 
+`UiButton` admite atajos declarativos en todos los adapters: `<UiButton shortcut="F1" @click="mostrarAyuda">Ayuda</UiButton>`. También admite combinaciones como `Ctrl+S` y `:shortcut="false"`. El atajo activa el clic normal y respeta `disabled`, `loading`, visibilidad, campos editables y la prioridad del modal activo. Con `type="submit"` conserva el comportamiento nativo del formulario. Se registra y limpia mediante el teclado compartido de core.
+
 `createVueSkin` registra estos componentes globalmente con el prefijo `Ui`:
 
 | Grupo | Componentes |

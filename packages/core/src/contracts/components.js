@@ -2,7 +2,7 @@ const inputProps = ['modelValue', 'label', 'type', 'name', 'placeholder', 'help'
 const inputEvents = ['update:modelValue', 'input', 'change', 'focus', 'blur']
 
 export const componentContracts = Object.freeze({
-  Button: Object.freeze({ props: ['variant', 'size', 'disabled', 'loading', 'type'], events: ['click'], slots: ['default', 'icon'] }),
+  Button: Object.freeze({ props: ['variant', 'size', 'disabled', 'loading', 'type', 'shortcut'], events: ['click'], slots: ['default', 'icon'] }),
   ButtonGroup: Object.freeze({ props: ['size', 'vertical', 'label'], slots: ['default'] }),
   Container: Object.freeze({ props: ['fluid'], slots: ['default'] }),
   Row: Object.freeze({ props: ['gap'], slots: ['default'] }),
@@ -35,7 +35,7 @@ export const componentContracts = Object.freeze({
   Stepper: Object.freeze({ props: ['modelValue', 'items', 'orientation', 'linear', 'readonly', 'disabled', 'label'], events: ['update:modelValue', 'change'], slots: ['item', 'marker'] }),
   Modal: Object.freeze({ props: ['modelValue', 'title', 'size', 'centered', 'closable'], events: ['update:modelValue', 'open', 'opened', 'close', 'closed'], slots: ['header', 'default', 'footer'] }),
   Dialog: Object.freeze({ props: ['modelValue', 'type', 'title', 'message', 'label', 'inputValue', 'placeholder', 'acceptText', 'cancelText'], events: ['update:modelValue', 'update:inputValue', 'accept', 'cancel', 'closed'] }),
-  Menu: Object.freeze({ props: ['label', 'items', 'disabled'], events: ['select'] }),
+  Menu: Object.freeze({ props: ['label', 'items', 'disabled', 'shortcut'], events: ['select'] }),
   Dropdown: Object.freeze({ props: ['label', 'items', 'variant', 'size', 'align', 'disabled'], events: ['select', 'show', 'shown', 'hide', 'hidden'] }),
   Alert: Object.freeze({ props: ['variant', 'dismissible'], events: ['close'], slots: ['default'] }),
   Badge: Object.freeze({ props: ['variant', 'pill'], slots: ['default'] }),

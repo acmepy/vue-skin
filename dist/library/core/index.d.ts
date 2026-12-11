@@ -1,4 +1,4 @@
-import type { App, Component, ComputedRef, DefineComponent, MaybeRef, Plugin } from 'vue'
+import type { App, Component, ComputedRef, DefineComponent, MaybeRef, Plugin, Ref } from 'vue'
 
 /** Keeps editor completion for known values while allowing adapter-specific strings. */
 export type SuggestedValue<T extends string> = T | (string & {})
@@ -32,7 +32,8 @@ export interface ThemeService {
 export interface ThemeAdapter { colors: ThemeColorOption[]; create(options: { target?: HTMLElement }): { apply(state: ThemePreferences & { resolvedMode: Theme }): void; dispose(): void } }
 export type ComponentOf<Props> = DefineComponent<Props, {}, {}, {}, {}, {}, {}, string[]>
 
-export interface UiButtonProps { variant?: Variant; size?: ControlSize; disabled?: boolean; loading?: boolean; type?: ButtonType }
+export interface UiButtonProps { variant?: Variant; size?: ControlSize; disabled?: boolean; loading?: boolean; type?: ButtonType; shortcut?: string | false }
+export function useButtonShortcut(props: Pick<UiButtonProps, 'shortcut' | 'disabled' | 'loading'>): Ref<HTMLButtonElement | { $el: HTMLButtonElement } | undefined>
 export interface UiButtonGroupProps { size?: ControlSize; vertical?: boolean; label?: string }
 export interface UiToolbarItem { id: string | number; label: string; icon?: string; href?: string; to?: string | Record<string, unknown>; target?: string; disabled?: boolean }
 export interface UiToolbarProps { modelValue?: string | number | null; items?: UiToolbarItem[]; position?: 'top' | 'bottom'; fixed?: boolean; icons?: boolean; labels?: boolean; label?: string }
