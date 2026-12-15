@@ -298,6 +298,7 @@ async function validateNameField() {
   result.value = (await nameInput.value?.validate()) ? 'Nombre válido' : 'Revise el nombre'
 }
 
+<UiInput v-model="name" label="Nombre:" label-position="inline" />
 <UiInput ref="nameInput" v-model="name" label="Nombre" help="Ingrese al menos tres caracteres" tooltip="Visible para el equipo" :validator="validateName" required />
 <UiButton class="mt-3" size="sm" @click="validateNameField">Validar nombre</UiButton>
 <div class="row g-3 mt-1">
@@ -750,7 +751,8 @@ function login({ email, remember }) { loginResult.value = `Enviado: ${email || '
       </UiCard>
 
       <UiCard v-else-if="active === 'input'" title="Campo de texto">
-        <UiInput ref="nameInput" v-model="name" label="Nombre" help="Ingrese al menos tres caracteres" tooltip="Visible para el equipo" :validator="validateName" required />
+        <UiInput v-model="name" label="Nombre:" label-position="inline" />
+<UiInput ref="nameInput" v-model="name" label="Nombre" help="Ingrese al menos tres caracteres" tooltip="Visible para el equipo" :validator="validateName" required />
         <UiButton class="mt-3" size="sm" @click="validateNameField">Validar nombre</UiButton>
         <div class="row g-3 mt-1">
           <div class="col-md-6"><UiInput v-model="email" type="email" label="Correo electrónico" placeholder="nombre@empresa.com" autocomplete="email" /></div>

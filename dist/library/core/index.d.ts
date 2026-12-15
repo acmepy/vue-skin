@@ -54,7 +54,7 @@ export type UiInputValuesOptions = {
   showButton?: boolean
   shortcut?: 'Alt+ArrowDown' | 'F4' | false
 } & ({ data: readonly UiInputValue[]; endpoint?: never } | { endpoint: string; data?: never })
-export interface UiInputProps { modelValue?: string | number; label?: string; type?: InputType; name?: string; placeholder?: string; help?: string; tooltip?: string; error?: string | boolean | null; validator?: Validator; disabled?: boolean; readonly?: boolean; required?: boolean; autocomplete?: string; floating?: boolean }
+export interface UiInputProps { modelValue?: string | number; label?: string; type?: InputType; name?: string; placeholder?: string; help?: string; tooltip?: string; error?: string | boolean | null; validator?: Validator; disabled?: boolean; readonly?: boolean; required?: boolean; autocomplete?: string; floating?: boolean; labelPosition?: 'top' | 'inline' }
 export interface UiInputLookupProps extends UiInputProps { values?: UiInputValuesOptions | readonly UiInputValue[] | string; codeWidth?: string | number; keyLov?: string | false; onSelect?: (option: UiInputValue) => void }
 export interface UiInputGroupProps extends UiInputProps { prefix?: string; suffix?: string }
 export type UiTreeViewNode = { id: string | number; divider: true } | { id: string | number; label: string; divider?: false; children?: UiTreeViewNode[]; href?: string; icon?: string; expanded?: boolean; disabled?: boolean }
@@ -65,7 +65,7 @@ export interface UiInputOtpProps { modelValue?: string; id?: string; name?: stri
 export const inputOtpProps: Record<string, unknown>
 export function useInputOtp(props: UiInputOtpProps, emit: (...args: any[]) => void): Record<string, any>
 export interface UiAutocompleteOption { label: string; value?: unknown; [field: string]: unknown }
-export interface UiAutocompleteProps extends Omit<UiInputProps, 'modelValue' | 'type' | 'floating'> { modelValue?: string; data?: Array<string | UiAutocompleteOption>; minLength?: number; requireMatch?: boolean; id?: string }
+export interface UiAutocompleteProps extends Omit<UiInputProps, 'modelValue' | 'type' | 'floating' | 'labelPosition'> { modelValue?: string; data?: Array<string | UiAutocompleteOption>; minLength?: number; requireMatch?: boolean; id?: string }
 export interface UiSelectOption { value: string | number; label: string }
 export interface UiSelectProps { modelValue?: string | number; label?: string; options?: UiSelectOption[]; placeholder?: string; help?: string; tooltip?: string; error?: string | boolean | null; disabled?: boolean; required?: boolean; floating?: boolean }
 export interface UiCheckboxProps { modelValue?: unknown; label?: string; help?: string; tooltip?: string; error?: string | boolean | null; disabled?: boolean; required?: boolean; trueValue?: unknown; falseValue?: unknown }

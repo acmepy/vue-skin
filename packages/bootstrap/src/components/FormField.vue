@@ -10,7 +10,7 @@ import { useFieldIds } from '@vue-skin/core'
 const props = defineProps({
   id: String,
   label: String,
-  floating: Boolean,
+  labelPosition: String, floating: Boolean,
   help: String,
   tooltip: String,
   error: [String, Boolean]
@@ -32,7 +32,7 @@ onBeforeUnmount(() => tooltipInstance?.dispose())
 </script>
 
 <template>
-  <div class="mb-3">
+  <div class="mb-3" :class="{ 'bs-field-inline': labelPosition === 'inline' && label }">
     <div v-if="floating && label" class="form-floating" :class="{ 'bs-password-control': $slots['control-end'] }">
       <slot :input-id="inputId" :described-by="describedBy" />
       <label ref="labelElement" :for="inputId" :title="tooltip || undefined" :data-bs-toggle="tooltip ? 'tooltip' : undefined">{{ label }}</label>
@@ -52,3 +52,9 @@ onBeforeUnmount(() => tooltipInstance?.dispose())
     <div v-if="error" :id="errorId" class="invalid-feedback d-block">{{ error }}</div>
   </div>
 </template>
+
+<style>
+.bs-field-inline { display:grid; grid-template-columns:fit-content(35%) minmax(0,1fr); column-gap:.75rem; align-items:center; }
+.bs-field-inline > label { grid-column:1; grid-row:1; margin:0; padding:0; min-width:0; overflow-wrap:anywhere; }
+.bs-field-inline > :not(label) { grid-column:2; min-width:0; }
+</style>

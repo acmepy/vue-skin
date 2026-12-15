@@ -8,7 +8,7 @@ defineOptions({ inheritAttrs: false })
 const props = defineProps({
   modelValue: [String, Number], id: String, label: String, type: { type: String, default: 'text' }, name: String,
   placeholder: String, help: String, tooltip: String, error: [String, Boolean], validator: Function, disabled: Boolean,
-  readonly: Boolean, required: Boolean, autocomplete: String, floating: Boolean, values: [Array, String, Object],
+  readonly: Boolean, required: Boolean, autocomplete: String, labelPosition: { type: String, default: 'top', validator: value => ['top', 'inline'].includes(value) }, floating: Boolean, values: [Array, String, Object],
   codeWidth: { type: [String, Number], default: '20%' },
   keyLov: { type: [String, Boolean], default: undefined },
   config: { type: Object, required: true }
@@ -17,7 +17,7 @@ const emit = defineEmits(['update:modelValue', 'input', 'change', 'focus', 'blur
 const inputGroup = ref()
 const fields = ref()
 const validate = () => inputGroup.value?.validate() ?? Promise.resolve(false)
-const isFloating = computed(() => props.floating && Boolean(props.label) && ['text', 'password', 'email', 'search', 'tel', 'url', 'number', 'date', 'time', 'datetime-local'].includes(props.type))
+const isFloating = computed(() => props.floating && props.labelPosition !== 'inline' && Boolean(props.label) && ['text', 'password', 'email', 'search', 'tel', 'url', 'number', 'date', 'time', 'datetime-local'].includes(props.type))
 const {
   id: valuesId, open: valuesOpen, mounted: valuesMounted, options: valuesOptions, available: valuesAvailable, disabled: valuesDisabled,
   shortcut, showButton, showFrom, select: selectValue, onOpen: onValuesOpen, restoreFocus
@@ -54,7 +54,7 @@ defineExpose({ validate })
   <div ref="fields" class="ui-input-lookup-fields" :style="{ '--ui-input-lookup-code-width': width }">
     <component :is="config.InputGroup" ref="inputGroup" v-bind="{ ...$attrs, ...shortcutAttrs }"
       class="ui-input-lookup-code" :class="{ 'ui-input-lookup-code-floating': isFloating }" :style="codeStyle"
-      :id="codeId" :model-value="modelValue" :label="isFloating ? undefined : label" :type="type" :name="name"
+      :label-position="labelPosition" :id="codeId" :model-value="modelValue" :label="isFloating ? undefined : label" :type="type" :name="name"
       :placeholder="isFloating ? (placeholder || ' ') : placeholder" :help="help" :tooltip="tooltip" :error="error"
       :validator="validator" :disabled="disabled" :readonly="readonly" :required="required" :autocomplete="autocomplete"
       @update:model-value="emit('update:modelValue', $event)" @input="emit('input', $event)"

@@ -1,6 +1,6 @@
 {
   "name": "@vue-skin/konsta",
-  "version": "0.6.8",
+  "version": "0.6.9",
   "description": "Adapter Konsta UI para Vue Skin.",
   "type": "module",
   "license": "MIT",

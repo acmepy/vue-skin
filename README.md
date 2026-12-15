@@ -203,6 +203,14 @@ La vista no depende de clases ni APIs de un framework concreto. Para usar Termin
 
 `UiInput` admite campos de texto, números, fechas y horas. `type` se pasa al input HTML; el editor sugiere `text`, `password`, `email`, `search`, `tel`, `url`, `number`, `date`, `time` y `datetime-local`. Con `number`, `v-model` recibe un número o `''` si se vacía; fechas y horas conservan las cadenas de los controles HTML. `error` acepta un mensaje externo; `help` y `tooltip` añaden contexto. Para casillas y opciones utiliza `UiCheckbox` y `UiRadio`.
 
+Para colocar la etiqueta en la misma fila, utiliza `label-position="inline"` en `UiInput`, `UiInputGroup` o `UiInputLookup`. El valor predeterminado es `top`. La ayuda y los errores quedan debajo del campo; `inline` tiene prioridad sobre `floating`.
+
+```vue
+<UiInput v-model="name" label="Nombre:" label-position="inline" />
+<UiInputLookup v-model="city" label="Ciudad:" label-position="inline" :values="cities" />
+<UiInputGroup v-model="amount" label="Monto:" label-position="inline" prefix="$" />
+```
+
 `UiInputLookup` abre una lista de valores en un modal. En `values` puedes pasar el array de opciones, la URL de un endpoint GET que devuelve ese array o un objeto con `data` o `endpoint` y la configuración del selector. Cada opción tiene `label` y `value`. Al elegir, `v-model` recibe el valor y `@select` emite el objeto original.
 
 El código, el botón y la descripción comparten un `InputGroup`. Por defecto, el código ocupa el 20 % del ancho y la descripción deshabilitada usa el espacio restante junto al botón. Ajusta el ancho del código con `code-width="40%"` o `:code-width="140"` para usar píxeles.

@@ -494,6 +494,8 @@ La ayuda normal y el error son conceptos distintos.
 
 ### 11.4 Floating labels
 
+`UiInput`, `UiInputGroup` y `UiInputLookup` admiten `labelPosition`: `top` por defecto o `inline`. Con `label-position="inline"`, la etiqueta y el control completo comparten fila; ayuda y error ocupan la columna del campo debajo del control. La etiqueta puede envolver texto largo y el control utiliza el ancho restante. Respeta la dirección de lectura (RTL), conserva el label asociado al input, atributos, eventos y validación. Sin label no se reserva una columna. `inline` tiene prioridad sobre `floating`; al volver a `top` se recupera el comportamiento flotante solicitado. En WebTUI la etiqueta inline queda fuera de la caja. InputGroup hereda la opción de Input, y el lookup la pasa al grupo que contiene código, botón y descripción.
+
 `UiInput` y `UiSelect` admiten la prop booleana `floating` (false por defecto). Requiere `label`; sin él se conserva el control normal. En Bootstrap, `form-floating` contiene directamente el control y luego su label asociado; ayuda y error quedan fuera de ese wrapper. No cambia `v-model`, eventos, validación, atributos o estados disabled/readonly.
 
 En WebTUI, `UiInput` y `UiInputGroup` usan la misma caja redondeada para sus campos con etiqueta. Con `floating`, la etiqueta se ubica sobre el borde al recibir el foco o al mostrar un valor. Si el grupo incluye un prefijo, la etiqueta queda en el borde para dejar espacio al prefijo.

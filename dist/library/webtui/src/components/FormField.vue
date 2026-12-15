@@ -1,11 +1,11 @@
 <script setup>
 import { toRef } from 'vue'
 import { useFieldIds } from '../../../core/src/index.js'
-const props = defineProps({ id: String, label: String, help: String, tooltip: String, error: [String, Boolean], floating: Boolean, boxed: Boolean, floatInBox: Boolean })
+const props = defineProps({ id: String, label: String, help: String, tooltip: String, error: [String, Boolean], labelPosition: String, floating: Boolean, boxed: Boolean, floatInBox: Boolean })
 const { inputId, helpId, errorId, describedBy } = useFieldIds(toRef(props, 'id'), toRef(props, 'help'), toRef(props, 'error'))
 </script>
 <template>
-  <div class="wt-field" :class="{ 'wt-floating': floating && label && !floatInBox }">
+  <div class="wt-field" :class="{ 'wt-field-inline': labelPosition === 'inline' && label, 'wt-floating': floating && label && !floatInBox }">
     <label v-if="label && !floating && !boxed" class="label" :for="inputId" :title="tooltip">{{ label }}</label>
     <div v-if="boxed && label && (!floating || floatInBox)" class="wt-input-box"
       :class="{ 'wt-input-box-floating': floating }" box-="round" shear-="top" :data-invalid="error ? 'true' : undefined">
@@ -24,3 +24,9 @@ const { inputId, helpId, errorId, describedBy } = useFieldIds(toRef(props, 'id')
     <p v-if="error" :id="errorId" class="wt-error" role="alert">{{ error }}</p>
   </div>
 </template>
+
+<style>
+.wt-field-inline { display:grid; grid-template-columns:fit-content(35%) minmax(0,1fr); column-gap:.75rem; align-items:center; }
+.wt-field-inline > label { grid-column:1; grid-row:1; margin:0; padding:0; min-width:0; overflow-wrap:anywhere; }
+.wt-field-inline > :not(label) { grid-column:2; min-width:0; }
+</style>

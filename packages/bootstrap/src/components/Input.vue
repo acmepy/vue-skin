@@ -10,7 +10,7 @@ defineOptions({ inheritAttrs: false })
 const props = defineProps({
   modelValue: [String, Number], id: String, label: String, type: { type: String, default: 'text' }, name: String,
   placeholder: String, help: String, tooltip: String, error: [String, Boolean], validator: Function, disabled: Boolean,
-  readonly: Boolean, required: Boolean, autocomplete: String, floating: Boolean, controlLayout: Object
+  readonly: Boolean, required: Boolean, autocomplete: String, labelPosition: { type: String, default: 'top', validator: value => ['top', 'inline'].includes(value) }, floating: Boolean, controlLayout: Object
 })
 const emit = defineEmits(['update:modelValue', 'input', 'change', 'focus', 'blur'])
 const passwordVisible = ref(false)
@@ -18,7 +18,7 @@ const inputType = computed(() => props.type === 'password' && passwordVisible.va
 watch([() => props.type, () => props.disabled], () => { passwordVisible.value = false })
 const validationError = ref('')
 const displayedError = computed(() => props.error || validationError.value)
-const isFloating = computed(() => props.floating && Boolean(props.label) && ['text', 'password', 'email', 'search', 'tel', 'url', 'number', 'date', 'time', 'datetime-local'].includes(props.type))
+const isFloating = computed(() => props.floating && props.labelPosition !== 'inline' && Boolean(props.label) && ['text', 'password', 'email', 'search', 'tel', 'url', 'number', 'date', 'time', 'datetime-local'].includes(props.type))
 let validationRun = 0
 async function validate() {
   if (!props.validator) return !displayedError.value
@@ -42,7 +42,7 @@ defineExpose({ validate })
 </script>
 
 <template>
-  <FormField :id="id" :label="label" :help="help" :tooltip="tooltip" :floating="isFloating" :error="displayedError">
+  <FormField :label-position="labelPosition" :id="id" :label="label" :help="help" :tooltip="tooltip" :floating="isFloating" :error="displayedError">
     <template #default="field">
       <component :is="controlLayout || InputControl" v-bind="controlLayout ? { invalid: Boolean(displayedError), disabled } : {}">
         <slot v-if="controlLayout" name="prefix" />
