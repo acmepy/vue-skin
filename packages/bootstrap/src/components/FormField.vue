@@ -54,7 +54,9 @@ onBeforeUnmount(() => tooltipInstance?.dispose())
 </template>
 
 <style>
-.bs-field-inline { display:grid; grid-template-columns:fit-content(35%) minmax(0,1fr); column-gap:.75rem; align-items:center; }
-.bs-field-inline > label { grid-column:1; grid-row:1; margin:0; padding:0; min-width:0; overflow-wrap:anywhere; }
+.bs-field-inline { display:grid; grid-template-columns:var(--ui-inline-label-width, min(12rem, 35%)) minmax(0,1fr); column-gap:.75rem; align-items:center; }
+.bs-field-inline > label { grid-column:1; grid-row:1; margin:0; padding:0; min-width:0; overflow-wrap:anywhere; text-align:end; }
 .bs-field-inline > :not(label) { grid-column:2; min-width:0; }
+.bs-field-inline .input-group:focus-within > :is(input, .input-group-text, .btn, button, [role="button"]) { border-color:var(--bs-primary); }
+.bs-field-inline .input-group:focus-within > :is(input:not(.is-invalid), button, [role="button"]) { outline:none !important; box-shadow:none !important; }
 </style>

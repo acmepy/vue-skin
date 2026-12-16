@@ -211,6 +211,17 @@ Para colocar la etiqueta en la misma fila, utiliza `label-position="inline"` en 
 <UiInputGroup v-model="amount" label="Monto:" label-position="inline" prefix="$" />
 ```
 
+Por defecto todas las etiquetas inline comparten el mismo ancho (`min(12rem, 35%)`), se alinean a la derecha (a la izquierda en RTL) y el control ocupa el resto de la fila, así que un grupo de campos queda alineado sin configuración adicional. Ajusta ese ancho para todo un formulario con la variable CSS `--ui-inline-label-width` en cualquier contenedor: se hereda y afecta a los tres componentes.
+
+```vue
+<div class="d-grid gap-3" style="--ui-inline-label-width: 10rem">
+  <UiInput v-model="name" label="Nombre:" label-position="inline" />
+  <UiInputGroup v-model="amount" label="Monto:" label-position="inline" prefix="$" />
+</div>
+```
+
+Si los campos van dentro de `row` y `col`, define la variable en el `row`: cada campo crea su propia rejilla dentro de su columna, por lo que se alinean por pares cuando las columnas tienen el mismo ancho. Para alinear todos los campos entre sí, colócalos en un único contenedor sin columnas de por medio.
+
 `UiInputLookup` abre una lista de valores en un modal. En `values` puedes pasar el array de opciones, la URL de un endpoint GET que devuelve ese array o un objeto con `data` o `endpoint` y la configuración del selector. Cada opción tiene `label` y `value`. Al elegir, `v-model` recibe el valor y `@select` emite el objeto original.
 
 El código, el botón y la descripción comparten un `InputGroup`. Por defecto, el código ocupa el 20 % del ancho y la descripción deshabilitada usa el espacio restante junto al botón. Ajusta el ancho del código con `code-width="40%"` o `:code-width="140"` para usar píxeles.

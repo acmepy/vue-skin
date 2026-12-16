@@ -13,6 +13,13 @@
 .wt-input-group > :first-child { border-start-start-radius:var(--radius); border-end-start-radius:var(--radius); }
 .wt-input-group > :last-child { border-start-end-radius:var(--radius); border-end-end-radius:var(--radius); }
 .wt-input-addon { display:flex; align-items:center; padding:.35rem .75rem; background:var(--surface); border:1px solid var(--border); }
+.wt-field-inline .wt-input-group > :not(:first-child) { margin-inline-start:-1px; }
+.wt-field-inline .wt-input-group > :is(button, [role="button"]):not([box-]) { border:1px solid var(--border); }
+.wt-field-inline .wt-input-group:focus-within > :is(input, .wt-input-addon, .input-group-text, .button, button, [role="button"]) { border-color:var(--ring); }
+.wt-field-inline .wt-input-group:focus-within > input:not([type=checkbox]):not([type=radio]) { outline:none !important; box-shadow:none !important; }
+.wt-field-inline .wt-input-group:focus-within > :is(button, [role="button"]) { outline:none !important; box-shadow:none !important; }
+.wt-field-inline .wt-input-group:focus-within > input { z-index:1; }
+.wt-field-inline .wt-input-group:focus-within > [box-] { --box-border-color:var(--ring); }
 .wt-floating .input,.wt-floating select { min-height:3.5rem; padding-top:1.4rem; padding-bottom:.4rem; }
 .wt-floating-label { position:absolute; inset-inline-start:.75rem; top:.25rem; font-size:.75rem; color:var(--muted-foreground); pointer-events:none; transition:all .12s; }
 .wt-floating .input::placeholder { color:transparent; }
@@ -451,6 +458,8 @@
   background:transparent;
   color:inherit;
 }
+.wt-field .wt-input-box .wt-input-group > button.ui-input-lookup-trigger { border-inline:1px solid var(--border); }
+.wt-field .wt-input-box:focus-within .wt-input-group > button.ui-input-lookup-trigger { border-inline-color:var(--ring); }
 .wt-input-box .wt-input-group > :is(button, [role="button"])[box-]::before { content:none; }
 .wt-field .wt-input-box .wt-input-group > :is(button, [role="button"]):hover:not(:disabled) {
   background:color-mix(in srgb, currentColor 8%, transparent);

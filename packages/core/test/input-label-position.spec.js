@@ -6,7 +6,17 @@ import Konsta from '../../konsta/src/index.js'
 import Slate from '../../slate/src/index.js'
 import Terminal from '../../terminal/src/index.js'
 import WebTui from '../../webtui/src/index.js'
+import bootstrapFieldSource from '../../bootstrap/src/components/FormField.vue?raw'
+import basecoatFieldSource from '../../basecoat/src/components/FormField.vue?raw'
+import konstaFieldSource from '../../konsta/src/components/FormField.vue?raw'
+import slateFieldSource from '../../slate/src/components/FormField.vue?raw'
+import terminalFieldSource from '../../terminal/src/components/FormField.vue?raw'
+import webtuiFieldSource from '../../webtui/src/components/FormField.vue?raw'
 
+const inlineStyles = Object.fromEntries([
+  ['bootstrap', bootstrapFieldSource], ['basecoat', basecoatFieldSource], ['konsta', konstaFieldSource],
+  ['slate', slateFieldSource], ['terminal', terminalFieldSource], ['webtui', webtuiFieldSource]
+].map(([name, source]) => [name, source.match(/<style>([\s\S]*?)<\/style>/)[1]]))
 const wrappers = []
 afterEach(() => wrappers.splice(0).forEach(wrapper => wrapper.unmount()))
 for (const adapter of [Bootstrap, Basecoat, Konsta, Slate, Terminal, WebTui]) {
@@ -38,6 +48,25 @@ for (const adapter of [Bootstrap, Basecoat, Konsta, Slate, Terminal, WebTui]) {
       if (name !== 'Input') expect(field.get('.input-group').exists()).toBe(true)
       await wrapper.setProps({ labelPosition: 'top' })
       expect(wrapper.find('[class*="field-inline"]').exists()).toBe(false)
+    })
+    it('shares one fixed label column and right-aligns labels across inline fields', () => {
+      const stylesheet = document.createElement('style')
+      stylesheet.textContent = inlineStyles[adapter.name]
+      document.head.append(stylesheet)
+      try {
+        const fields = ['Input', 'InputGroup', 'InputLookup'].map(component => {
+          const wrapper = mount(adapter.components[component], {
+            props: { label: 'Ciudad:', modelValue: 'ASU', labelPosition: 'inline' }
+          })
+          wrappers.push(wrapper)
+          return wrapper.get('[class*="field-inline"]')
+        })
+        const columns = fields.map(field => getComputedStyle(field.element).gridTemplateColumns)
+        expect(new Set(columns).size).toBe(1)
+        expect(columns[0]).toContain('var(--ui-inline-label-width, min(12rem, 35%))')
+        expect(columns[0]).toContain('minmax(0,1fr)')
+        for (const field of fields) expect(getComputedStyle(field.get('label').element).textAlign).toBe('end')
+      } finally { stylesheet.remove() }
     })
     it('gives inline precedence over floating and does not reserve space without a label', async () => {
       const wrapper = render({ labelPosition: 'inline', floating: true })

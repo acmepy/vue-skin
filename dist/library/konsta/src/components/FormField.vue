@@ -14,7 +14,7 @@ const { inputId, helpId, errorId, describedBy } = useFieldIds(toRef(props, 'id')
 </template>
 
 <style>
-.ks-field-inline { display:grid; grid-template-columns:fit-content(35%) minmax(0,1fr); column-gap:.75rem; align-items:center; }
-.ks-field-inline > label { grid-column:1; grid-row:1; margin:0; padding:0; min-width:0; overflow-wrap:anywhere; }
+.ks-field-inline { display:grid; grid-template-columns:var(--ui-inline-label-width, min(12rem, 35%)) minmax(0,1fr); column-gap:.75rem; align-items:center; }
+.ks-field-inline > label { grid-column:1; grid-row:1; margin:0; padding:0; min-width:0; overflow-wrap:anywhere; text-align:end; }
 .ks-field-inline > :not(label) { grid-column:2; min-width:0; }
 </style>

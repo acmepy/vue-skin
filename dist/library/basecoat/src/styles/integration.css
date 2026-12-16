@@ -13,6 +13,9 @@
 .bc-input-group > :first-child { border-start-start-radius:var(--radius); border-end-start-radius:var(--radius); }
 .bc-input-group > :last-child { border-start-end-radius:var(--radius); border-end-end-radius:var(--radius); }
 .bc-input-addon { display:flex; align-items:center; padding:.35rem .75rem; background:var(--muted); border:1px solid var(--border); }
+.bc-field-inline .bc-input-group > :not(:first-child) { margin-inline-start:-1px; }
+.bc-field-inline .bc-input-group:focus-within > input:not([type=checkbox]):not([type=radio]) { border-color:var(--border) !important; outline:none !important; box-shadow:none !important; --tw-ring-shadow:0 0 #0000 !important; }
+.bc-field-inline .bc-input-group:focus-within > :is(button, [role="button"]) { outline:none !important; box-shadow:none !important; --tw-ring-shadow:0 0 #0000 !important; }
 .bc-floating .input,.bc-floating select { min-height:3.5rem; padding-top:1.4rem; padding-bottom:.4rem; }
 .bc-floating-label { position:absolute; inset-inline-start:.75rem; top:.25rem; font-size:.75rem; color:var(--muted-foreground); pointer-events:none; transition:all .12s; }
 .bc-floating .input::placeholder { color:transparent; }

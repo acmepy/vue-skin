@@ -323,6 +323,17 @@ async function validateNameField() {
   <h3 class="h6">Floating labels</h3>
   <UiInput v-model="email" type="email" label="Correo electrónico flotante" floating help="El label se eleva al escribir o enfocar." />
   <UiInput v-model="age" type="number" label="Edad flotante" floating />
+</section>
+<section class="mt-4">
+  <h3 class="h6">Etiqueta inline</h3>
+  <p class="small text-body-secondary">Con label-position="inline" la etiqueta y el campo comparten fila; la ayuda y los errores quedan debajo del campo. Las etiquetas comparten ancho y se alinean a la derecha con --ui-inline-label-width.</p>
+  <div class="d-grid gap-3" style="--ui-inline-label-width: 10rem">
+    <UiInput v-model="name" label="Nombre:" label-position="inline" help="La etiqueta queda a la izquierda del campo." />
+    <UiInput v-model="email" type="email" label="Correo electrónico:" label-position="inline" placeholder="nombre@empresa.com" />
+    <UiInput v-model="inputPassword" type="password" label="Contraseña:" label-position="inline" help="El botón de ojo también funciona en inline." />
+    <UiInput v-model="name" label="Nombre del proyecto o centro de costos:" label-position="inline" help="La etiqueta larga se envuelve y el campo usa el ancho restante." />
+    <UiInputGroup v-model="amount" label="Monto:" label-position="inline" prefix="$" />
+  </div>
 </section>`,
   'input-lookup': inputLookupExampleCode,
   'tree-view': treeViewExampleCode,
@@ -342,7 +353,29 @@ async function validateNameField() {
       <template #suffix><span class="input-group-text">.com</span></template>
     </UiInputGroup>
   </div>
-</div>`,
+</div>
+<section class="mt-4">
+  <h3 class="h6">Versión inline</h3>
+  <div class="d-grid gap-3" style="--ui-inline-label-width: 10rem">
+    <UiInputGroup v-model="amount" label="Monto:" label-position="inline" prefix="$" help="El prefijo y el sufijo viajan con el control.">
+      <template #suffix><UiButton variant="secondary">Aplicar</UiButton></template>
+    </UiInputGroup>
+    <UiInputGroup v-model="search" label="Buscar:" label-position="inline" placeholder="Buscar...">
+      <template #prefix><span class="input-group-text"><UiIcon name="mdi:magnify" /></span></template>
+    </UiInputGroup>
+    <UiInputGroup v-model="website" type="url" label="Sitio web:" label-position="inline" placeholder="ejemplo.com">
+      <template #suffix><span class="input-group-text">.com</span></template>
+    </UiInputGroup>
+    <UiInput v-model="name" label="Nombre:" label-position="inline" help="UiInput usa la misma columna de etiquetas que UiInputGroup." />
+  </div>
+</section>
+<section class="mt-4">
+  <h3 class="h6">Inline dentro de row y col</h3>
+  <div class="row g-3" style="--ui-inline-label-width: 8rem">
+    <div class="col-md-6"><UiInputGroup v-model="search" label="Buscar:" label-position="inline" placeholder="Buscar..." /></div>
+    <div class="col-md-6"><UiInputGroup v-model="website" label="Sitio:" label-position="inline" placeholder="ejemplo.com" /></div>
+  </div>
+</section>`,
   select: `// Dentro de script setup
 import { ref } from 'vue'
 const role = ref('editor')
@@ -777,6 +810,17 @@ function login({ email, remember }) { loginResult.value = `Enviado: ${email || '
           <UiInput v-model="email" type="email" label="Correo electrónico flotante" floating help="El label se eleva al escribir o enfocar." />
           <UiInput v-model="age" type="number" label="Edad flotante" floating />
         </section>
+        <section class="mt-4">
+          <h3 class="h6">Etiqueta inline</h3>
+          <p class="small text-body-secondary">Con <code>label-position="inline"</code> la etiqueta y el campo comparten fila; la ayuda y los errores quedan debajo del campo. Las etiquetas comparten ancho y se alinean a la derecha con <code>--ui-inline-label-width</code>.</p>
+          <div class="d-grid gap-3" style="--ui-inline-label-width: 10rem">
+            <UiInput v-model="name" label="Nombre:" label-position="inline" help="La etiqueta queda a la izquierda del campo." />
+            <UiInput v-model="email" type="email" label="Correo electrónico:" label-position="inline" placeholder="nombre@empresa.com" />
+            <UiInput v-model="inputPassword" type="password" label="Contraseña:" label-position="inline" help="El botón de ojo también funciona en inline." />
+            <UiInput v-model="name" label="Nombre del proyecto o centro de costos:" label-position="inline" help="La etiqueta larga se envuelve y el campo usa el ancho restante." />
+            <UiInputGroup v-model="amount" label="Monto:" label-position="inline" prefix="$" />
+          </div>
+        </section>
       </UiCard>
 
       <InputLookupExample v-else-if="active === 'input-lookup'" />
@@ -790,6 +834,24 @@ function login({ email, remember }) { loginResult.value = `Enviado: ${email || '
           <div class="col-md-6"><UiInputGroup v-model="website" type="url" label="Sitio web" placeholder="ejemplo.com"><template #prefix><span class="input-group-text"><UiIcon name="mdi:web" /></span></template><template #suffix><span class="input-group-text">.com</span></template></UiInputGroup></div>
         </div>
         <p class="example-result">Monto: {{ amount || '—' }} · Búsqueda: {{ search || '—' }} · Sitio: {{ website || '—' }}</p>
+        <section class="mt-4">
+          <h3 class="h6">Versión inline</h3>
+          <p class="small text-body-secondary">Las etiquetas comparten ancho, se alinean a la derecha y los controles ocupan el mismo espacio. El ancho se ajusta una sola vez con <code>--ui-inline-label-width</code> en el contenedor.</p>
+          <div class="d-grid gap-3" style="--ui-inline-label-width: 10rem">
+            <UiInputGroup v-model="amount" label="Monto:" label-position="inline" prefix="$" help="El prefijo y el sufijo viajan con el control."><template #suffix><UiButton variant="secondary">Aplicar</UiButton></template></UiInputGroup>
+            <UiInputGroup v-model="search" label="Buscar:" label-position="inline" placeholder="Buscar..."><template #prefix><span class="input-group-text"><UiIcon name="mdi:magnify" /></span></template></UiInputGroup>
+            <UiInputGroup v-model="website" type="url" label="Sitio web:" label-position="inline" placeholder="ejemplo.com"><template #suffix><span class="input-group-text">.com</span></template></UiInputGroup>
+            <UiInput v-model="name" label="Nombre:" label-position="inline" help="UiInput usa la misma columna de etiquetas que UiInputGroup." />
+          </div>
+        </section>
+        <section class="mt-4">
+          <h3 class="h6">Inline dentro de row y col</h3>
+          <p class="small text-body-secondary">La variable se define una vez en el <code>.row</code> y se hereda en cada <code>.col</code>. Con columnas del mismo ancho, las etiquetas y los controles quedan alineados por pares; para alinear todos los campos entre sí, apílalos en un solo contenedor como arriba.</p>
+          <div class="row g-3" style="--ui-inline-label-width: 8rem">
+            <div class="col-md-6"><UiInputGroup v-model="search" label="Buscar:" label-position="inline" placeholder="Buscar..." /></div>
+            <div class="col-md-6"><UiInputGroup v-model="website" label="Sitio:" label-position="inline" placeholder="ejemplo.com" /></div>
+          </div>
+        </section>
       </UiCard>
 
       <UiCard v-else-if="active === 'select'" title="Lista de opciones">
