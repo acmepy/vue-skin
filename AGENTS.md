@@ -17,6 +17,10 @@ Las propuestas de diseño y usabilidad están en [DESIGN-GUIDANCE.md](DESIGN-GUI
 - No introduzcas dependencias nuevas si una solución clara con Vue o JavaScript estándar es suficiente.
 - Mantén la compatibilidad con Windows; los scripts no deben depender exclusivamente de herramientas Unix.
 
+## Comunicación
+
+- Las respuestas deben ser cortas: entre 20 y 50 palabras.
+
 ## Calidad
 
 - Actualiza la documentación cuando cambie una API o decisión arquitectónica.

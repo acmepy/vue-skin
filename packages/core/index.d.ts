@@ -34,6 +34,13 @@ export type ComponentOf<Props> = DefineComponent<Props, {}, {}, {}, {}, {}, {}, 
 
 export interface UiButtonProps { variant?: Variant; size?: ControlSize; disabled?: boolean; loading?: boolean; type?: ButtonType; shortcut?: string | false }
 export function useButtonShortcut(props: Pick<UiButtonProps, 'shortcut' | 'disabled' | 'loading'>): Ref<HTMLButtonElement | { $el: HTMLButtonElement } | undefined>
+export function normalizeNextKey(value: unknown): string | false
+export function useInputNextKey(options: {
+  element: KeyboardSource<HTMLElement | null | undefined>
+  key: KeyboardSource<string | boolean | undefined>
+  validate?: () => boolean | Promise<boolean>
+  disabled?: KeyboardSource<boolean>
+}): void
 export interface UiButtonGroupProps { size?: ControlSize; vertical?: boolean; label?: string }
 export interface UiToolbarItem { id: string | number; label: string; icon?: string; href?: string; to?: string | Record<string, unknown>; target?: string; disabled?: boolean }
 export interface UiToolbarProps { modelValue?: string | number | null; items?: UiToolbarItem[]; position?: 'top' | 'bottom'; fixed?: boolean; icons?: boolean; labels?: boolean; label?: string }
@@ -54,7 +61,7 @@ export type UiInputValuesOptions = {
   showButton?: boolean
   shortcut?: 'Alt+ArrowDown' | 'F4' | false
 } & ({ data: readonly UiInputValue[]; endpoint?: never } | { endpoint: string; data?: never })
-export interface UiInputProps { modelValue?: string | number; label?: string; type?: InputType; name?: string; placeholder?: string; help?: string; tooltip?: string; error?: string | boolean | null; validator?: Validator; disabled?: boolean; readonly?: boolean; required?: boolean; autocomplete?: string; floating?: boolean; labelPosition?: 'top' | 'inline' }
+export interface UiInputProps { modelValue?: string | number; label?: string; type?: InputType; name?: string; placeholder?: string; help?: string; tooltip?: string; error?: string | boolean | null; validator?: Validator; disabled?: boolean; readonly?: boolean; required?: boolean; autocomplete?: string; floating?: boolean; labelPosition?: 'top' | 'inline'; keyNextItem?: string | boolean }
 export interface UiInputLookupProps extends UiInputProps { values?: UiInputValuesOptions | readonly UiInputValue[] | string; codeWidth?: string | number; keyLov?: string | false; onSelect?: (option: UiInputValue) => void }
 export interface UiInputGroupProps extends UiInputProps { prefix?: string; suffix?: string }
 export type UiTreeViewNode = { id: string | number; divider: true } | { id: string | number; label: string; divider?: false; children?: UiTreeViewNode[]; href?: string; icon?: string; expanded?: boolean; disabled?: boolean }
@@ -65,7 +72,7 @@ export interface UiInputOtpProps { modelValue?: string; id?: string; name?: stri
 export const inputOtpProps: Record<string, unknown>
 export function useInputOtp(props: UiInputOtpProps, emit: (...args: any[]) => void): Record<string, any>
 export interface UiAutocompleteOption { label: string; value?: unknown; [field: string]: unknown }
-export interface UiAutocompleteProps extends Omit<UiInputProps, 'modelValue' | 'type' | 'floating' | 'labelPosition'> { modelValue?: string; data?: Array<string | UiAutocompleteOption>; minLength?: number; requireMatch?: boolean; id?: string }
+export interface UiAutocompleteProps extends Omit<UiInputProps, 'modelValue' | 'type' | 'floating' | 'labelPosition' | 'keyNextItem'> { modelValue?: string; data?: Array<string | UiAutocompleteOption>; minLength?: number; requireMatch?: boolean; id?: string }
 export interface UiSelectOption { value: string | number; label: string }
 export interface UiSelectProps { modelValue?: string | number; label?: string; options?: UiSelectOption[]; placeholder?: string; help?: string; tooltip?: string; error?: string | boolean | null; disabled?: boolean; required?: boolean; floating?: boolean }
 export interface UiCheckboxProps { modelValue?: unknown; label?: string; help?: string; tooltip?: string; error?: string | boolean | null; disabled?: boolean; required?: boolean; trueValue?: unknown; falseValue?: unknown }

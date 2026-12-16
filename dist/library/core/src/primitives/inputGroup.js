@@ -1,5 +1,7 @@
 import { defineComponent, h, mergeProps, shallowRef, toHandlerKey } from 'vue'
 
+export { useInputNextKey } from './inputNext.js'
+
 export const InputControl = (_, { slots }) => slots.default?.()
 
 export function createInputGroup(Input, { groupClass, addonClass, invalidClass, disabledClass, supportsFloating = false }) {

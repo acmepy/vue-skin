@@ -73,6 +73,8 @@ Las páginas `/bootstrap.html`, `/basecoat.html`, `/terminal.html`, `/konsta.htm
 
 `UiButton` admite atajos declarativos en todos los adapters: `<UiButton shortcut="F1" @click="mostrarAyuda">Ayuda</UiButton>`. También admite combinaciones como `Ctrl+S` y `:shortcut="false"`. El atajo activa el clic normal y respeta `disabled`, `loading`, visibilidad, campos editables y la prioridad del modal activo. Con `type="submit"` conserva el comportamiento nativo del formulario. Se registra y limpia mediante el teclado compartido de core.
 
+`UiInput`, `UiInputGroup` y `UiInputLookup` admiten `key-next-item` para declarar la tecla que pasa el foco al siguiente campo: `<UiInput v-model="nombre" label="Nombre" key-next-item="Enter" />`. Tab conserva su navegación nativa. El atributo sin valor equivale a `Enter`; admite otra tecla o combinación como `F4` o `Ctrl+ArrowDown` y `:key-next-item="false"` lo desactiva. Solo participan los campos que lo declaran, en orden del documento: se omiten los deshabilitados, ocultos y los que están fuera del modal activo. Antes de avanzar se ejecuta `validate()` y, si falla, se conserva el foco y se muestra el error. Se registra en el administrador de atajos de core con prioridad de control enfocado.
+
 `createVueSkin` registra estos componentes globalmente con el prefijo `Ui`:
 
 | Grupo | Componentes |

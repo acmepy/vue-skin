@@ -11,6 +11,7 @@ const props = defineProps({
   readonly: Boolean, required: Boolean, autocomplete: String, labelPosition: { type: String, default: 'top', validator: value => ['top', 'inline'].includes(value) }, floating: Boolean, values: [Array, String, Object],
   codeWidth: { type: [String, Number], default: '20%' },
   keyLov: { type: [String, Boolean], default: undefined },
+  keyNextItem: { type: [Boolean, String], default: undefined },
   config: { type: Object, required: true }
 })
 const emit = defineEmits(['update:modelValue', 'input', 'change', 'focus', 'blur', 'select'])
@@ -56,7 +57,7 @@ defineExpose({ validate })
       class="ui-input-lookup-code" :class="{ 'ui-input-lookup-code-floating': isFloating }" :style="codeStyle"
       :label-position="labelPosition" :id="codeId" :model-value="modelValue" :label="isFloating ? undefined : label" :type="type" :name="name"
       :placeholder="isFloating ? (placeholder || ' ') : placeholder" :help="help" :tooltip="tooltip" :error="error"
-      :validator="validator" :disabled="disabled" :readonly="readonly" :required="required" :autocomplete="autocomplete"
+      :validator="validator" :disabled="disabled" :readonly="readonly" :required="required" :autocomplete="autocomplete" :key-next-item="keyNextItem"
       @update:model-value="emit('update:modelValue', $event)" @input="emit('input', $event)"
       @change="emit('change', $event)" @focus="emit('focus', $event)" @blur="emit('blur', $event)">
       <template #suffix>

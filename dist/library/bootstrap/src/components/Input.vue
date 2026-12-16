@@ -4,13 +4,13 @@ import '../styles/Input.css'
 import FormField from './FormField.vue'
 import { computed, ref, watch } from 'vue'
 import PasswordToggle from './PasswordToggle.vue'
-import { InputControl } from '../../../core/src/primitives/inputGroup.js'
+import { InputControl, useInputNextKey } from '../../../core/src/primitives/inputGroup.js'
 
 defineOptions({ inheritAttrs: false })
 const props = defineProps({
   modelValue: [String, Number], id: String, label: String, type: { type: String, default: 'text' }, name: String,
   placeholder: String, help: String, tooltip: String, error: [String, Boolean], validator: Function, disabled: Boolean,
-  readonly: Boolean, required: Boolean, autocomplete: String, labelPosition: { type: String, default: 'top', validator: value => ['top', 'inline'].includes(value) }, floating: Boolean, controlLayout: Object
+  readonly: Boolean, required: Boolean, autocomplete: String, labelPosition: { type: String, default: 'top', validator: value => ['top', 'inline'].includes(value) }, floating: Boolean, controlLayout: Object, keyNextItem: [Boolean, String]
 })
 const emit = defineEmits(['update:modelValue', 'input', 'change', 'focus', 'blur'])
 const passwordVisible = ref(false)
@@ -38,6 +38,8 @@ function update(event) {
   emit('update:modelValue', value)
   emit('input', event)
 }
+const input = ref()
+useInputNextKey({ element: input, key: () => props.keyNextItem, validate, disabled: () => props.disabled })
 defineExpose({ validate })
 </script>
 
@@ -46,7 +48,7 @@ defineExpose({ validate })
     <template #default="field">
       <component :is="controlLayout || InputControl" v-bind="controlLayout ? { invalid: Boolean(displayedError), disabled } : {}">
         <slot v-if="controlLayout" name="prefix" />
-        <input v-bind="$attrs" :id="field.inputId" class="form-control" :class="{ 'is-invalid': displayedError }" :type="inputType"
+        <input v-bind="$attrs" ref="input" :id="field.inputId" class="form-control" :class="{ 'is-invalid': displayedError }" :type="inputType"
           :name="name" :value="modelValue" :placeholder="isFloating ? (placeholder || label) : placeholder" :disabled="disabled" :readonly="readonly"
           :required="required" :autocomplete="autocomplete" :aria-invalid="displayedError ? 'true' : undefined"
           :aria-describedby="field.describedBy" @input="update" @change="emit('change', $event)"

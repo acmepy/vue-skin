@@ -334,6 +334,15 @@ async function validateNameField() {
     <UiInput v-model="name" label="Nombre del proyecto o centro de costos:" label-position="inline" help="La etiqueta larga se envuelve y el campo usa el ancho restante." />
     <UiInputGroup v-model="amount" label="Monto:" label-position="inline" prefix="$" />
   </div>
+</section>
+<section class="mt-4">
+  <h3 class="h6">Pasar al siguiente campo</h3>
+  <p class="small text-body-secondary">Tab conserva su navegación nativa. key-next-item declara la tecla que valida el campo y pasa el foco al siguiente que la declare, en orden del documento.</p>
+  <div class="d-grid gap-3" style="--ui-inline-label-width: 10rem">
+    <UiInput v-model="name" label="Nombre:" label-position="inline" key-next-item="Enter" />
+    <UiInput v-model="email" type="email" label="Correo:" label-position="inline" key-next-item="Enter" />
+    <UiInput v-model="age" type="number" label="Edad:" label-position="inline" key-next-item="F4" />
+  </div>
 </section>`,
   'input-lookup': inputLookupExampleCode,
   'tree-view': treeViewExampleCode,
@@ -819,6 +828,15 @@ function login({ email, remember }) { loginResult.value = `Enviado: ${email || '
             <UiInput v-model="inputPassword" type="password" label="Contraseña:" label-position="inline" help="El botón de ojo también funciona en inline." />
             <UiInput v-model="name" label="Nombre del proyecto o centro de costos:" label-position="inline" help="La etiqueta larga se envuelve y el campo usa el ancho restante." />
             <UiInputGroup v-model="amount" label="Monto:" label-position="inline" prefix="$" />
+          </div>
+        </section>
+        <section class="mt-4">
+          <h3 class="h6">Pasar al siguiente campo</h3>
+          <p class="small text-body-secondary">Tab conserva su navegación nativa. <code>key-next-item</code> declara la tecla que valida el campo y pasa el foco al siguiente que la declare, en orden del documento. El último usa <code>F4</code>.</p>
+          <div class="d-grid gap-3" style="--ui-inline-label-width: 10rem">
+            <UiInput v-model="name" label="Nombre:" label-position="inline" key-next-item="Enter" />
+            <UiInput v-model="email" type="email" label="Correo:" label-position="inline" key-next-item="Enter" />
+            <UiInput v-model="age" type="number" label="Edad:" label-position="inline" key-next-item="F4" />
           </div>
         </section>
       </UiCard>

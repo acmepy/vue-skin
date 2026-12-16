@@ -1,6 +1,6 @@
 Implementá en vue-skin un sistema compartido de manejo de teclado para aplicaciones de gestión con interacción similar a un sistema DOS/legacy.
 
-La primera integración en core comparte un listener por documento entre `UiMenu` y `UiInputLookup`. Los contextos y el registro declarativo se describen en [IMPLEMENTATION.md](IMPLEMENTATION.md#administrador-de-atajos). La navegación entre campos, la fecha segmentada y la barra de ayuda contextual forman parte del alcance posterior de este documento.
+La primera integración en core comparte un listener por documento entre `UiMenu` y `UiInputLookup`. Los contextos y el registro declarativo se describen en [IMPLEMENTATION.md](IMPLEMENTATION.md#administrador-de-atajos). La navegación entre campos ya tiene una primera implementación con `key-next-item` en `UiInput`, `UiInputGroup` y `UiInputLookup` (ver [UiInput](IMPLEMENTATION.md#uiinput)): la tecla declarada valida y avanza al siguiente campo que la declare. El orden explícito de campos, la fecha segmentada y la barra de ayuda contextual forman parte del alcance posterior de este documento.
 
 Primero inspeccioná la arquitectura, el contrato de componentes y los adapters existentes. Integrá la solución siguiendo sus convenciones. El adapter WebTUI está en desarrollo: el comportamiento debe ser independiente del adapter y reutilizable por todos.
 
