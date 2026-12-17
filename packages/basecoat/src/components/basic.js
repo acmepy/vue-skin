@@ -1,5 +1,5 @@
 import { defineComponent, h, mergeProps } from 'vue'
-import { UiIcon, useButtonShortcut } from '@vue-skin/core'
+import { UiIcon, useButtonShortcut, useLinkShortcut } from '@vue-skin/core'
 export const variant = v => v?.startsWith('outline') ? 'outline' : ({ danger: 'destructive', ghost: 'ghost', secondary: 'secondary', link: 'link', primary: 'primary' }[v] ?? 'primary')
 export const Button = defineComponent({
   inheritAttrs: false, props: { variant: { default: 'primary' }, size: String, disabled: Boolean, loading: Boolean, type: { default: 'button' }, shortcut: [String, Boolean] },
@@ -13,8 +13,11 @@ export const Badge = defineComponent({ props: { variant: { default: 'primary' },
 export const Spinner = defineComponent({ props: { size: String, label: { default: 'Cargando…' } }, setup: p => () => h('span', { role: 'status', class: 'bc-spinner-status' }, [h('span', { class: ['bc-spinner', { 'bc-spinner-sm': p.size === 'sm' }], 'aria-hidden': 'true' }), h('span', { class: 'bc-sr-only' }, p.label)]) })
 export const Card = defineComponent({ props: { title: String }, setup: (p, { slots }) => () => h('section', { class: 'card bc-card' }, [p.title || slots.header ? h('header', {}, slots.header?.() ?? h('h2', {}, p.title)) : null, slots.default ? h('section', {}, slots.default()) : null, slots.list?.(), slots.footer ? h('footer', {}, slots.footer()) : null]) })
 export const Link = defineComponent({
-  inheritAttrs: false, props: { href: String, target: String, disabled: Boolean }, emits: ['click'],
-  setup: (p, { attrs, slots, emit }) => () => h('a', mergeProps(attrs, { class: 'bc-link', href: p.disabled ? undefined : p.href, target: p.target, 'aria-disabled': p.disabled || undefined, tabindex: p.disabled ? -1 : undefined, onClick: e => { if (p.disabled) e.preventDefault(); else emit('click', e) } }), slots.default?.())
+  inheritAttrs: false, props: { href: String, target: String, disabled: Boolean, shortcut: [String, Boolean] }, emits: ['click'],
+  setup: (p, { attrs, slots, emit }) => {
+    const link = useLinkShortcut(p)
+    return () => h('a', mergeProps(attrs, { ref: link, class: 'bc-link', href: p.disabled ? undefined : p.href, target: p.target, 'aria-disabled': p.disabled || undefined, tabindex: p.disabled ? -1 : undefined, onClick: e => { if (p.disabled) e.preventDefault(); else emit('click', e) } }), slots.default?.())
+  }
 })
 export const Navbar = defineComponent({ props: { title: String, fixed: Boolean, sticky: Boolean }, setup: (p, { slots }) => () => h('nav', { class: ['bc-navbar', { 'bc-navbar-fixed': p.fixed, 'bc-navbar-sticky': p.sticky }] }, [h('div', { class: 'bc-navbar-start' }, [slots.start?.(), slots.brand?.() ?? h('span', { class: 'bc-navbar-brand' }, p.title)]), h('div', { class: 'bc-navbar-content' }, slots.default?.()), h('div', { class: 'bc-navbar-end' }, slots.end?.())]) })
 export const Container = defineComponent({ props: { fluid: Boolean }, setup: (p, { slots }) => () => h('div', { class: ['bc-container', { 'bc-container-fluid': p.fluid }] }, slots.default?.()) })

@@ -15,7 +15,7 @@ export const componentContracts = Object.freeze({
   Icon: Object.freeze({ props: ['name', 'label', 'size'] }),
   List: Object.freeze({ props: ['title', 'divided', 'bordered', 'filter', 'minLength'], slots: ['default'] }),
   ListItem: Object.freeze({ props: ['href', 'target', 'header', 'title', 'subtitle', 'text', 'footer', 'after', 'badge', 'badgeVariant', 'active', 'disabled', 'groupTitle', 'tooltip', 'filterText'], events: ['click'], slots: ['media', 'default', 'end'] }),
-  Link: Object.freeze({ props: ['href', 'target', 'disabled'], events: ['click'], slots: ['default'] }),
+  Link: Object.freeze({ props: ['href', 'target', 'disabled', 'shortcut'], events: ['click'], slots: ['default'] }),
   Select: Object.freeze({ props: ['modelValue', 'label', 'options', 'placeholder', 'help', 'tooltip', 'error', 'disabled', 'required', 'floating'], events: ['update:modelValue', 'change'] }),
   Checkbox: Object.freeze({ props: ['modelValue', 'label', 'help', 'tooltip', 'error', 'disabled', 'required', 'trueValue', 'falseValue'], events: ['update:modelValue', 'change'] }),
   Radio: Object.freeze({ props: ['modelValue', 'value', 'name', 'label', 'help', 'tooltip', 'error', 'disabled', 'required'], events: ['update:modelValue', 'change'] }),

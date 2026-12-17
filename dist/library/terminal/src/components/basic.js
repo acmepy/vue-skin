@@ -1,5 +1,5 @@
 import { defineComponent, h, mergeProps } from 'vue'
-import { UiIcon, useButtonShortcut } from '../../../core/src/index.js'
+import { UiIcon, useButtonShortcut, useLinkShortcut } from '../../../core/src/index.js'
 export const variant = v => v?.startsWith('outline') ? 'outline' : (v || 'primary')
 export const Button = defineComponent({
   inheritAttrs: false, props: { variant: { default: 'primary' }, size: String, disabled: Boolean, loading: Boolean, type: { default: 'button' }, shortcut: [String, Boolean] },
@@ -19,8 +19,11 @@ export const Spinner = defineComponent({
 })
 export const Card = defineComponent({ props: { title: String }, setup: (p, { slots }) => () => h('section', { class: 'card tc-card' }, [p.title || slots.header ? h('header', { class: 'card-header' }, slots.header?.() ?? h('h2', { class: 'card-header-title' }, p.title)) : null, slots.default ? h('section', { class: 'card-content' }, slots.default()) : null, slots.list?.(), slots.footer ? h('footer', { class: 'card-footer' }, slots.footer()) : null]) })
 export const Link = defineComponent({
-  inheritAttrs: false, props: { href: String, target: String, disabled: Boolean }, emits: ['click'],
-  setup: (p, { attrs, slots, emit }) => () => h('a', mergeProps(attrs, { class: 'tc-link', href: p.disabled ? undefined : p.href, target: p.target, 'aria-disabled': p.disabled || undefined, tabindex: p.disabled ? -1 : undefined, onClick: e => { if (p.disabled) e.preventDefault(); else emit('click', e) } }), slots.default?.())
+  inheritAttrs: false, props: { href: String, target: String, disabled: Boolean, shortcut: [String, Boolean] }, emits: ['click'],
+  setup: (p, { attrs, slots, emit }) => {
+    const link = useLinkShortcut(p)
+    return () => h('a', mergeProps(attrs, { ref: link, class: 'tc-link', href: p.disabled ? undefined : p.href, target: p.target, 'aria-disabled': p.disabled || undefined, tabindex: p.disabled ? -1 : undefined, onClick: e => { if (p.disabled) e.preventDefault(); else emit('click', e) } }), slots.default?.())
+  }
 })
 export const Navbar = defineComponent({ props: { title: String, fixed: Boolean, sticky: Boolean }, setup: (p, { slots }) => () => h('nav', { class: ['tc-navbar', { 'tc-navbar-fixed': p.fixed, 'tc-navbar-sticky': p.sticky }] }, [h('div', { class: 'tc-navbar-start' }, [slots.start?.(), slots.brand?.() ?? h('span', { class: 'tc-navbar-brand' }, p.title)]), h('div', { class: 'tc-navbar-content' }, slots.default?.()), h('div', { class: 'tc-navbar-end' }, slots.end?.())]) })
 export const Container = defineComponent({ props: { fluid: Boolean }, setup: (p, { slots }) => () => h('div', { class: ['tc-container', { 'tc-container-fluid': p.fluid }] }, slots.default?.()) })
