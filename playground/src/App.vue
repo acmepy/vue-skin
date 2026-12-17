@@ -238,7 +238,7 @@ function exportTableClients(rows) {
   'button-group': '<UiButtonGroup label="Acciones de documento"><UiButton>Editar</UiButton><UiButton variant="secondary">Duplicar</UiButton><UiButton variant="danger">Eliminar</UiButton></UiButtonGroup>',
   badge: '<UiBadge>Nuevo</UiBadge>\n<UiBadge variant="success" pill>Activo</UiBadge>\n<UiBadge variant="danger">3 errores</UiBadge>',
   icon: '<UiIcon name="mdi:home" label="Extra pequeño" size="xs" />\n<UiIcon name="mdi:home" label="Pequeño" size="sm" />\n<UiIcon name="mdi:account" label="Mediano" size="md" />\n<UiIcon name="mdi:bell" label="Grande" size="lg" />\n<UiIcon name="mdi:bell" label="Extra grande" size="xl" />\n<UiIcon name="mdi:bell" label="16 píxeles" size="16" />\n<UiIcon name="mdi:bell" label="2.4 em" size="2.4em" />',
-  link: '<UiLink href="#details">Ver detalles</UiLink>\n<UiLink href="#disabled" disabled>No disponible</UiLink>',
+  link: '<UiLink href="#details">Ver detalles</UiLink>\n<UiLink href="#disabled" disabled>No disponible</UiLink>\n<UiLink href="#guardar" shortcut="Ctrl+S">Guardar</UiLink>',
   list: `<UiList title="Songs">
   <UiListItem href="#" title="Yellow Submarine" subtitle="Beatles" after="$15" text="Lorem ipsum dolor sit amet, consectetur adipiscing elit.">
     <template #media><img class="song-image" src="https://cdn.framework7.io/placeholder/people-160x160-1.jpg" alt="Yellow Submarine" width="80"></template>
@@ -467,6 +467,7 @@ async function showAlert() { await uiDialog.alert('Los cambios fueron guardados.
 async function showConfirm() { result.value = (await uiDialog.confirm('¿Desea continuar?', 'Confirmación')) ? 'Confirmado' : 'Cancelado' }
 async function showPrompt() { const value = await uiDialog.prompt('Ingrese un nombre para el proyecto.', 'Nuevo proyecto', { label: 'Nombre', initialValue: 'Vue Skin' }); result.value = value === null ? 'Prompt cancelado' : \`Proyecto: \${value}\` }
 async function showPreloader() { const preloader = uiDialog.preloader('Procesando cambios', { message: 'Espera un momento…' }); await new Promise((resolve) => setTimeout(resolve, 5000)); preloader.close(); result.value = 'Proceso finalizado' }
+async function showChoice() { const value = await uiDialog.choice('¿Qué opción prefieres?', 'Elige', { buttons: [ { label: 'A', value: 'a', variant: 'primary' }, { label: 'B', value: 'b', variant: 'secondary' }, { label: 'C', value: 'c' } ] }); result.value = value === null ? 'Cerrado sin elegir' : \`Elegiste: \${value}\` }
 <\/script>
 
 <template>
@@ -480,6 +481,7 @@ async function showPreloader() { const preloader = uiDialog.preloader('Procesand
     <UiButtonGroup label="Diálogos de interacción">
       <UiButton @click="showAlert">Alert</UiButton>
       <UiButton variant="secondary" @click="showConfirm">Confirm</UiButton>
+      <UiButton variant="secondary" @click="showChoice">Choice</UiButton>
       <UiButton variant="secondary" @click="showPrompt">Prompt</UiButton>
       <UiButton variant="secondary" @click="showPreloader">Preloader</UiButton>
     </UiButtonGroup>
@@ -674,6 +676,7 @@ async function showError() { await uiDialog.error('No se pudo guardar. Intente n
 async function showConfirm() { result.value = (await uiDialog.confirm('¿Desea continuar?', 'Confirmación')) ? 'Confirmado' : 'Cancelado' }
 async function showPrompt() { const value = await uiDialog.prompt('Ingrese un nombre para el proyecto.', 'Nuevo proyecto', { label: 'Nombre', initialValue: 'Vue Skin' }); result.value = value === null ? 'Prompt cancelado' : `Proyecto: ${value}` }
 async function showPreloader() { const preloader = uiDialog.preloader('Procesando cambios', { message: 'Espera un momento…' }); await new Promise((resolve) => setTimeout(resolve, 5000)); preloader.close(); result.value = 'Proceso finalizado' }
+async function showChoice() { const value = await uiDialog.choice('¿Qué opción prefieres?', 'Elige', { buttons: [ { label: 'A', value: 'a', variant: 'primary' }, { label: 'B', value: 'b', variant: 'secondary' }, { label: 'C', value: 'c' } ] }); result.value = value === null ? 'Cerrado sin elegir' : `Elegiste: ${value}` }
 function login({ email, remember }) { loginResult.value = `Enviado: ${email || 'sin correo'}${remember ? ' · recordar sesión' : ''}` }
 </script>
 
@@ -722,7 +725,7 @@ function login({ email, remember }) { loginResult.value = `Enviado: ${email || '
       </UiCard>
 
       <UiCard v-else-if="active === 'link'" title="Enlaces">
-        <div class="example-row"><UiLink href="#details">Ver detalles</UiLink><UiLink href="#disabled" disabled>No disponible</UiLink></div>
+        <div class="example-row"><UiLink href="#details">Ver detalles</UiLink><UiLink href="#disabled" disabled>No disponible</UiLink><UiLink href="#guardar" shortcut="Ctrl+S">Guardar</UiLink></div>
       </UiCard>
 
       <UiCard v-else-if="active === 'list'" title="Lista con contenido multimedia">
@@ -1022,6 +1025,7 @@ function login({ email, remember }) { loginResult.value = `Enviado: ${email || '
           <UiButtonGroup label="Diálogos de interacción">
             <UiButton @click="showAlert">Alert</UiButton>
             <UiButton variant="secondary" @click="showConfirm">Confirm</UiButton>
+            <UiButton variant="secondary" @click="showChoice">Choice</UiButton>
             <UiButton variant="secondary" @click="showPrompt">Prompt</UiButton>
             <UiButton variant="secondary" @click="showPreloader">Preloader</UiButton>
           </UiButtonGroup>

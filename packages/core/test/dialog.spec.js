@@ -4,11 +4,16 @@ import { describe, expect, it } from 'vitest'
 import { createDialogService } from '../src/dialog.js'
 
 const Dialog = defineComponent({
-  props: { modelValue: Boolean, type: String, message: String, title: String, acceptText: String },
-  emits: ['accept', 'cancel', 'closed', 'update:modelValue'],
+  props: { modelValue: Boolean, type: String, message: String, title: String, acceptText: String, buttons: Array },
+  emits: ['accept', 'cancel', 'closed', 'update:modelValue', 'choice'],
   setup(props, { emit }) {
-    watch(() => props.modelValue, (visible) => { if (!visible) emit('closed') })
-    return () => h('button', { onClick: () => emit('accept') }, props.type)
+    watch(() => props.modelValue, (visible) => { if (!visible) { emit('update:modelValue', false); emit('closed') } })
+    return () => {
+      if (Array.isArray(props.buttons) && props.buttons.length) {
+        return h('div', {}, props.buttons.map(btn => h('button', { onClick: () => emit('choice', btn.value) }, btn.label)))
+      }
+      return h('button', { onClick: () => emit('accept') }, props.type)
+    }
   }
 })
 
@@ -70,6 +75,38 @@ describe('dialog service', () => {
 
     await expect(confirmation).resolves.toBe(true)
     wrapper.unmount()
+  })
+
+  it('resolves choice with the value of the clicked button', async () => {
+    const dialog = createDialogService({ components: { Dialog } })
+    const wrapper = mount(dialog.Host)
+    try {
+      const completion = dialog.choice('¿Qué eliges?', 'Elige', { buttons: [
+        { label: 'Sí', value: 'yes' },
+        { label: 'No', value: 'no' }
+      ] })
+      await nextTick()
+      expect(wrapper.getComponent(Dialog).props().buttons).toEqual([
+        { label: 'Sí', value: 'yes' },
+        { label: 'No', value: 'no' }
+      ])
+      const buttons = wrapper.findAll('button')
+      await buttons[1].trigger('click')
+      await expect(completion).resolves.toBe('no')
+    } finally { wrapper.unmount() }
+  })
+
+  it('resolves choice with null when closed without choosing', async () => {
+    const dialog = createDialogService({ components: { Dialog } })
+    const wrapper = mount(dialog.Host)
+    try {
+      const completion = dialog.choice('¿Qué eliges?', 'Elige', { buttons: [{ label: 'Sí', value: 'yes' }] })
+      await nextTick()
+      // Cerrar el diálogo sin elegir: el Dialog emite closed al ocultarse
+      await wrapper.setProps({ modelValue: false })
+      await nextTick()
+      await expect(completion).resolves.toBe(null)
+    } finally { wrapper.unmount() }
   })
 
   it('closes a preloader programmatically', async () => {

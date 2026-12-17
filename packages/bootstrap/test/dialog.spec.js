@@ -53,4 +53,20 @@ describe('Bootstrap semantic dialogs', () => {
       expect(wrapper.get('.modal').classes()).toContain('bs-preloader-compact')
     } finally { wrapper.unmount() }
   })
+
+  it('renders N choice buttons and emits choice with the clicked value', async () => {
+    const wrapper = mount(Dialog, { props: { modelValue: true, type: 'choice', message: '¿Qué eliges?', buttons: [
+      { label: 'Sí', value: 'yes', variant: 'primary' },
+      { label: 'No', value: 'no', variant: 'secondary' }
+    ] } })
+    try {
+      const buttons = wrapper.findAll('.modal-footer button')
+      expect(buttons).toHaveLength(2)
+      expect(buttons[0].text()).toBe('Sí')
+      expect(buttons[1].text()).toBe('No')
+      await buttons[1].trigger('click')
+      expect(wrapper.emitted('choice')?.[0]).toEqual(['no'])
+      expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([false])
+    } finally { wrapper.unmount() }
+  })
 })

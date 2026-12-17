@@ -1,5 +1,5 @@
 <script setup>
-import { Button } from './basic.js'
+import { Button, ButtonGroup } from './basic.js'
 import Input from './Input.vue'
 import Modal from './Modal.vue'
 import { Spinner } from './basic.js'
@@ -15,15 +15,21 @@ const props = defineProps({
   inputValue: String,
   placeholder: String,
   acceptText: { type: String, default: 'Aceptar' },
-  cancelText: { type: String, default: 'Cancelar' }
+  cancelText: { type: String, default: 'Cancelar' },
+  buttons: Array
 })
-const emit = defineEmits(['update:modelValue', 'update:inputValue', 'accept', 'cancel', 'closed'])
+const emit = defineEmits(['update:modelValue', 'update:inputValue', 'accept', 'cancel', 'choice', 'closed'])
 const acceptButton = ref()
+const choiceButtons = ref()
 function focusAccept() {
-  if (props.modelValue && !isPrompt()) acceptButton.value?.$el?.focus()
+  if (props.modelValue && !isPrompt()) {
+    const el = acceptButton.value?.$el ?? (Array.isArray(choiceButtons.value) ? choiceButtons.value[0]?.$el : choiceButtons.value?.$el)
+    el?.focus()
+  }
 }
 const isPrompt = () => props.type === 'prompt'
 const canCancel = () => props.type === 'confirm' || props.type === 'prompt'
+const hasChoice = () => Array.isArray(props.buttons) && props.buttons.length > 0
 const states = {
   info: { title: 'Información', variant: 'info' },
   success: { title: 'Operación realizada', variant: 'success' },
@@ -41,6 +47,10 @@ function cancel() {
   emit('cancel')
   emit('update:modelValue', false)
 }
+function choose(value) {
+  emit('choice', value)
+  emit('update:modelValue', false)
+}
 function visibilityChanged(visible) {
   if (visible || props.type === 'preloader') return
   cancel()
@@ -55,7 +65,11 @@ function visibilityChanged(visible) {
     <Spinner />
     <p v-if="message">{{ message }}</p>
   </div>
-  <template v-if="type !== 'preloader'" #footer><Button v-if="canCancel()" variant="secondary" @click="cancel">{{ cancelText }}</Button><Button ref="acceptButton" :autofocus="!isPrompt()" :variant="state?.variant ?? 'primary'" @click="accept">{{ acceptText }}</Button></template>
+  <template v-if="type !== 'preloader'" #footer><div v-if="hasChoice()">
+    <ButtonGroup label="Opciones">
+      <Button v-for="(btn, i) in props.buttons" :key="i" ref="choiceButtons" :variant="btn.variant ?? 'primary'" :autofocus="i === 0 && !isPrompt()" @click="choose(btn.value)">{{ btn.label }}</Button>
+    </ButtonGroup>
+  </div><div v-else><Button v-if="canCancel()" variant="secondary" @click="cancel">{{ cancelText }}</Button><Button ref="acceptButton" :autofocus="!isPrompt()" :variant="state?.variant ?? 'primary'" @click="accept">{{ acceptText }}</Button></div></template>
 </Modal>
 </template>
 

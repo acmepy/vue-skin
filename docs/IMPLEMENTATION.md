@@ -1070,7 +1070,7 @@ Props:
 - placeholder (prompt)
 - acceptText
 - cancelText
-```
+- buttons (choice): array de { label, value, variant? }
 
 Eventos:
 
@@ -1079,6 +1079,7 @@ Eventos:
 - update:inputValue
 - accept
 - cancel
+- choice (value del botón pulsado en `dialog.choice`)
 - closed
 ```
 
@@ -1088,7 +1089,7 @@ El preloader muestra el título opcional encima de la animación y el mensaje op
 
 Los tipos `info`, `success`, `warning` y `error` muestran mensajes con un botón Aceptar, icono y color semántico en el header; el body conserva el fondo normal del modal. En Bootstrap, el header usa las variables oficiales `--bs-{info|success|warning|danger}-bg-subtle`, `-text-emphasis` y `-border-subtle`, adaptadas al tema. El icono acompaña al título. Si se omite `title`, muestran Información, Operación realizada, Advertencia o Error respectivamente. No renderizan HTML arbitrario a partir de `message`.
 
-El servicio también expone `uiDialog.info(message, title?, options?)`, `success(...)`, `warning(...)` y `error(...)`, que devuelven `Promise<void>` y se completan después del cierre, respetando la cola por aplicación. `success` confirma una operación realizada; `confirm` solicita una decisión con Aceptar y Cancelar y sigue devolviendo `Promise<boolean>`. Los nombres de tipos y métodos son comunes a todos los adapters; iconos y estilos pertenecen a cada implementación.
+El servicio también expone `uiDialog.info(message, title?, options?)`, `success(...)`, `warning(...)` y `error(...)`, que devuelven `Promise<void>` y se completan después del cierre, respetando la cola por aplicación. `success` confirma una operación realizada; `confirm` solicita una decisión con Aceptar y Cancelar y sigue devolviendo `Promise<boolean>`. `dialog.choice(message, title, { buttons: [{ label, value, variant? }] })` muestra N botones personalizados y resuelve con el `value` del botón pulsado (o `null` si se cierra sin elegir). Los nombres de tipos y métodos son comunes a todos los adapters; iconos y estilos pertenecen a cada implementación.
 
 En Basecoat, el header coloreado de info/success/warning/error cubre todo el ancho y su padding, hasta los bordes superiores redondeados del modal. En estos casos el contenedor exterior no aporta padding: header, cuerpo y pie gestionan su propio espacio. El color semántico se limita al header. Los modales normales usan el espaciado del adapter y el preloader sin texto usa el panel compacto descrito arriba.
 

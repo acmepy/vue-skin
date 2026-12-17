@@ -65,6 +65,9 @@ export function createDialogService(adapter) {
     confirm(message, title, options = {}) {
       return request('confirm', { ...options, message, title })
     },
+    choice(message, title, options = {}) {
+      return request('choice', { ...options, message, title })
+    },
     prompt(message, title, options = {}) {
       return request('prompt', { ...options, message, title, inputValue: options.initialValue ?? '' })
     },
@@ -94,11 +97,13 @@ export function createDialogService(adapter) {
           placeholder: request.placeholder,
           acceptText: request.acceptText,
           cancelText: request.cancelText,
+          buttons: request.buttons,
           'onUpdate:inputValue': (value) => { request.inputValue = value },
           'onUpdate:modelValue': (visible) => {
             if (!visible && request.type !== 'preloader') dismiss(request, request.type === 'confirm' ? false : null)
           },
           onAccept: (value) => dismiss(request, request.type === 'confirm' ? true : value),
+          onChoice: (value) => dismiss(request, value),
           onCancel: () => dismiss(request, request.type === 'confirm' ? false : null),
           onClosed: () => close(request, request.result)
         })

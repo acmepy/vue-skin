@@ -101,7 +101,7 @@ export interface UiAccordionProps { modelValue?: string | number | null; items?:
 export interface UiTabItem { id: string | number; label: string; content: string; disabled?: boolean }
 export interface UiTabsProps { modelValue?: string | number | null; items?: UiTabItem[]; justified?: boolean }
 export interface UiModalProps { modelValue?: boolean; title?: string; size?: ModalSize; centered?: boolean; closable?: boolean }
-export interface UiDialogProps { modelValue?: boolean; type?: DialogType; title?: string; message?: string; label?: string; inputValue?: string; placeholder?: string; acceptText?: string; cancelText?: string }
+export interface UiDialogProps { modelValue?: boolean; type?: DialogType; title?: string; message?: string; label?: string; inputValue?: string; placeholder?: string; acceptText?: string; cancelText?: string; buttons?: Array<{ label: string; value: unknown; variant?: Variant }> }
 export interface UiDropdownItem { label: string; value?: unknown; href?: string; disabled?: boolean }
 export interface UiDropdownProps { label?: string; items?: UiDropdownItem[]; variant?: Variant; size?: ControlSize; align?: SuggestedValue<'start' | 'end'>; disabled?: boolean }
 export interface UiAlertProps { variant?: Variant; dismissible?: boolean }
@@ -119,8 +119,8 @@ export const requiredComponents: readonly string[]
 export const componentContracts: Readonly<Record<string, { props: readonly string[]; events?: readonly string[]; slots?: readonly string[] }>>
 
 export interface VueSkinAdapter { name: string; components: Record<string, Component>; theme?: ThemeAdapter; install?: (app: App, options?: unknown) => void }
-export interface DialogOptions { label?: string; initialValue?: string; placeholder?: string; acceptText?: string; cancelText?: string }
-export interface DialogService { alert(message: string, title?: string, options?: DialogOptions): Promise<void>; info(message: string, title?: string, options?: DialogOptions): Promise<void>; success(message: string, title?: string, options?: DialogOptions): Promise<void>; warning(message: string, title?: string, options?: DialogOptions): Promise<void>; error(message: string, title?: string, options?: DialogOptions): Promise<void>; confirm(message: string, title?: string, options?: DialogOptions): Promise<boolean>; prompt(message: string, title?: string, options?: DialogOptions): Promise<string | null>; preloader(title?: string, options?: DialogOptions & { message?: string }): { close(): void }; Host: Component }
+export interface DialogOptions { label?: string; initialValue?: string; placeholder?: string; acceptText?: string; cancelText?: string; buttons?: Array<{ label: string; value: unknown; variant?: Variant }> }
+export interface DialogService { alert(message: string, title?: string, options?: DialogOptions): Promise<void>; info(message: string, title?: string, options?: DialogOptions): Promise<void>; success(message: string, title?: string, options?: DialogOptions): Promise<void>; warning(message: string, title?: string, options?: DialogOptions): Promise<void>; error(message: string, title?: string, options?: DialogOptions): Promise<void>; confirm(message: string, title?: string, options?: DialogOptions): Promise<boolean>; choice(message: string, title?: string, options?: DialogOptions): Promise<unknown>; prompt(message: string, title?: string, options?: DialogOptions): Promise<string | null>; preloader(title?: string, options?: DialogOptions & { message?: string }): { close(): void }; Host: Component }
 export type VueSkin = Plugin & { dialog: DialogService; theme: ThemeService }
 
 export function validateAdapter(adapter: VueSkinAdapter): VueSkinAdapter
