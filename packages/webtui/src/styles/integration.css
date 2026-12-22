@@ -316,7 +316,7 @@
 :where([data-ui-webtui]) :is(.button, [is-~=badge])[data-tone=dark] { --wt-control-bg:#27272a; --wt-control-fg:#fafafa; }
 .wt-field input:not([type=checkbox]):not([type=radio]),.wt-field select { display:block; min-height:2.75rem; padding:.6rem .75rem; color:var(--foreground); background:var(--background); border:1px solid var(--border); border-radius:var(--radius); width:100%; }
 .wt-field textarea { display:block; min-width:0; }
-.wt-field textarea:focus-visible,.wt-field input:not([type=checkbox]):not([type=radio]):focus,.wt-field select:focus { outline:2px solid var(--ring) !important; outline-offset:1px; }
+
 .wt-field [aria-invalid=true] { border-color:var(--destructive) !important; }
 .wt-field label { font-size:.875rem; }
 .wt-field input[type=checkbox]:not([is-="checkbox"]):not([is-="switch"]) { width:1.15rem; height:1.15rem; accent-color:var(--primary); }
@@ -472,3 +472,6 @@
   color:var(--muted);
 }
 .wt-input-box-floating:not(:focus-within) .wt-field-input:first-child:placeholder-shown::placeholder { opacity:0; }
+
+/* Focus changes the existing field border without adding a ring. */
+.wt-field textarea:focus,.wt-field input:not([type=checkbox]):not([type=radio]):focus,.wt-field select:focus { border-color:var(--ring); outline:none !important; box-shadow:none !important; }

@@ -287,7 +287,7 @@ button:disabled,[aria-disabled=true] { cursor:not-allowed; opacity:.55; }
 .button:hover:not(:disabled) { filter:brightness(.95); }
 .tag { display:inline-flex; align-items:center; padding:.2rem .5rem; border:1px solid var(--border); background:var(--primary); color:var(--primary-foreground); border-radius:var(--radius); font-size:.75rem; line-height:1.2; }
 .tc-field input:not([type=checkbox]):not([type=radio]),.tc-field select,.tc-field textarea { display:block; min-height:2.75rem; padding:.6rem .75rem; color:var(--foreground); background:var(--background); border:1px solid var(--border); border-radius:var(--radius); width:100%; }
-.tc-field input:not([type=checkbox]):not([type=radio]):focus,.tc-field select:focus,.tc-field textarea:focus { outline:2px solid var(--ring) !important; outline-offset:1px; }
+
 .tc-field [aria-invalid=true] { border-color:var(--destructive) !important; }
 .tc-field label { font-size:.875rem; }
 .tc-field input[type=checkbox],.tc-field input[type=radio] { width:1.15rem; height:1.15rem; accent-color:var(--primary); }
@@ -368,3 +368,6 @@ button:disabled,[aria-disabled=true] { cursor:not-allowed; opacity:.55; }
 .tc-card { overflow:visible; }
 .tc-card > :first-child { border-start-start-radius:inherit; border-start-end-radius:inherit; }
 .tc-card > :last-child { border-end-start-radius:inherit; border-end-end-radius:inherit; }
+
+/* Focus changes the existing field border without adding a ring. */
+.tc-field input:not([type=checkbox]):not([type=radio]):focus,.tc-field select:focus,.tc-field textarea:focus { border-color:var(--ring); outline:none !important; box-shadow:none !important; }
