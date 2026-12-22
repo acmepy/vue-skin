@@ -16,6 +16,7 @@ import DataTable from './components/DataTable.vue'
 import DataTableColumnButton from './components/DataTableColumnButton.vue'
 import Chart from './components/Chart.vue'
 import Modal from './components/Modal.vue'
+import Lov from './components/Lov.vue'
 import Dialog from './components/Dialog.vue'
 import Sidebar from './components/Sidebar.vue'
 import Dropdown from './components/Dropdown.vue'
@@ -32,11 +33,13 @@ import './styles/webtui.css'
 import './styles/integration.css'
 
 export const adapterName = 'webtui'
+export { Lov }
 const Menu = createMenu({ Button, menuClass: 'wt-menu' })
 const InputLookup = createInputLookup({ InputGroup, Modal, inputClass: 'input' })
 
 export default {
   name: adapterName,
   theme: { colors, create: createWebTuiTheme },
-  components: { Menu, InputOtp, Toolbar, Stepper, Button, ButtonGroup, Badge, Spinner, Card, Link, Navbar, Container, Row, Col, Icon, Input, InputLookup, InputGroup, Select, Textarea, Checkbox, Radio, Switch, Autocomplete, List, ListItem, DataTable, DataTableColumnButton, Chart, Modal, Dialog, Sidebar, Dropdown, Tabs, Accordion, Alert, Toast, ThemeSwitcher, ThemeSelector }
+  install(app) { app.component('UiLov', Lov) },
+  components: { Lov, Menu, InputOtp, Toolbar, Stepper, Button, ButtonGroup, Badge, Spinner, Card, Link, Navbar, Container, Row, Col, Icon, Input, InputLookup, InputGroup, Select, Textarea, Checkbox, Radio, Switch, Autocomplete, List, ListItem, DataTable, DataTableColumnButton, Chart, Modal, Dialog, Sidebar, Dropdown, Tabs, Accordion, Alert, Toast, ThemeSwitcher, ThemeSelector }
 }

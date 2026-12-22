@@ -656,6 +656,19 @@ try {
 
 `uiDialog.preloader()` muestra un panel compacto con la animación. El título opcional va arriba y el `message` opcional va debajo. En el template puedes pasar ambos directamente a `<UiDialog v-model="open" type="preloader" title="Guardando" message="Espera un momento…" />`.
 
+## LOV en WebTUI
+
+El LOV muestra divisiones horizontales y verticales por defecto. Puedes configurarlas mediante `horizontal-borders` y `vertical-borders`. El registro seleccionado se resalta en el color primario; usa `v-model:selected="empresaId"` para sincronizar su ID, mientras `@select` entrega el registro completo.
+
+`UiLov` abre una consulta con código, nombre, filtro y selección por clic o teclado. Está disponible solo en WebTUI. `filter-position="top"` coloca el filtro arriba y `bottom` abajo. `external` permite controlar la búsqueda mediante `v-model:query`, sin input interno.
+
+```vue
+<UiLov v-model="memo" title="DEFINICIÓN DE EMPRESAS" :items="empresas"
+  filter-position="bottom" @select="empresa = $event" />
+```
+
+Por defecto utiliza `id`, `codigo`, `nombre` y devuelve el registro completo. Puedes cambiar las claves con `value-key`, `code-key`, `label-key`. Elegir cierra la consulta; Escape o Cancelar la cierran sin selección. El filtro, columnas y mensajes son configurables; el playground incluye un ejemplo.
+
 ## Desarrollo
 
 ```bash

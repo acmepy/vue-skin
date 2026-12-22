@@ -20,6 +20,8 @@ import otpExampleCode from './OtpExample.vue?raw'
 import InputLookupExample from './InputLookupExample.vue'
 import TreeViewExample from './TreeViewExample.vue'
 import MenuExample from './MenuExample.vue'
+import LovExample from './LovExample.vue'
+import lovExampleCode from './LovExample.vue?raw'
 import menuExampleCode from './MenuExample.vue?raw'
 import treeViewExampleCode from './TreeViewExample.vue?raw'
 import inputLookupExampleCode from './InputLookupExample.vue?raw'
@@ -27,6 +29,7 @@ import wizardExampleCode from './WizardExample.vue?raw'
 
 const adapter = inject('playgroundAdapter', __VUE_SKIN_ADAPTER__)
 const components = [
+  ...(adapter === 'webtui' ? [['lov', 'UiLov']] : []),
   ...(adapter === 'bootstrap' ? [['tree-view', 'UiTreeView']] : []),
   ['input-otp', 'UiInputOtp'], ['menu', 'UiMenu'],
   ['button', 'UiButton'], ['button-group', 'UiButtonGroup'], ['badge', 'UiBadge'], ['icon', 'UiIcon'], ['link', 'UiLink'], ['list', 'UiList / UiListItem'], ['input', 'UiInput'], ['input-group', 'UiInputGroup'], ['select', 'UiSelect'], ['checkbox', 'UiCheckbox'], ['switch', 'UiSwitch'],
@@ -347,6 +350,7 @@ async function validateNameField() {
   'input-lookup': inputLookupExampleCode,
   'tree-view': treeViewExampleCode,
   menu: menuExampleCode,
+  lov: lovExampleCode,
   'input-group': `<UiInputGroup v-model="amount" label="Monto" prefix="$" help="Ingrese el monto a aplicar">
   <template #suffix><UiButton variant="secondary">Aplicar</UiButton></template>
 </UiInputGroup>
@@ -847,6 +851,7 @@ function login({ email, remember }) { loginResult.value = `Enviado: ${email || '
       <InputLookupExample v-else-if="active === 'input-lookup'" />
       <TreeViewExample v-else-if="active === 'tree-view'" />
       <MenuExample v-else-if="active === 'menu'" />
+      <LovExample v-else-if="active === 'lov' && adapter === 'webtui'" />
 
       <UiCard v-else-if="active === 'input-group'" title="Grupo de input">
         <UiInputGroup v-model="amount" label="Monto" prefix="$" help="Ingrese el monto a aplicar"><template #suffix><UiButton variant="secondary">Aplicar</UiButton></template></UiInputGroup>

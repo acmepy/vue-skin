@@ -51,7 +51,7 @@ watch(query, (value) => { if (!value.trim()) appliedQuery.value = '' })
     <table class="table wt-table" :class="{ 'wt-table-striped': striped }" :divide-="verticalBorders ? (horizontalBorders ? 'both' : 'vertical') : (horizontalBorders ? 'horizontal' : 'none')">
       <caption class="wt-sr-only">{{ title || 'Tabla de datos' }}</caption>
       <thead><tr><th v-for="column in columns" :key="column.key" scope="col" :style="{ textAlign: column.align }">{{ column.label }}</th><th v-if="$slots.detail" scope="col" class="wt-text-end">{{ detailLabel }}</th></tr></thead>
-      <tbody><tr v-for="(row,index) in rows" :key="index"><td v-for="column in columns" :key="column.key" :style="{ textAlign: column.align }">{{ row[column.key] }}</td><td v-if="$slots.detail" class="wt-text-end"><slot name="detail" :row="row" :index="index" /></td></tr><tr v-if="!rows.length"><td :colspan="Math.max(columns.length + ($slots.detail ? 1 : 0),1)">Sin resultados</td></tr></tbody>
+      <tbody><template v-for="(row,index) in rows" :key="index"><slot name="row" :row="row" :index="index" :columns="columns"><tr><td v-for="column in columns" :key="column.key" :style="{ textAlign: column.align }">{{ row[column.key] }}</td><td v-if="$slots.detail" class="wt-text-end"><slot name="detail" :row="row" :index="index" /></td></tr></slot></template><tr v-if="!rows.length"><td :colspan="Math.max(columns.length + ($slots.detail ? 1 : 0),1)"><slot name="empty">Sin resultados</slot></td></tr></tbody>
     </table>
   </div>
   <footer v-if="footer || $slots.footer"><slot name="footer" :data="rows" :total="data.length">{{ footer }}</slot></footer>
