@@ -1,6 +1,6 @@
 import { createMenu } from '@vue-skin/core/menu'
 import InputOtp from './components/InputOtp.vue'
-import { Button, ButtonGroup, Badge, Spinner, Card, Link, Navbar, Container, Row, Col, Icon } from './components/basic.js'
+import { Button, ButtonGroup, Badge, Spinner, Card, Link, Navbar, Container, Row, Col, Icon, Block } from './components/basic.js'
 import Input from './components/Input.vue'
 import { createInputLookup } from '@vue-skin/core/input-lookup'
 import InputGroup from './components/InputGroup.vue'
@@ -41,5 +41,5 @@ export default {
   name: adapterName,
   theme: { colors, create: createWebTuiTheme },
   install(app) { app.component('UiLov', Lov) },
-  components: { Lov, Menu, InputOtp, Toolbar, Stepper, Button, ButtonGroup, Badge, Spinner, Card, Link, Navbar, Container, Row, Col, Icon, Input, InputLookup, InputGroup, Select, Textarea, Checkbox, Radio, Switch, Autocomplete, List, ListItem, DataTable, DataTableColumnButton, Chart, Modal, Dialog, Sidebar, Dropdown, Tabs, Accordion, Alert, Toast, ThemeSwitcher, ThemeSelector }
+  components: { Lov, Menu, InputOtp, Toolbar, Stepper, Button, ButtonGroup, Badge, Spinner, Card, Block, Link, Navbar, Container, Row, Col, Icon, Input, InputLookup, InputGroup, Select, Textarea, Checkbox, Radio, Switch, Autocomplete, List, ListItem, DataTable, DataTableColumnButton, Chart, Modal, Dialog, Sidebar, Dropdown, Tabs, Accordion, Alert, Toast, ThemeSwitcher, ThemeSelector }
 }

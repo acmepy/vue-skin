@@ -1,6 +1,6 @@
 {
   "name": "@vue-skin/bootstrap",
-  "version": "0.6.15",
+  "version": "0.6.16",
   "description": "Adapter Bootstrap para Vue Skin.",
   "type": "module",
   "files": [

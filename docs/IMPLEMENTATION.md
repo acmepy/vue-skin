@@ -367,6 +367,7 @@ La primera versión debe implementar:
 ### Contenido / feedback
 
 - `UiCard`
+- `UiBlock`
 - `UiModal`
 - `UiDialog`
 - `UiAlert`
@@ -1727,3 +1728,38 @@ Ejemplo:
 ```
 
 Vue Skin debe abstraer **semántica y comportamiento**, no intentar uniformar internamente tecnologías que deliberadamente son diferentes.
+
+---
+
+## 46. `UiBlock`
+
+Agrupa contenido relacionado dentro de un `<fieldset>` con una `<legend>` opcional.
+
+Contrato:
+
+```text
+Props:
+- title
+
+Slots:
+- legend
+- default
+```
+
+- `title` establece el texto de la leyenda; el slot `legend` tiene prioridad sobre `title`.
+- El slot `default` contiene el contenido del bloque.
+- Bordes en `currentColor`, sin fondo propio.
+- La leyenda se renderiza en negrita con el color `--muted-foreground`.
+
+Implementación WebTUI: `<fieldset class="wt-block" is="block">` con `<legend class="wt-block-legend">` y un contenedor `<div class="wt-block-content">` para el contenido por defecto.
+
+Ejemplo:
+
+```vue
+<UiBlock title="Datos de facturación">
+  <UiInput v-model="form.nombre" label="Nombre" />
+  <UiInput v-model="form.email" label="Correo" />
+</UiBlock>
+```
+
+Sin `title` ni slot `legend`, se renderiza únicamente el fieldset con el contenido.

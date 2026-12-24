@@ -463,3 +463,6 @@
 .sl-card { overflow:visible; }
 .sl-card > :first-child { border-start-start-radius:inherit; border-start-end-radius:inherit; }
 .sl-card > :last-child { border-end-start-radius:inherit; border-end-end-radius:inherit; }
+
+[is-=block] { border: 1px solid currentColor; padding: 1ch 2ch; margin: 1lh 0; background-color: transparent; }
+[is-=block] legend { font-weight: 700; color: var(--muted-foreground); padding: 0 1ch; width: auto; }

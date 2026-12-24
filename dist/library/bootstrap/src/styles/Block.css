@@ -1,0 +1,2 @@
+.block { border: 1px solid currentColor; padding: 1ch 2ch; margin: 1lh 0; background-color: transparent; }
+.block legend { font-weight: 700; color: var(--muted-foreground); padding: 0 1ch; width: auto; }

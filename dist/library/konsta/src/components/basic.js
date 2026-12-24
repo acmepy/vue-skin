@@ -12,6 +12,7 @@ export const Button = defineComponent({
   }
 })
 export const ButtonGroup = defineComponent({ props: { size: String, vertical: Boolean, label: { default: 'Grupo de botones' } }, setup: (p, { slots }) => () => h('div', { class: 'button-group ks-button-group', role: 'group', 'aria-label': p.label, 'data-orientation': p.vertical ? 'vertical' : 'horizontal', 'data-size': p.size }, slots.default?.()) })
+export const Block = defineComponent({ props: { title: String }, setup: (p, { slots }) => () => h('fieldset', { class: 'block ks-block', 'is-': 'block' }, [p.title || slots.legend ? h('legend', { class: 'block-legend ks-block-legend' }, slots.legend?.() ?? p.title) : null, slots.default ? h('div', { class: 'block-content ks-block-content' }, slots.default()) : null]) })
 export const Badge = defineComponent({ props: { variant: { default: 'primary' }, pill: Boolean }, setup: (p, { slots }) => () => h(KBadge, { class: ['ks-badge', { 'ks-pill': p.pill }], 'data-tone': p.variant }, { default: slots.default }) })
 const inheritedSpinnerColors = { iconIos: 'text-current', iconMaterial: 'text-current' }
 export const Spinner = defineComponent({

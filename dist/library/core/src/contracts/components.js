@@ -4,6 +4,7 @@ const inputEvents = ['update:modelValue', 'input', 'change', 'focus', 'blur']
 export const componentContracts = Object.freeze({
   Button: Object.freeze({ props: ['variant', 'size', 'disabled', 'loading', 'type', 'shortcut'], events: ['click'], slots: ['default', 'icon'] }),
   ButtonGroup: Object.freeze({ props: ['size', 'vertical', 'label'], slots: ['default'] }),
+  Block: Object.freeze({ props: ['title'], slots: ['legend', 'default'] }),
   Container: Object.freeze({ props: ['fluid'], slots: ['default'] }),
   Row: Object.freeze({ props: ['gap'], slots: ['default'] }),
   Col: Object.freeze({ props: ['span', 'sm', 'md', 'lg', 'xl', 'xxl'], slots: ['default'] }),
@@ -43,4 +44,4 @@ export const componentContracts = Object.freeze({
   Spinner: Object.freeze({ props: ['size', 'label'] })
 })
 
-export const requiredComponents = Object.freeze(Object.keys(componentContracts).filter(name => !['InputLookup', 'Menu'].includes(name)))
+export const requiredComponents = Object.freeze(Object.keys(componentContracts).filter(name => !['InputLookup', 'Menu', 'Block'].includes(name)))

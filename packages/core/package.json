@@ -1,6 +1,6 @@
 {
   "name": "@vue-skin/core",
-  "version": "0.6.15",
+  "version": "0.6.16",
   "description": "Contrato y plugin agnósticos de Vue Skin.",
   "type": "module",
   "files": [

@@ -9,6 +9,7 @@ export const Button = defineComponent({
   }
 })
 export const ButtonGroup = defineComponent({ props: { size: String, vertical: Boolean, label: { default: 'Grupo de botones' } }, setup: (p, { slots }) => () => h('div', { class: 'button-group tc-button-group', role: 'group', 'aria-label': p.label, 'data-orientation': p.vertical ? 'vertical' : 'horizontal', 'data-size': p.size }, slots.default?.()) })
+export const Block = defineComponent({ props: { title: String }, setup: (p, { slots }) => () => h('fieldset', { class: 'block tc-block', 'is-': 'block' }, [p.title || slots.legend ? h('legend', { class: 'block-legend tc-block-legend' }, slots.legend?.() ?? p.title) : null, slots.default ? h('div', { class: 'block-content tc-block-content' }, slots.default()) : null]) })
 export const Badge = defineComponent({ props: { variant: { default: 'primary' }, pill: Boolean }, setup: (p, { slots }) => () => h('span', { class: ['tag', 'is-' + variant(p.variant), { 'tc-pill': p.pill }], 'data-variant': variant(p.variant), 'data-tone': p.variant }, slots.default?.()) })
 export const Spinner = defineComponent({
   props: { size: String, label: { default: 'Cargando…' } },

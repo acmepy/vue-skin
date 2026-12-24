@@ -22,6 +22,7 @@ export const Button = defineComponent({
   }
 })
 export const ButtonGroup = defineComponent({ props: { size: String, vertical: Boolean, label: { default: 'Grupo de botones' } }, setup: (p, { slots }) => () => h('div', { class: 'button-group wt-button-group', role: 'group', 'aria-label': p.label, 'data-orientation': p.vertical ? 'vertical' : 'horizontal', 'data-size': p.size }, slots.default?.()) })
+export const Block = defineComponent({ props: { title: String }, setup: (p, { slots }) => () => h('fieldset', { class: 'block wt-block', 'is-': 'block' }, [p.title || slots.legend ? h('legend', { class: 'block-legend wt-block-legend' }, slots.legend?.() ?? p.title) : null, slots.default ? h('div', { class: 'block-content wt-block-content' }, slots.default()) : null]) })
 export const Badge = defineComponent({
   props: { variant: { default: 'primary' }, pill: Boolean },
   setup: (p, { slots }) => () => h('span', {

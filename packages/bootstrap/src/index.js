@@ -2,6 +2,7 @@ import InputOtp from './components/InputOtp.vue'
 import Alert from './components/Alert.vue'
 import Accordion from './components/Accordion.vue'
 import Badge from './components/Badge.vue'
+import Block from './components/Block.vue'
 import Button from './components/Button.vue'
 import ButtonGroup from './components/ButtonGroup.vue'
 import Card from './components/Card.vue'
@@ -45,7 +46,7 @@ const InputLookup = createInputLookup({ InputGroup, Modal, inputClass: 'form-con
 export default {
   name: 'bootstrap',
   theme: { colors, create: createBootstrapTheme },
-  components: { InputOtp, Toolbar, Stepper, Accordion, Alert, Autocomplete, Badge, Button, ButtonGroup, Card, Chart, Checkbox, Col, Container, Row, DataTable, DataTableColumnButton, Dialog, Dropdown, Icon, Input, InputLookup, InputGroup, Link, List, ListItem, Modal, Navbar, Radio, Select, Sidebar, Spinner, Switch, Tabs, Textarea, ThemeSelector, ThemeSwitcher, Toast, TreeView, Menu },
+  components: { InputOtp, Toolbar, Stepper, Accordion, Alert, Autocomplete, Badge, Block, Button, ButtonGroup, Card, Chart, Checkbox, Col, Container, Row, DataTable, DataTableColumnButton, Dialog, Dropdown, Icon, Input, InputLookup, InputGroup, Link, List, ListItem, Modal, Navbar, Radio, Select, Sidebar, Spinner, Switch, Tabs, Textarea, ThemeSelector, ThemeSwitcher, Toast, TreeView, Menu },
   install(app) {
     app.component('UiTreeView', TreeView)
   }
